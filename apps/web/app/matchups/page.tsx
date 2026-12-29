@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { DeckLink, Sprite } from '@/components/Sprite';
 import { getSite } from '@/lib/data';
 import { pct } from '@/lib/format';
 
@@ -12,11 +12,13 @@ export default function MatchupsPage() {
   const decks = getSite().decks.slice(0, SIZE);
   return (
     <>
-      <h1>Who beats whom</h1>
-      <p className="lead">
-        Read across: each row shows how often that deck wins against the deck in the column. Blank
-        means fewer than {MIN_MATCHES} matches.
-      </p>
+      <div className="intro">
+        <h1>Who beats whom</h1>
+        <p className="lead">
+          Read across: each row shows how often that deck wins against the deck in the column. Blank
+          means fewer than {MIN_MATCHES} matches.
+        </p>
+      </div>
       <div className="scroll">
         <table className="matrix">
           <thead>
@@ -24,7 +26,10 @@ export default function MatchupsPage() {
               <td />
               {decks.map((d) => (
                 <th key={d.id} scope="col">
-                  <span>{d.name}</span>
+                  <span className="head" title={d.name}>
+                    <Sprite id={d.id} />
+                    <span className="sr-only">{d.name}</span>
+                  </span>
                 </th>
               ))}
             </tr>
@@ -33,7 +38,7 @@ export default function MatchupsPage() {
             {decks.map((row) => (
               <tr key={row.id}>
                 <th scope="row">
-                  <Link href={`/decks/${row.id}/`}>{row.name}</Link>
+                  <DeckLink id={row.id} name={row.name} />
                 </th>
                 {decks.map((col) => {
                   const m = row.vs.find((v) => v.id === col.id && v.n >= MIN_MATCHES);

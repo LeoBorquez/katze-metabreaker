@@ -3,34 +3,38 @@
 @tailwind utilities;
 
 /* Yellow is the border of a classic Pokémon card. It frames the matchup map and nothing else.
-   Blue and red only ever mean winning and losing. */
+   Blue and red only ever mean winning and losing. Violet, halfway between them, means even. */
 :root {
   color-scheme: light;
-  --ground: #edf0f6;
-  --panel: #ffffff;
-  --cell: #ffffff;
-  --ink: #1c1f3a;
-  --quiet: #5b607c;
-  --line: #cdd2e0;
+  --ground: #ece8f7;
+  --panel: #fbfaff;
+  --cell: #fbfaff;
+  --court: #d9d1f0;
+  --chalk: #ffffff;
+  --ink: #211838;
+  --quiet: #5f5579;
+  --line: #d0c8e4;
   --frame: #ffd23f;
-  --good: #257de0;
-  --bad: #ec4647;
-  --even: #8d92a8;
+  --good: #1f74d8;
+  --bad: #da3448;
+  --even: #8069c4;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --ground: #15182c;
-    --panel: #1d2139;
-    --cell: #262b47;
-    --ink: #eceef8;
-    --quiet: #a3a9c4;
-    --line: #363c5c;
-    --frame: #efc02f;
-    --good: #338ced;
-    --bad: #eb6263;
-    --even: #7f86a3;
+    --ground: #1a1429;
+    --panel: #241c38;
+    --cell: #2c2344;
+    --court: #372b57;
+    --chalk: #8f7fbd;
+    --ink: #f4f0fc;
+    --quiet: #b3a8cc;
+    --line: #40355e;
+    --frame: #f5c73a;
+    --good: #4a9bff;
+    --bad: #ff6472;
+    --even: #a58fe6;
   }
 }
 
@@ -41,13 +45,13 @@
     color: var(--ink);
   }
   h1 {
-    @apply text-4xl font-bold leading-tight sm:text-5xl;
-    font-stretch: 88%;
-    letter-spacing: -0.015em;
+    @apply font-display font-normal;
+    font-size: clamp(3.25rem, 8vw, 6.5rem);
+    line-height: 0.82;
     text-wrap: balance;
   }
   h2 {
-    @apply text-2xl font-bold leading-snug;
+    @apply font-display text-4xl font-normal leading-none sm:text-5xl;
   }
   h3 {
     @apply text-lg font-bold;
@@ -89,34 +93,40 @@
 
 @layer components {
   .wrap {
-    @apply mx-auto max-w-6xl px-5;
+    @apply mx-auto max-w-[80rem] px-4 sm:px-6;
   }
   .site-name {
-    @apply text-xl font-bold no-underline;
+    @apply flex items-center gap-3 font-display text-3xl leading-none no-underline;
   }
   nav a {
     @apply no-underline hover:underline;
   }
   main section {
-    @apply mt-16;
+    @apply mt-20;
   }
   .lead {
-    @apply mb-8 mt-3 max-w-[65ch] text-xl leading-relaxed;
+    @apply max-w-[48ch] text-xl leading-normal;
+  }
+  .intro {
+    @apply mb-8 flex flex-col gap-5;
   }
   .note {
-    @apply mt-1 max-w-[70ch];
+    @apply mt-3 max-w-[70ch];
     color: var(--quiet);
   }
   main .card-frame {
-    @apply mt-0 rounded-2xl p-3 sm:p-6;
+    @apply mt-0 overflow-hidden rounded-2xl;
     background: var(--panel);
-    border: clamp(8px, 1.5vw, 12px) solid var(--frame);
+    border: clamp(6px, 1vw, 10px) solid var(--frame);
   }
   .scroll {
-    @apply overflow-x-auto;
+    @apply relative overflow-x-auto;
   }
   .prose-page {
     @apply max-w-[65ch];
+  }
+  .prose-page h1 {
+    @apply mb-6;
   }
   .prose-page h2 {
     @apply mt-10;
@@ -134,11 +144,14 @@
     color: var(--quiet);
   }
   .data td {
-    @apply py-2 pr-3 align-top sm:pr-5;
+    @apply py-2 pr-3 align-middle sm:pr-5;
     border-top: 1px solid var(--line);
   }
   .data .num {
     @apply whitespace-nowrap text-right;
+  }
+  .figure {
+    @apply font-display text-2xl leading-none;
   }
   .data tr > :last-child {
     @apply pr-0;
@@ -162,57 +175,174 @@
     --c: var(--even);
   }
 
-  .map {
-    width: 100%;
-    height: auto;
+  /* Pixel art is only ever enlarged in whole or half steps, never smoothed. */
+  .sprite {
+    @apply relative inline-block shrink-0 align-middle;
   }
-  .map a {
-    text-decoration: none;
+  .sprite img {
+    @apply absolute bottom-0 max-w-none;
+    image-rendering: pixelated;
   }
-  .map text {
-    font-size: 14px;
-    text-anchor: middle;
-    fill: var(--ink);
-    stroke: var(--panel);
-    stroke-width: 4px;
-    stroke-linejoin: round;
-    paint-order: stroke;
+  .deck-link {
+    @apply flex w-fit items-center gap-3 no-underline hover:underline;
   }
-  .map .quiet {
-    fill: var(--quiet);
+  .slot {
+    @apply flex h-10 w-[4.5rem] shrink-0 items-center justify-center;
   }
-  .map .center-label {
-    font-size: 17px;
-    font-weight: 700;
+  .deck-link.compact {
+    @apply gap-1.5;
   }
-  .map .center {
-    fill: var(--ink);
+  .compact .slot {
+    @apply w-auto;
   }
-  .map .grid-line {
-    stroke: var(--line);
+  .saved {
+    @apply flex items-center gap-5 rounded-lg px-5 py-4 no-underline;
+    background: var(--panel);
+    border: 1px solid var(--line);
   }
-  .map .axis {
-    stroke: var(--even);
+  .saved:hover {
+    border-color: var(--ink);
   }
-  .map .edge {
-    stroke: var(--c);
-    stroke-width: 1.5;
+  .saved strong {
+    @apply block font-display text-3xl font-normal leading-none;
+  }
+
+  .roster {
+    @apply mt-3 flex overflow-x-auto px-2 pb-3 pt-1 sm:px-4;
+    scrollbar-width: thin;
+  }
+  .roster button {
+    @apply flex h-16 min-w-[3.75rem] flex-1 items-end justify-center rounded-lg px-1 pb-2 pt-0;
+    background: none;
+    border: 2px solid transparent;
+  }
+  .roster button:hover {
+    background: var(--cell);
+  }
+  .roster button[aria-pressed='true'] {
+    background: var(--court);
+    border-color: var(--ink);
+  }
+
+  .court {
+    @apply relative overflow-hidden;
+    background: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--bad) 42%, var(--court)),
+      var(--court) 43%,
+      var(--court) 57%,
+      color-mix(in oklab, var(--good) 42%, var(--court))
+    );
+    transition: height 0.6s cubic-bezier(0.3, 0.8, 0.3, 1);
+  }
+  .tick {
+    @apply absolute bottom-10 top-0 w-0;
+    border-left: 1px solid color-mix(in oklab, var(--chalk) 35%, transparent);
+  }
+  .tick.half {
+    border-left: 4px solid color-mix(in oklab, var(--chalk) 70%, transparent);
+    margin-left: -2px;
+  }
+  .tick span {
+    @apply absolute top-full mt-1 whitespace-nowrap text-sm;
+    transform: translateX(-50%);
+  }
+  .circle {
+    @apply absolute left-1/2 aspect-square rounded-full;
+    background: var(--court);
+    border: 4px solid color-mix(in oklab, var(--chalk) 70%, var(--court));
+    transform: translate(-50%, -62%);
+    transition: top 0.6s cubic-bezier(0.3, 0.8, 0.3, 1);
+  }
+  .side {
+    @apply absolute top-4 font-display text-3xl leading-none;
+  }
+
+  .stand {
+    @apply absolute;
+    transform: translateX(-50%);
+    transition:
+      left 0.6s cubic-bezier(0.3, 0.8, 0.3, 1),
+      top 0.6s cubic-bezier(0.3, 0.8, 0.3, 1);
+    animation: arrive 0.4s backwards;
+  }
+  .stand > * {
+    @apply flex flex-col items-center no-underline;
+  }
+  .stand .sprite {
+    @apply z-10;
+  }
+  .stand .sprite,
+  .stand img {
+    transition:
+      width 0.6s,
+      height 0.6s,
+      left 0.6s;
+  }
+  .platform {
+    @apply -mt-2 h-3 w-14;
+    border-radius: 50%;
+    background: var(--c, var(--ink));
+    border: 3px solid var(--c, var(--ink));
+  }
+  .platform.unsure {
+    background: none;
+  }
+  .stand .name {
+    @apply mt-0.5 whitespace-nowrap text-sm font-semibold leading-none;
+  }
+  .stand .rate {
+    @apply font-display text-[1.375rem] leading-[0.85];
+  }
+  .stand.middle {
+    @apply z-20;
+  }
+  .middle .platform {
+    @apply -mt-3 h-5 w-24;
+  }
+  .middle .name {
+    @apply font-display text-3xl font-normal leading-none;
+  }
+  .stand a:hover .name {
+    text-decoration: underline;
+  }
+  .stand a:hover .sprite {
+    animation: hop 0.3s steps(2) 2;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes hop {
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  .track {
+    @apply relative block h-5 min-w-[7rem];
+    background: linear-gradient(var(--even), var(--even)) 50% / 2px 100% no-repeat;
+  }
+  .track::before {
+    @apply absolute inset-x-0 top-1/2 h-px;
+    content: '';
+    background: var(--line);
+  }
+  .track .range {
+    @apply absolute top-1/2 h-1.5 rounded-full;
+    background: var(--c);
     opacity: 0.4;
+    transform: translateY(-50%);
   }
-  .map .node circle {
-    fill: var(--c);
-    stroke: var(--c);
-    stroke-width: 3;
+  .track i {
+    @apply absolute top-1/2 h-3.5 w-3.5 rounded-full;
+    background: var(--c);
+    border: 3px solid var(--c);
+    transform: translate(-50%, -50%);
   }
-  .map .node circle.unsure {
-    fill: var(--panel);
-  }
-  .map .node:hover circle,
-  .map .node:focus-visible circle {
-    stroke: var(--ink);
-  }
-  .map .node:focus {
-    outline: none;
+  .track i.unsure {
+    background: var(--panel);
   }
 
   details {
@@ -228,18 +358,29 @@
     border-spacing: 2px;
   }
   .matrix thead th {
-    @apply h-44 p-0 align-bottom text-sm font-normal;
+    @apply h-16 p-0 pb-2 align-bottom font-normal;
   }
-  .matrix thead span {
-    @apply inline-block whitespace-nowrap py-1;
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
+  .matrix .deck-link > :last-child {
+    @apply max-sm:sr-only;
+  }
+  /* A wide sprite may lean over its neighbours instead of widening the column. */
+  .matrix .head {
+    @apply flex w-0 min-w-full justify-center;
   }
   .matrix tbody th {
     @apply sticky left-0 whitespace-nowrap pr-3 text-left font-normal;
     background: var(--ground);
   }
   .matrix tbody td {
-    @apply h-10 w-12 min-w-[2.75rem] rounded text-center;
+    @apply h-11 min-w-[3.4rem] rounded text-center font-display text-2xl leading-none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

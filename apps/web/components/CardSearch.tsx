@@ -1,9 +1,9 @@
 'use client';
 
-import Link from 'next/link';
 import { useState } from 'react';
 import { cardUrl, pct } from '@/lib/format';
 import type { CardInfo } from '@/lib/types';
+import { DeckLink } from './Sprite';
 
 const PAGE = 60;
 
@@ -75,13 +75,14 @@ export function CardSearch({ cards }: { cards: CardInfo[] }) {
                   <td>{c.type}</td>
                   <td>{c.weak}</td>
                   <td>
-                    {c.decks.slice(0, 4).map((d, i) => (
-                      <span key={d.id}>
-                        {i > 0 && ', '}
-                        <Link href={`/decks/${d.id}/`}>{d.name}</Link>
-                      </span>
-                    ))}
-                    {c.decks.length > 4 && ` and ${c.decks.length - 4} more`}
+                    <span className="flex flex-wrap items-center gap-x-5">
+                      {c.decks.slice(0, 3).map((d) => (
+                        <DeckLink key={d.id} id={d.id} name={d.name} compact />
+                      ))}
+                      {c.decks.length > 3 && (
+                        <span className="text-quiet">and {c.decks.length - 3} more</span>
+                      )}
+                    </span>
                   </td>
                 </tr>
               ))}

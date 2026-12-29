@@ -6,9 +6,10 @@ Decks and cards are the nodes. Tournament results are the edges.
     python3 graph/meta.py build                              rebuild graph/meta.db from the saved files
     python3 graph/meta.py cards                              look up details for newly popular cards
     python3 graph/meta.py export                             write the website's data files
+    python3 graph/meta.py sprites                            copy the deck sprites the website shows
     python3 graph/meta.py improve "N's Zoroark"              deck advice in the terminal
 
-Standard library only. graph/events/ and graph/cards.json are the permanent record and belong in git.
+Standard library only. graph/events/, graph/cards.json and graph/icons.json are the permanent record and belong in git.
 Everything else can be rebuilt from them.
 """
 import argparse, gzip, hashlib, html, json, math, re, sqlite3, ssl, sys, time, urllib.error, urllib.request
@@ -19,11 +20,14 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 EVENTS = HERE / "events"
 CARDS = HERE / "cards.json"
+ICONS = HERE / "icons.json"
 DB = HERE / "meta.db"
 SITE_DATA = HERE.parent / "apps" / "web" / "data"
+SPRITES = HERE.parent / "apps" / "web" / "public" / "sprites"
 CONFIG = json.loads((HERE / "config.json").read_text())
 
 API = "https://play.limitlesstcg.com/api/tournaments"
+SPRITE_URL = "https://r2.limitlesstcg.net/pokemon/gen9"
 API_DELAY = 6.3  # Limitless allows 50 API requests per 5 minutes
 MIN_PLAYERS = CONFIG["min_players"]
 
@@ -54,12 +58,12 @@ if not TLS.get_ca_certs() and Path("/etc/ssl/cert.pem").exists():
     TLS.load_verify_locations("/etc/ssl/cert.pem")  # python.org builds on macOS ship without root certificates
 
 
-def get(url):
+def get(url, binary=False):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     for _ in range(3):
         try:
             with urllib.request.urlopen(req, timeout=30, context=TLS) as r:
-                return r.read().decode()
+                return r.read() if binary else r.read().decode()
         except urllib.error.HTTPError as e:
             if e.code != 429:
                 raise
@@ -109,6 +113,16 @@ def save_event(event, folder=None):
     (folder / f"{event['date']}_{event['id']}.json.gz").write_bytes(gzip.compress(body, 9, mtime=0))
 
 
+def save_icons(standings):
+    """Remember which Pokémon Limitless draws for each deck."""
+    icons = json.loads(ICONS.read_text()) if ICONS.exists() else {}
+    for s in standings:
+        deck = s.get("deck") or {}
+        if deck.get("id") and deck.get("icons"):
+            icons[deck["id"]] = deck["icons"]
+    ICONS.write_text(json.dumps(icons, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+
+
 def load_event(path):
     return json.loads(gzip.decompress(path.read_bytes()))
 
@@ -136,6 +150,7 @@ def fetch(days, max_new):
             time.sleep(API_DELAY)
             parts.append(json.loads(get(f"{API}/{t['id']}/{kind}")))
         save_event(compact(t, *parts))
+        save_icons(parts[0])
         print(t["date"][:10], t["players"], t["name"], flush=True)
 
 
@@ -403,6 +418,35 @@ def export():
     print(f"{len(decks)} decks, {matches} matches, {events} tournaments, {first} to {last}")
 
 
+def sprites():
+    """Copy the Pokémon sprites of the decks on the site, so visitors load them from the site itself.
+    A deck without a sprite is shown by name only, so a failed download never stops an update."""
+    icons = json.loads(ICONS.read_text()) if ICONS.exists() else {}
+    SPRITES.mkdir(parents=True, exist_ok=True)
+    out = {}
+    for deck in json.loads((SITE_DATA / "site.json").read_text())["decks"]:
+        found = []
+        for name in icons.get(deck["id"], []):
+            if not re.fullmatch(r"[a-z0-9-]+", name):
+                continue
+            path = SPRITES / f"{name}.png"
+            try:
+                if not path.exists():
+                    body = get(f"{SPRITE_URL}/{name}.png", binary=True)
+                    if body[:8] != b"\x89PNG\r\n\x1a\n":
+                        raise ValueError("not a PNG")
+                    path.write_bytes(body)
+                head = path.read_bytes()[16:24]
+            except (OSError, ValueError, RuntimeError) as e:
+                print(f"no sprite for {name}: {e}")
+                continue
+            found.append(dict(name=name, w=int.from_bytes(head[:4], "big"), h=int.from_bytes(head[4:], "big")))
+        if found:
+            out[deck["id"]] = found
+    write_json(SITE_DATA / "sprites.json", out)
+    print(f"sprites for {len(out)} decks")
+
+
 def improve(name):
     db = sqlite3.connect(DB)
     row = db.execute("SELECT id, name FROM deck WHERE lower(name)=lower(?) OR id=?", (name, name)).fetchone()
@@ -435,7 +479,7 @@ if __name__ == "__main__":
     f = s.add_parser("fetch")
     f.add_argument("--days", type=int, default=14)
     f.add_argument("--max-new", type=int, default=40)
-    for c in ("build", "cards", "export"):
+    for c in ("build", "cards", "export", "sprites"):
         s.add_parser(c)
     s.add_parser("improve").add_argument("deck")
     a = p.parse_args()

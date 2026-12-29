@@ -21,8 +21,9 @@ export default function AboutPage() {
       </p>
       <h2>When a matchup counts as good or bad</h2>
       <p>
-        Below 45% is losing and above 55% is winning. A hollow circle means the result could still
-        be luck: with that few matches, an even matchup would often look the same.
+        Below 45% is losing and above 55% is winning. A hollow ring means the result could still be
+        luck: with that few matches, an even matchup would often look the same. The bar behind each
+        dot is the 95% range the real win rate is likely in.
       </p>
       <h2>What a card&apos;s effect means</h2>
       <p>

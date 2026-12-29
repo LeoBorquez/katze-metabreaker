@@ -6,6 +6,7 @@ data:
 	# Rebuild the graph and the website's data files from graph/events.
 	python3 graph/meta.py build
 	python3 graph/meta.py export
+	python3 graph/meta.py sprites
 
 refresh:
 	# Download new tournaments, look up new cards, then rebuild.
@@ -13,6 +14,7 @@ refresh:
 	python3 graph/meta.py build
 	python3 graph/meta.py cards
 	python3 graph/meta.py export
+	python3 graph/meta.py sprites
 
 dev:
 	pnpm dev

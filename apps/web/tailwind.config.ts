@@ -5,7 +5,10 @@ const config: Config = {
   theme: {
     extend: {
       colors: { quiet: 'var(--quiet)', line: 'var(--line)' },
-      fontFamily: { sans: ['var(--font-cabin)', 'Gill Sans', 'sans-serif'] },
+      fontFamily: {
+        sans: ['var(--font-cabin)', 'Gill Sans', 'sans-serif'],
+        display: ['var(--font-jersey)', 'var(--font-cabin)', 'sans-serif'],
+      },
     },
   },
   plugins: [],

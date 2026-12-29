@@ -89,3 +89,6 @@ apps/web/tsconfig.tsbuildinfo
 # Rebuilt from graph/events by "make data"
 graph/meta.db
 apps/web/data/
+
+# Copied from Limitless by "make data"
+apps/web/public/sprites/

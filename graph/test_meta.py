@@ -1,7 +1,9 @@
+import json
 import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import meta
 
@@ -35,6 +37,14 @@ class Compact(unittest.TestCase):
             meta.save_event(ev, Path(d))
             self.assertEqual(before, path.read_bytes())
             self.assertEqual(meta.load_event(path), ev)
+
+
+class Icons(unittest.TestCase):
+    def test_adds_new_decks_and_keeps_known_ones(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(meta, "ICONS", Path(d) / "icons.json"):
+            meta.save_icons([dict(deck=dict(id="fire", icons=["moltres"])), dict(deck=dict(id="other")), dict(deck=None)])
+            meta.save_icons([dict(deck=dict(id="water", icons=["starmie", "froslass"]))])
+            self.assertEqual(json.loads(meta.ICONS.read_text()), dict(fire=["moltres"], water=["starmie", "froslass"]))
 
 
 class Tech(unittest.TestCase):

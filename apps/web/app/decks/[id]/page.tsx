@@ -1,14 +1,13 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { DeckList } from '@/components/DeckList';
 import { MatchupMap, MatchupRows } from '@/components/MatchupMap';
+import { DeckLink, Sprite } from '@/components/Sprite';
 import { getDeck, getSavedList, getSite } from '@/lib/data';
 import { byKind, cardUrl, joinNames, longDate, pct, signed } from '@/lib/format';
 import type { Tech } from '@/lib/types';
 
 type Props = { params: { id: string } };
 
-export const dynamicParams = false;
 export const generateStaticParams = () => getSite().decks.map(({ id }) => ({ id }));
 export const generateMetadata = ({ params }: Props): Metadata => ({
   title: getDeck(params.id).name,
@@ -60,14 +59,19 @@ export default function DeckPage({ params }: Props) {
   const hasTech = staples.length + tryout.length + doubt.length > 0;
   return (
     <>
-      <h1>{deck.name}</h1>
-      <p className="lead">
-        Wins {pct(deck.win, 1)} of {deck.n.toLocaleString('en-US')} matches. {pct(deck.share, 1)} of
-        players bring it.
-        {deck.weak && ` Most of its Pokémon are weak to ${deck.weak}.`}
-      </p>
+      <div className="intro">
+        <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
+          <Sprite id={deck.id} scale={3} />
+          <h1>{deck.name}</h1>
+        </div>
+        <p className="lead">
+          Wins {pct(deck.win, 1)} of {deck.n.toLocaleString('en-US')} matches. {pct(deck.share, 1)}{' '}
+          of players bring it.
+          {deck.weak && ` Most of its Pokémon are weak to ${deck.weak}.`}
+        </p>
+      </div>
       <div className="card-frame">
-        <MatchupMap name={deck.name} vs={deck.vs} />
+        <MatchupMap id={deck.id} name={deck.name} vs={deck.vs} />
       </div>
 
       <section>
@@ -97,7 +101,7 @@ export default function DeckPage({ params }: Props) {
                   {deck.advice.map((a) => (
                     <tr key={a.id}>
                       <td>
-                        <Link href={`/decks/${a.id}/`}>{a.name}</Link>
+                        <DeckLink id={a.id} name={a.name} />
                       </td>
                       <td className="num whitespace-nowrap">
                         {pct(a.win)} of {a.n}

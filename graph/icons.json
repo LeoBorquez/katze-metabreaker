@@ -1,0 +1,463 @@
+{
+ "alakazam-dudunsparce": [
+  "alakazam",
+  "dudunsparce"
+ ],
+ "alakazam-dusknoir": [
+  "alakazam",
+  "dusknoir"
+ ],
+ "alakazam-meg": [
+  "alakazam"
+ ],
+ "alolan-exeggutor-ex": [
+  "exeggutor-alola"
+ ],
+ "archaludon-dudunsparce": [
+  "archaludon",
+  "dudunsparce"
+ ],
+ "archaludon-ex": [
+  "archaludon"
+ ],
+ "archaludon-zoroark": [
+  "archaludon",
+  "zoroark"
+ ],
+ "azumarill-ssp": [
+  "azumarill"
+ ],
+ "basic-box-m": [
+  "kangaskhan-mega",
+  "clefairy"
+ ],
+ "beedrill-ex-cri": [
+  "beedrill"
+ ],
+ "blaziken-ex-jtg": [
+  "blaziken"
+ ],
+ "blaziken-zoroark": [
+  "blaziken",
+  "zoroark"
+ ],
+ "bloodmoon-ursaluna-sfa": [
+  "ursaluna-bloodmoon"
+ ],
+ "ceruledge-ex": [
+  "ceruledge"
+ ],
+ "cinccino-ex": [
+  "cinccino"
+ ],
+ "cinderace-ex": [
+  "cinderace"
+ ],
+ "clefairy-ogerpon": [
+  "clefairy",
+  "ogerpon"
+ ],
+ "cornerstone-mask-ogerpon-ex": [
+  "ogerpon-cornerstone"
+ ],
+ "crustle-dri": [
+  "crustle"
+ ],
+ "cynthia-garchomp-ex": [
+  "garchomp"
+ ],
+ "decidueye-ex": [
+  "decidueye"
+ ],
+ "dhelmise-pbl": [
+  "dhelmise",
+  "banette"
+ ],
+ "diancie-dusknoir": [
+  "diancie-mega",
+  "dusknoir"
+ ],
+ "doublade-por": [
+  "doublade"
+ ],
+ "dragapult-alakazam": [
+  "dragapult",
+  "alakazam"
+ ],
+ "dragapult-blaziken": [
+  "dragapult",
+  "blaziken"
+ ],
+ "dragapult-dudunsparce": [
+  "dragapult",
+  "dudunsparce"
+ ],
+ "dragapult-dusknoir": [
+  "dragapult",
+  "dusknoir"
+ ],
+ "dragapult-ex": [
+  "dragapult"
+ ],
+ "dragapult-froslass": [
+  "dragapult",
+  "froslass"
+ ],
+ "dragapult-iron-thorns": [
+  "dragapult",
+  "iron-thorns"
+ ],
+ "dragapult-zoroark": [
+  "dragapult",
+  "zoroark"
+ ],
+ "dragonite-eelektrik": [
+  "dragonite-mega",
+  "eelektrik"
+ ],
+ "eelektrik-blk": [
+  "eelektrik"
+ ],
+ "ethan-magcargo": [
+  "magcargo",
+  "ho-oh"
+ ],
+ "ethan-typhlosion": [
+  "typhlosion"
+ ],
+ "festival-lead": [
+  "dipplin",
+  "thwackey"
+ ],
+ "flareon-ex": [
+  "flareon"
+ ],
+ "flareon-noctowl": [
+  "flareon",
+  "noctowl"
+ ],
+ "froslass-munkidori": [
+  "froslass",
+  "munkidori"
+ ],
+ "gengar-ex": [
+  "gengar"
+ ],
+ "gouging-fire-ex": [
+  "gouging-fire"
+ ],
+ "greninja-ex": [
+  "greninja"
+ ],
+ "greninja-froslass": [
+  "greninja",
+  "froslass"
+ ],
+ "grimmsnarl-froslass": [
+  "grimmsnarl",
+  "froslass"
+ ],
+ "hop-zacian": [
+  "zacian-crowned",
+  "snorlax"
+ ],
+ "hops-trevenant": [
+  "trevenant"
+ ],
+ "hydrapple-ex": [
+  "hydrapple"
+ ],
+ "hydreigon-ex": [
+  "hydreigon"
+ ],
+ "igglybuff-30c": [
+  "igglybuff"
+ ],
+ "incineroar-ex": [
+  "incineroar"
+ ],
+ "iono-bellibolt": [
+  "bellibolt",
+  "voltorb"
+ ],
+ "iron-thorns-ex": [
+  "iron-thorns"
+ ],
+ "jellicent-dusknoir": [
+  "jellicent",
+  "dusknoir"
+ ],
+ "joltik-box": [
+  "joltik",
+  "pikachu"
+ ],
+ "kangaskhan-bouffalant": [
+  "kangaskhan-mega",
+  "bouffalant"
+ ],
+ "lillie-clefairy": [
+  "clefairy"
+ ],
+ "lopunny-dudunsparce": [
+  "lopunny-mega",
+  "dudunsparce"
+ ],
+ "lopunny-dusknoir": [
+  "lopunny-mega",
+  "dusknoir"
+ ],
+ "lucario-hariyama": [
+  "lucario-mega",
+  "hariyama"
+ ],
+ "luxray-ex": [
+  "luxray"
+ ],
+ "mamoswine-ex": [
+  "mamoswine"
+ ],
+ "manectric-eelektrik": [
+  "manectric-mega",
+  "eelektrik"
+ ],
+ "marnie-grimmsnarl-ex": [
+  "grimmsnarl"
+ ],
+ "mega-abomasnow-ex": [
+  "abomasnow-mega"
+ ],
+ "mega-absol-box": [
+  "absol-mega",
+  "kangaskhan-mega"
+ ],
+ "mega-absol-mega-audino": [
+  "absol-mega",
+  "audino-mega"
+ ],
+ "mega-camerupt-ex": [
+  "camerupt-mega"
+ ],
+ "mega-chandelure-ex": [
+  "chandelure-mega"
+ ],
+ "mega-charizard-x-ex": [
+  "charizard-mega-x"
+ ],
+ "mega-charizard-y-ex": [
+  "charizard-mega-y"
+ ],
+ "mega-darkrai-ex": [
+  "darkrai-mega"
+ ],
+ "mega-dragonite-ex": [
+  "dragonite-mega"
+ ],
+ "mega-excadrill-ex": [
+  "excadrill-mega"
+ ],
+ "mega-feraligatr-ex": [
+  "feraligatr-mega"
+ ],
+ "mega-froslass-dudunsparce": [
+  "froslass-mega",
+  "dudunsparce"
+ ],
+ "mega-froslass-ex": [
+  "froslass-mega"
+ ],
+ "mega-gengar-ex": [
+  "gengar-mega"
+ ],
+ "mega-golisopod-ex": [
+  "golisopod-mega"
+ ],
+ "mega-greninja-ex": [
+  "greninja-mega"
+ ],
+ "mega-latias-ex": [
+  "latias-mega"
+ ],
+ "mega-lopunny-ex": [
+  "lopunny-mega"
+ ],
+ "mega-lucario-ex": [
+  "lucario-mega"
+ ],
+ "mega-malamar-ex": [
+  "malamar-mega"
+ ],
+ "mega-manectric-ex-meg": [
+  "manectric-mega"
+ ],
+ "mega-rayquaza-ex": [
+  "rayquaza-mega"
+ ],
+ "mega-sharpedo-ex": [
+  "sharpedo-mega"
+ ],
+ "mega-starmie-ex": [
+  "starmie-mega"
+ ],
+ "mega-venusaur-ex": [
+  "venusaur-mega"
+ ],
+ "mega-zygarde-ex": [
+  "zygarde-mega"
+ ],
+ "meowscarada-ex": [
+  "meowscarada"
+ ],
+ "metagross-cri": [
+  "metagross"
+ ],
+ "mew-ex-30c": [
+  "mew",
+  "clefairy"
+ ],
+ "milotic-ex": [
+  "milotic"
+ ],
+ "miraidon-ex": [
+  "miraidon"
+ ],
+ "misty-gyarados": [
+  "gyarados",
+  "psyduck"
+ ],
+ "n-zoroark": [
+  "zoroark"
+ ],
+ "ogerpon-meganium": [
+  "ogerpon",
+  "meganium"
+ ],
+ "ogerpon-meganium-arboliva": [
+  "ogerpon",
+  "arboliva"
+ ],
+ "ogerpon-meganium-hydrapple": [
+  "ogerpon",
+  "hydrapple"
+ ],
+ "okidogi-barbaracle": [
+  "okidogi",
+  "barbaracle"
+ ],
+ "okidogi-twm": [
+  "okidogi"
+ ],
+ "other": [
+  "substitute"
+ ],
+ "palafin-ex": [
+  "palafin-hero"
+ ],
+ "paldean-tauros-pfl": [
+  "tauros-paldea"
+ ],
+ "raging-bolt-ex": [
+  "raging-bolt"
+ ],
+ "raging-bolt-ogerpon": [
+  "raging-bolt",
+  "ogerpon"
+ ],
+ "rocket-mewtwo-ex": [
+  "mewtwo",
+  "spidops"
+ ],
+ "rocket-nidoking-ex": [
+  "nidoking"
+ ],
+ "rocket-porygon-z": [
+  "porygon-z"
+ ],
+ "rocket-spidops": [
+  "spidops"
+ ],
+ "rockets-honchkrow": [
+  "honchkrow",
+  "porygon2"
+ ],
+ "salamence-ex": [
+  "salamence"
+ ],
+ "scizor-ex": [
+  "scizor"
+ ],
+ "scovillain-ex": [
+  "scovillain"
+ ],
+ "seaking-pre": [
+  "seaking",
+  "thwackey"
+ ],
+ "sharpedo-toxtricity": [
+  "sharpedo-mega",
+  "toxtricity"
+ ],
+ "sinistcha-ogerpon": [
+  "sinistcha",
+  "ogerpon"
+ ],
+ "slaking-ex": [
+  "slaking"
+ ],
+ "slowking-scr": [
+  "slowking"
+ ],
+ "starmie-dusknoir": [
+  "starmie-mega",
+  "dusknoir"
+ ],
+ "starmie-froslass": [
+  "starmie-mega",
+  "froslass"
+ ],
+ "stevens-metagross": [
+  "metagross"
+ ],
+ "talonflame-dusknoir": [
+  "talonflame",
+  "dusknoir"
+ ],
+ "tapu-koko-spread": [
+  "tapu-koko"
+ ],
+ "tera-box": [
+  "noctowl",
+  "ogerpon-wellspring"
+ ],
+ "terapagos-noctowl": [
+  "terapagos",
+  "noctowl"
+ ],
+ "toucannon-pbl": [
+  "toucannon"
+ ],
+ "toxtricity-box": [
+  "toxtricity",
+  "absol-mega"
+ ],
+ "toxtricity-brute-bonnet": [
+  "toxtricity",
+  "brute-bonnet"
+ ],
+ "toxtricity-pfl": [
+  "toxtricity"
+ ],
+ "ursaluna-lunatone": [
+  "ursaluna-bloodmoon",
+  "lunatone"
+ ],
+ "wailord-ex-pbl": [
+  "wailord"
+ ],
+ "yanmega-ex": [
+  "yanmega"
+ ],
+ "zygarde-barbaracle": [
+  "zygarde-mega",
+  "barbaracle"
+ ]
+}

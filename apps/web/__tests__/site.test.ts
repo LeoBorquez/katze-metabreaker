@@ -1,7 +1,10 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { getDeck, getSavedList, getSite, savedListIds } from '@/lib/data';
 import { listText, verdict } from '@/lib/format';
-import { layout, WIDTH } from '@/lib/layout';
+import { LABEL, layout, WIDTH } from '@/lib/layout';
+import { spritesOf } from '@/lib/sprites';
 
 const site = getSite();
 
@@ -35,18 +38,28 @@ describe('verdict', () => {
   });
 });
 
-describe('matchup map', () => {
-  it('never overlaps two decks or leaves the drawing', () => {
+describe('sprites', () => {
+  it('has a file for every sprite it names', () => {
     for (const d of site.decks) {
-      const { nodes, top, bottom } = layout(d.vs);
+      for (const s of spritesOf(d.id)) {
+        expect(fs.existsSync(path.join('public', 'sprites', `${s.name}.png`)), s.name).toBe(true);
+      }
+    }
+  });
+});
+
+describe('matchup map', () => {
+  it('never overlaps two decks or leaves the court', () => {
+    for (const d of site.decks) {
+      const { nodes, top, bottom } = layout(d.id, d.vs);
       nodes.forEach((a, i) => {
         expect(a.x - a.w / 2).toBeGreaterThanOrEqual(0);
         expect(a.x + a.w / 2).toBeLessThanOrEqual(WIDTH);
-        expect(a.y - a.r).toBeGreaterThan(top);
-        expect(a.y + a.r).toBeLessThan(bottom);
+        expect(a.y - a.up).toBeGreaterThanOrEqual(top);
+        expect(a.y + LABEL).toBeLessThanOrEqual(bottom);
         for (const b of nodes.slice(i + 1)) {
-          const apart =
-            Math.abs(a.x - b.x) > (a.w + b.w) / 2 || Math.abs(a.y - b.y) > a.r + b.r + 30;
+          const [high, low] = a.y < b.y ? [a, b] : [b, a];
+          const apart = Math.abs(a.x - b.x) >= (a.w + b.w) / 2 || high.y + LABEL < low.y - low.up;
           expect(apart, `${d.name}: ${a.name} and ${b.name}`).toBe(true);
         }
       });

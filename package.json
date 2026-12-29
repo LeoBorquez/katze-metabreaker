@@ -3,7 +3,7 @@
   "private": true,
   "packageManager": "pnpm@9.12.3",
   "scripts": {
-    "data": "python3 graph/meta.py build && python3 graph/meta.py export",
+    "data": "python3 graph/meta.py build && python3 graph/meta.py export && python3 graph/meta.py sprites",
     "lint": "pnpm -r lint",
     "format": "prettier -w .",
     "typecheck": "pnpm -r typecheck",

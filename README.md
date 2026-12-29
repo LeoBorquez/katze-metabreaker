@@ -17,6 +17,8 @@ Limitless API ──► graph/events/*.json.gz ──► graph/meta.db ──►
 ```
 
 - `graph/meta.py`: downloads tournaments, builds the graph, answers questions. Standard library Python.
+- `graph/icons.json`: which Pokémon stand for each deck, as Limitless draws them. `meta.py sprites` copies those images into
+  the website when it is built. They are not kept in git.
 - `graph/config.json`: time window, smallest tournament, and `format_start`.
 - `content/lists/`: decklists kept by hand. Name the file after the deck's id and it shows up on that deck's page.
 - `apps/web/`: Next.js static site.
