@@ -1,0 +1,79 @@
+name: pages
+
+# Once a day: save new tournaments, commit them, then publish the site.
+# On a push to main: publish the site with the data already in the repo.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # commits new files in graph/
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Save new tournaments
+        if: github.event_name != 'push'
+        run: python3 graph/meta.py fetch
+
+      - run: python3 graph/meta.py build
+
+      - name: Look up new cards
+        if: github.event_name != 'push'
+        # A missing card description is not a reason to skip the day's update.
+        continue-on-error: true
+        run: python3 graph/meta.py cards
+
+      - name: Commit new data
+        if: github.event_name != 'push'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add graph/events graph/cards.json
+          git diff --cached --quiet || (git commit -m 'Add new tournaments' && git pull --rebase && git push)
+
+      - run: python3 graph/meta.py export
+
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: make test
+      - id: pages
+        uses: actions/configure-pages@v5
+      - run: pnpm build
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/web/out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

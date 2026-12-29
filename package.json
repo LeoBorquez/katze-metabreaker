@@ -1,0 +1,17 @@
+{
+  "name": "katze-metabreaker",
+  "private": true,
+  "packageManager": "pnpm@9.12.3",
+  "scripts": {
+    "data": "python3 graph/meta.py build && python3 graph/meta.py export",
+    "lint": "pnpm -r lint",
+    "format": "prettier -w .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "dev": "pnpm --filter @katze/web dev",
+    "build": "pnpm --filter @katze/web build"
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3"
+  }
+}

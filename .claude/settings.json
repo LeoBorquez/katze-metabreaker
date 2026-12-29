@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm --filter @katze/* *)",
+      "Bash(pnpm install)",
+      "Bash(pnpm dlx shadcn@latest add *)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git branch *)",
+      "Bash(git stash *)",
+      "Bash(git worktree *)"
+    ],
+    "deny": ["Bash(git push --force*)", "Bash(rm -rf *)"]
+  },
+  "model": "claude-sonnet-4-6"
+}

@@ -1,0 +1,41 @@
+import type { Metadata } from 'next';
+import { getSite } from '@/lib/data';
+
+export const metadata: Metadata = { title: 'How it works' };
+
+export default function AboutPage() {
+  const { minPlayers } = getSite();
+  return (
+    <div className="prose-page">
+      <h1>How it works</h1>
+      <p>
+        Every deck and every card is a point in a graph, and tournament results are the lines
+        between them. Decks connect to the decks they beat, to the cards they play, and to the cards
+        that changed how they did against each opponent.
+      </p>
+      <h2>Where the numbers come from</h2>
+      <p>
+        Standard format tournaments on Limitless with {minPlayers} or more players, from the last
+        four weeks. The site updates once a day. Ties count as half a win. These are online
+        tournaments, so expect your local shop or a Regional to look different.
+      </p>
+      <h2>When a matchup counts as good or bad</h2>
+      <p>
+        Below 45% is losing and above 55% is winning. A hollow circle means the result could still
+        be luck: with that few matches, an even matchup would often look the same.
+      </p>
+      <h2>What a card&apos;s effect means</h2>
+      <p>
+        It is the win rate of lists with the card minus lists without it, after taking out how hard
+        each opponent is. The ± is the 95% margin, and only cards clearly above or below zero are
+        listed. Good players may pick a card first and win for other reasons, and with hundreds of
+        cards compared, a few will look good by chance. Use it to choose what to test.
+      </p>
+      <h2>Known gaps</h2>
+      <p>
+        Different cards with the same name are counted as one card. Decks are named by Limitless, so
+        two builds of the same deck can share a name. Player names are not stored.
+      </p>
+    </div>
+  );
+}

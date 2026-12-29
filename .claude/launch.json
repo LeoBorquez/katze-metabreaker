@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "katze-web",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@katze/web", "exec", "next", "dev", "-p", "3000"],
+      "port": 3000
+    },
+    {
+      "name": "site-build",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "4173", "--directory", "apps/web/out"],
+      "port": 4173
+    }
+  ]
+}

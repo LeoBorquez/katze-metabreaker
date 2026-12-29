@@ -1,0 +1,2204 @@
+{
+ "AZ's Tranquility": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "AZ's Tranquility Trainer - Supporter Switch your Active Pokémon with 1 of your Benched Pokémon. If you moved a Pokémon ex to your Bench in this way, heal 80 damage from that Pokémon."
+ },
+ "Aarune": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Aarune Trainer - Supporter Search your deck for up to 3 in any combination of Supporter and Stadium cards, reveal them, and put them into your hand. Then, shuffle your deck."
+ },
+ "Abra": {
+  "type": "Psychic",
+  "hp": 50,
+  "weakness": "Darkness",
+  "text": "Abra - Psychic - 50 HP Pokémon - Basic P Teleportation Attack 10 Switch this Pokémon with 1 of your Benched Pokémon. Weakness: Darkness Resistance: Fighting Retreat: 1"
+ },
+ "Academy at Night": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Academy at Night Trainer - Stadium Once during each player's turn, that player may put a card from their hand on top of their deck."
+ },
+ "Accompanying Flute": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Accompanying Flute Trainer - Item Reveal the top 5 cards of your opponent's deck. You may choose any number of Basic Pokémon you find there and put those Pokémon onto their Bench. Your opponent shuffles the other cards back into their deck."
+ },
+ "Acerola's Mischief": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Acerola's Mischief Trainer - Supporter You can use this card only if your opponent has 2 or fewer Prize cards remaining. Choose 1 of your Pokémon in play. During your opponent's next turn, prevent all damage from and effects of attacks done to that Pokémon by your opponent's Pokémon ex."
+ },
+ "Adventure Lantern": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Adventure Lantern Trainer - Item Search your deck for a Basic [ R ] Energy card and a Basic [ L ] Energy card, reveal them, and put them into your hand. Then, shuffle your deck."
+ },
+ "Aegislash": {
+  "type": "Metal",
+  "hp": 150,
+  "weakness": "Fire",
+  "text": "Aegislash - Metal - 150 HP Pokémon - Stage 2 - Evolves from Doublade CCC Slash 80 MCCC Metal Slash 230 During your next turn, this Pokémon can't use attacks. Weakness: Fire Resistance: Grass Retreat: 3"
+ },
+ "Air Balloon": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Air Balloon Trainer - Tool The Retreat Cost of the Pokémon this card is attached to is [ C ] [ C ] less."
+ },
+ "Alakazam": {
+  "type": "Psychic",
+  "hp": 140,
+  "weakness": "Darkness",
+  "text": "Alakazam - Psychic - 140 HP Pokémon - Stage 2 - Evolves from Kadabra Ability: Psychic Draw Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Draw 3 cards. P Powerful Hand Place 2 damage counters on your opponent's Active Pokémon for each card in your hand. Weakness: Darkness Resistance: Fighting Retreat: 1"
+ },
+ "Annihilape": {
+  "type": "Fighting",
+  "hp": 140,
+  "weakness": "Psychic",
+  "text": "Annihilape - Fighting - 140 HP Pokémon - Stage 2 - Evolves from Primeape F Tantrum 130 This Pokémon is now Confused. FC Destined Fight Both Active Pokémon are Knocked Out. Weakness: Psychic Resistance: none Retreat: 2"
+ },
+ "Applin": {
+  "type": "Grass",
+  "hp": 40,
+  "weakness": "Fire",
+  "text": "Applin - Grass - 40 HP Pokémon - Basic G Tumbling Attack 10+ Flip a coin. If heads, this attack does 20 more damage. Weakness: Fire Resistance: none Retreat: 1"
+ },
+ "Arboliva ex": {
+  "type": "Grass",
+  "hp": 310,
+  "weakness": "Fire",
+  "text": "Arboliva ex - Grass - 310 HP Pokémon - Stage 2 - Evolves from Dolliv G Oil Salvo Choose 1 of your opponent's Pokémon 6 times. (You can choose the same Pokémon more than once.) For each time you chose a Pokémon, do 20 damage to it. This damage isn't affected by Weakness or Resistance. CCC Aroma Shot 160 This Pokémon recovers from all Special Conditions. Weakness: Fire Resistance: none Retreat: 2"
+ },
+ "Archaludon ex": {
+  "type": "Metal",
+  "hp": 300,
+  "weakness": "Fire",
+  "text": "Archaludon ex - Metal - 300 HP Pokémon - Stage 1 - Evolves from Duraludon Ability: Assemble Alloy When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may attach up to 2 Basic [ M ] Energy cards from your discard pile to your [ M ] Pokémon in any way you like. MMM Metal Defender 220 During your opponent's next turn, this Pokémon has no Weakness. Weakness: Fire Resistance: Grass Retreat: 2"
+ },
+ "Area Zero Underdepths": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Area Zero Underdepths Trainer - Stadium Each player who has any Tera Pokémon in play can have up to 8 Pokémon on their Bench. If a player no longer has any Tera Pokémon in play, that player discards Pokémon from their Bench until they have 5. When this card leaves play, both players discard Pokémon from their Bench until they have 5, and the player who played this card discards first."
+ },
+ "Azurill": {
+  "type": "Colorless",
+  "hp": 30,
+  "weakness": "Fighting",
+  "text": "Azurill - Colorless - 30 HP Pokémon - Basic 0 Bouncy-Bounce Charge Search your deck for an Energy card and attach it to 1 of your Benched Pokémon. Then, shuffle your deck. Weakness: Fighting Resistance: none Retreat: 0"
+ },
+ "Backtrack Badge": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Backtrack Badge Trainer - Tool Once during your turn, after you flip any coins for an attack of the [ C ] Pokémon this card is attached to, you may ignore all results of those coin flips and begin flipping those coins again."
+ },
+ "Banette": {
+  "type": "Psychic",
+  "hp": 80,
+  "weakness": "Darkness",
+  "text": "Banette - Psychic - 80 HP Pokémon - Stage 1 - Evolves from Shuppet Ability: Hide 'n' Sneak Prevent all effects of your opponent's Pokémon's attacks and Abilities done to this Pokémon. (Damage is not an effect.) P Puppet Pull 80 You may search your deck for a card and put it into your hand. Then, shuffle your deck. Weakness: Darkness Resistance: Fighting Retreat: 1"
+ },
+ "Barbaracle": {
+  "type": "Fighting",
+  "hp": 130,
+  "weakness": "Grass",
+  "text": "Barbaracle - Fighting - 130 HP Pokémon - Stage 1 - Evolves from Binacle Ability: Stone Arms Once during your turn, you may use this Ability. Attach a Basic [ F ] Energy card from your hand to 1 of your [ F ] Pokémon. FFC Hammer In 80 Weakness: Grass Resistance: none Retreat: 2"
+ },
+ "Battle Cage": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Battle Cage Trainer - Stadium Prevent all damage counters from being placed on Benched Pokémon (both yours and your opponent's) by effects of attacks and Abilities from the opponent's Pokémon. (Damage from attacks is still taken.)"
+ },
+ "Bayleef": {
+  "type": "Grass",
+  "hp": 110,
+  "weakness": "Fire",
+  "text": "Bayleef - Grass - 110 HP Pokémon - Stage 1 - Evolves from Chikorita GC Push Down 50 Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.) Weakness: Fire Resistance: none Retreat: 2"
+ },
+ "Beedrill ex": {
+  "type": "Grass",
+  "hp": 310,
+  "weakness": "Fire",
+  "text": "Beedrill ex - Grass - 310 HP Pokémon - Stage 2 - Evolves from Kakuna G Rumbling Bees 110× This attack does 110 damage for each of your Beedrill and Beedrill ex in play. Weakness: Fire Resistance: none Retreat: 1"
+ },
+ "Beldum": {
+  "type": "Metal",
+  "hp": 70,
+  "weakness": "Fire",
+  "text": "Beldum - Metal - 70 HP Pokémon - Basic M Dig Claws 10 MCC Iron Tackle 50 This Pokémon also does 10 damage to itself. Weakness: Fire Resistance: Grass Retreat: 1"
+ },
+ "Binacle": {
+  "type": "Fighting",
+  "hp": 80,
+  "weakness": "Grass",
+  "text": "Binacle - Fighting - 80 HP Pokémon - Basic F Double Draw Draw 2 cards. FF Scratch 30 Weakness: Grass Resistance: none Retreat: 2"
+ },
+ "Binding Mochi": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Binding Mochi Trainer - Tool Attacks used by the Poisoned Pokémon this card is attached to do 40 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance) ."
+ },
+ "Black Belt's Training": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Black Belt's Training Trainer - Supporter During this turn, attacks used by your Pokémon do 40 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance) ."
+ },
+ "Blaziken ex": {
+  "type": "Fire",
+  "hp": 320,
+  "weakness": "Water",
+  "text": "Blaziken ex - Fire - 320 HP Pokémon - Stage 2 - Evolves from Combusken Ability: Seething Spirit Once during your turn, you may attach a Basic Energy card from your discard pile to 1 of your Pokémon. RC Smolder-sault 200 During your next turn, this Pokémon can't attack. Weakness: Water Resistance: none Retreat: 2"
+ },
+ "Bloodmoon Ursaluna": {
+  "type": "Fighting",
+  "hp": 150,
+  "weakness": "Grass",
+  "text": "Bloodmoon Ursaluna - Fighting - 150 HP Pokémon - Basic Ability: Battle-Hardened When you play this Pokémon from your hand onto your Bench during your turn, you may attach up to 2 Basic [ F ] Energy cards from your hand to this Pokémon. FFC Mad Bite 100+ This attack does 30 more damage for each damage counter on your opponent's Active Pokémon. Weakness: Grass Resistance: none Retreat: 4"
+ },
+ "Bloodmoon Ursaluna ex": {
+  "type": "Colorless",
+  "hp": 260,
+  "weakness": "Fighting",
+  "text": "Bloodmoon Ursaluna ex - Colorless - 260 HP Pokémon - Basic Ability: Seasoned Skill Blood Moon used by this Pokémon costs [ C ] less for each Prize card your opponent has taken. CCCCC Blood Moon 240 During your next turn, this Pokémon can't attack. Weakness: Fighting Resistance: none Retreat: 3"
+ },
+ "Blowtorch": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Blowtorch Trainer - Item You can use this card only if you discard a Basic [ R ] Energy card from your hand. Discard a Pokémon Tool or Special Energy card from 1 of your opponent's Pokémon, or discard a Stadium in play."
+ },
+ "Boomerang Energy": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Boomerang Energy Energy - Special Energy As long as this card is attached to a Pokémon, it provides [ C ] Energy. If this card is discarded by an effect of an attack used by the Pokémon this card is attached to, attach this card from your discard pile to that Pokémon after attacking."
+ },
+ "Boss's Orders": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Boss's Orders Trainer - Supporter Switch 1 of your opponent's Benched Pokémon with their Active Pokémon."
+ },
+ "Bouffalant": {
+  "type": "Colorless",
+  "hp": 100,
+  "weakness": "Fighting",
+  "text": "Bouffalant - Colorless - 100 HP Pokémon - Basic Ability: Curly Wall As long as you have at least 1 other Bouffalant in play, all of your Basic [ C ] Pokémon take 60 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance) . The effect of Curly Wall doesn't stack. CCC Boundless Power 130 During your next turn, this Pokémon can't attack. Weakness: Fighting Resistance: none Retreat: 2"
+ },
+ "Brave Bangle": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Brave Bangle Trainer - Tool If the Pokémon this card is attached to doesn't have a Rule Box, the attacks it uses do 30 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance) . (Pokémon ex, Pokémon V, etc. have Rule Boxes.)"
+ },
+ "Briar": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Briar Trainer - Supporter You can use this card only if your opponent has exactly 2 Prize cards remaining. During this turn, if your opponent's Active Pokémon is Knocked Out by damage from an attack used by your Tera Pokémon, take 1 more Prize card."
+ },
+ "Brilliant Blender": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Brilliant Blender Trainer - Item Search your deck for up to 5 cards and discard them. Then, shuffle your deck."
+ },
+ "Brock's Scouting": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Brock's Scouting Trainer - Supporter Search your deck for up to 2 Basic Pokémon or 1 Evolution Pokémon, reveal them, and put them into your hand. Then, shuffle your deck."
+ },
+ "Bronzong": {
+  "type": "Psychic",
+  "hp": 110,
+  "weakness": "Darkness",
+  "text": "Bronzong - Psychic - 110 HP Pokémon - Stage 1 - Evolves from Bronzor P Evolution Jammer 30 During your opponent's next turn, they can't play any Pokémon from their hand to evolve their Pokémon. PCC Super Psy Bolt 100 Weakness: Darkness Resistance: Fighting Retreat: 3"
+ },
+ "Bronzor": {
+  "type": "Psychic",
+  "hp": 80,
+  "weakness": "Darkness",
+  "text": "Bronzor - Psychic - 80 HP Pokémon - Basic P Mirror Attack 10+ If your opponent's Active Pokémon is a [ P ] Pokémon, this attack does 30 more damage. Weakness: Darkness Resistance: Fighting Retreat: 3"
+ },
+ "Brute Bonnet": {
+  "type": "Darkness",
+  "hp": 120,
+  "weakness": "Grass",
+  "text": "Brute Bonnet - Darkness - 120 HP Pokémon - Basic D Poison Spray Your opponent's Active Pokémon is now Poisoned. DDD Relentless Punches 50+ This attack does 50 more damage for each damage counter on your opponent's Active Pokémon. Weakness: Grass Resistance: none Retreat: 3"
+ },
+ "Bubbly Water Energy": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Bubbly Water Energy Energy - Special Energy As long as this card is attached to a Pokémon, it provides [ W ] Energy. The [ W ] Pokémon this card is attached to recovers from all Special Conditions and can't be affected by any Special Conditions."
+ },
+ "Buddy-Buddy Poffin": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Buddy-Buddy Poffin Trainer - Item Search your deck for up to 2 Basic Pokémon with 70 HP or less and put them onto your Bench. Then, shuffle your deck."
+ },
+ "Budew": {
+  "type": "Grass",
+  "hp": 30,
+  "weakness": "Fire",
+  "text": "Budew - Grass - 30 HP Pokémon - Basic 0 Itchy Pollen 10 During your opponent's next turn, they can't play any Item cards from their hand. Weakness: Fire Resistance: none Retreat: 0"
+ },
+ "Bug Catching Set": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Bug Catching Set Trainer - Item Look at the top 7 cards of your deck. You may reveal up to 2 in any combination of [ G ] Pokémon and Basic [ G ] Energy cards you find there and put them into your hand. Shuffle the other cards back into your deck."
+ },
+ "Bulbasaur": {
+  "type": "Grass",
+  "hp": 80,
+  "weakness": "Fire",
+  "text": "Bulbasaur - Grass - 80 HP Pokémon - Basic G Bind Down 10 During your opponent's next turn, the Defending Pokémon can't retreat. Weakness: Fire Resistance: none Retreat: 2"
+ },
+ "Buneary": {
+  "type": "Colorless",
+  "hp": 70,
+  "weakness": "Fighting",
+  "text": "Buneary - Colorless - 70 HP Pokémon - Basic C Run Around Switch this Pokémon with 1 of your Benched Pokémon. CC Kick 20 Weakness: Fighting Resistance: none Retreat: 1"
+ },
+ "Cacnea": {
+  "type": "Grass",
+  "hp": 70,
+  "weakness": "Fire",
+  "text": "Cacnea - Grass - 70 HP Pokémon - Basic C Knock Away 10+ Flip a coin. If heads, this attack does 10 more damage. Weakness: Fire Resistance: none Retreat: 2"
+ },
+ "Cacturne": {
+  "type": "Grass",
+  "hp": 130,
+  "weakness": "Fire",
+  "text": "Cacturne - Grass - 130 HP Pokémon - Stage 1 - Evolves from Cacnea C Linear Attack This attack does 30 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) G Punishing Needles 10+ This attack does 50 more damage for each of your opponent's Pokémon in play that has an Ability. Weakness: Fire Resistance: none Retreat: 2"
+ },
+ "Camerupt": {
+  "type": "Fire",
+  "hp": 140,
+  "weakness": "Water",
+  "text": "Camerupt - Fire - 140 HP Pokémon - Stage 1 - Evolves from Numel R Roasting Burn 110 If your opponent's Active Pokémon isn't Burned, this attack does nothing. RCCC Power Stomp 170 Discard 2 Energy from this Pokémon. Weakness: Water Resistance: none Retreat: 3"
+ },
+ "Canari": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Canari Trainer - Supporter You can use this card only if you discard another card from your hand. Search your deck for up to 4 [ L ] Pokémon, reveal them, and put them into your hand. Then, shuffle your deck."
+ },
+ "Carmine": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Carmine Trainer - Supporter If you go first, you may use this card during your first turn. Discard your hand and draw 5 cards."
+ },
+ "Carvanha": {
+  "type": "Darkness",
+  "hp": 70,
+  "weakness": "Grass",
+  "text": "Carvanha - Darkness - 70 HP Pokémon - Basic D Reckless Charge 30 This Pokémon also does 10 damage to itself. Weakness: Grass Resistance: none Retreat: 1"
+ },
+ "Celebi": {
+  "type": "Grass",
+  "hp": 80,
+  "weakness": "Fire",
+  "text": "Celebi - Grass - 80 HP Pokémon - Basic G Traverse Time Search your deck for up to 3 in any combination of [ G ] Pokémon and Stadium cards, reveal them, and put them into your hand. Then, shuffle your deck. G Solar Cutter 30 Weakness: Fire Resistance: none Retreat: 1"
+ },
+ "Ceruledge ex": {
+  "type": "Fire",
+  "hp": 270,
+  "weakness": "Water",
+  "text": "Ceruledge ex - Fire - 270 HP Pokémon - Stage 1 - Evolves from Charcadet Tera As long as this Pokémon is on your Bench, prevent all damage done to this Pokémon by attacks (both yours and your opponent’s) . R Abyssal Flames 30+ This attack does 20 more damage for each Energy card in your discard pile. RPM Raging Amethyst 280 Discard all Energy from this Pokémon. Weakness: Water Resistance: none Retreat: 2"
+ },
+ "Chandelure": {
+  "type": "Fire",
+  "hp": 130,
+  "weakness": "Water",
+  "text": "Chandelure - Fire - 130 HP Pokémon - Stage 2 - Evolves from Lampent Ability: Alluring Light Once during your turn, you may have each player draw a card. R Mind Ruler 30× This attack does 30 damage for each card in your opponent's hand. Weakness: Water Resistance: none Retreat: 2"
+ },
+ "Charcadet": {
+  "type": "Fire",
+  "hp": 70,
+  "weakness": "Water",
+  "text": "Charcadet - Fire - 70 HP Pokémon - Basic R Will-O-Wisp 20 Weakness: Water Resistance: none Retreat: 1"
+ },
+ "Charmander": {
+  "type": "Fire",
+  "hp": 80,
+  "weakness": "Water",
+  "text": "Charmander - Fire - 80 HP Pokémon - Basic Ability: Agile If this Pokémon has no Energy attached, it has no Retreat Cost. R Live Coal 20 Weakness: Water Resistance: none Retreat: 2"
+ },
+ "Charmeleon": {
+  "type": "Fire",
+  "hp": 110,
+  "weakness": "Water",
+  "text": "Charmeleon - Fire - 110 HP Pokémon - Stage 1 - Evolves from Charmander R Steady Firebreathing 40 Weakness: Water Resistance: none Retreat: 2"
+ },
+ "Chi-Yu": {
+  "type": "Fire",
+  "hp": 110,
+  "weakness": "Water",
+  "text": "Chi-Yu - Fire - 110 HP Pokémon - Basic C Allure Draw 2 cards. RC Ground Melter 60+ If a Stadium is in play, this attack does 60 more damage. Then, discard that Stadium. Weakness: Water Resistance: none Retreat: 1"
+ },
+ "Chien-Pao": {
+  "type": "Water",
+  "hp": 120,
+  "weakness": "Metal",
+  "text": "Chien-Pao - Water - 120 HP Pokémon - Basic Ability: Snow Sink When you play this Pokémon from your hand onto your Bench during your turn, you may discard a Stadium in play. WWC Icicle Loop 120 Put an Energy attached to this Pokémon into your hand. Weakness: Metal Resistance: none Retreat: 1"
+ },
+ "Chikorita": {
+  "type": "Grass",
+  "hp": 70,
+  "weakness": "Fire",
+  "text": "Chikorita - Grass - 70 HP Pokémon - Basic C Growl During your opponent's next turn, attacks used by the Defending Pokémon do 20 less damage (before applying Weakness and Resistance) . GG Seed Bomb 30 Weakness: Fire Resistance: none Retreat: 1"
+ },
+ "Cinccino ex": {
+  "type": "Colorless",
+  "hp": 240,
+  "weakness": "Fighting",
+  "text": "Cinccino ex - Colorless - 240 HP Pokémon - Stage 1 - Evolves from Minccino Ability: Smooth Coat If any damage is done to this Pokémon by attacks, flip a coin. If heads, prevent that damage. C Energized Slap 40× This attack does 40 damage for each Energy attached to this Pokémon. Weakness: Fighting Resistance: none Retreat: 1"
+ },
+ "Ciphermaniac's Codebreaking": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Ciphermaniac's Codebreaking Trainer - Supporter Search your deck for 2 cards, shuffle your deck, then put those cards on top of it in any order."
+ },
+ "Colress's Tenacity": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Colress's Tenacity Trainer - Supporter Search your deck for a Stadium card and an Energy card, reveal them, and put them into your hand. Then, shuffle your deck."
+ },
+ "Combusken": {
+  "type": "Fire",
+  "hp": 100,
+  "weakness": "Water",
+  "text": "Combusken - Fire - 100 HP Pokémon - Stage 1 - Evolves from Torchic C Combustion 20 RC Double Kick 40× Flip 2 coins. This attack does 40 damage for each heads. Weakness: Water Resistance: none Retreat: 2"
+ },
+ "Comfey": {
+  "type": "Psychic",
+  "hp": 70,
+  "weakness": "Metal",
+  "text": "Comfey - Psychic - 70 HP Pokémon - Basic P Flower Shower Each player draws 3 cards. P Play Rough 20+ Flip a coin. If heads, this attack does 20 more damage. Weakness: Metal Resistance: none Retreat: 1"
+ },
+ "Cornerstone Mask Ogerpon ex": {
+  "type": "Fighting",
+  "hp": 210,
+  "weakness": "Grass",
+  "text": "Cornerstone Mask Ogerpon ex - Fighting - 210 HP Pokémon - Basic Tera As long as this Pokémon is on your Bench, prevent all damage done to this Pokémon by attacks (both yours and your opponent’s) . Ability: Cornerstone Stance Prevent all damage from attacks done to this Pokémon by your opponent's Pokémon that have an Ability. FCC Demolish 140 This attack's damage isn't affected by Weakness or Resistance, or by any effects on your opponent's Active Pokémon. Weakness: Grass Resistance: none Retreat: 1"
+ },
+ "Crispin": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Crispin Trainer - Supporter Search your deck for up to 2 Basic Energy cards of different types, reveal them, and put 1 of them into your hand. Attach the other to 1 of your Pokémon. Then, shuffle your deck."
+ },
+ "Crushing Hammer": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Crushing Hammer Trainer - Item Flip a coin. If heads, discard an Energy attached to 1 of your opponent's Pokémon."
+ },
+ "Crustle": {
+  "type": "Grass",
+  "hp": 150,
+  "weakness": "Fire",
+  "text": "Crustle - Grass - 150 HP Pokémon - Stage 1 - Evolves from Dwebble Ability: Mysterious Rock Inn Prevent all damage done to this Pokémon by attacks from your opponent's Pokémon ex. GCC Superb Scissors 120 This attack's damage isn't affected by any effects on your opponent's Active Pokémon. Weakness: Fire Resistance: none Retreat: 3"
+ },
+ "Cynthia's Gabite": {
+  "type": "Fighting",
+  "hp": 100,
+  "weakness": "Grass",
+  "text": "Cynthia's Gabite - Fighting - 100 HP Pokémon - Stage 1 - Evolves from Cynthia's Gible Ability: Champion's Call Once during your turn, you may search your deck for a Cynthia's Pokémon, reveal it, and put it into your hand. Then, shuffle your deck. F Dragonslice 40 Weakness: Grass Resistance: none Retreat: 1"
+ },
+ "Cynthia's Garchomp ex": {
+  "type": "Fighting",
+  "hp": 330,
+  "weakness": "Grass",
+  "text": "Cynthia's Garchomp ex - Fighting - 330 HP Pokémon - Stage 2 - Evolves from Cynthia's Gabite F Corkscrew Dive 100 You may draw cards until you have 6 cards in your hand. FF Draconic Buster 260 Discard all Energy from this Pokémon. Weakness: Grass Resistance: none Retreat: 0"
+ },
+ "Cynthia's Gible": {
+  "type": "Fighting",
+  "hp": 70,
+  "weakness": "Grass",
+  "text": "Cynthia's Gible - Fighting - 70 HP Pokémon - Basic F Rock Hurl 20 This attack's damage isn't affected by Resistance. Weakness: Grass Resistance: none Retreat: 1"
+ },
+ "Cynthia's Power Weight": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Cynthia's Power Weight Trainer - Tool The Cynthia's Pokémon this card is attached to gets +70 HP."
+ },
+ "Cynthia's Roselia": {
+  "type": "Grass",
+  "hp": 70,
+  "weakness": "Fire",
+  "text": "Cynthia's Roselia - Grass - 70 HP Pokémon - Basic C Spike Sting 20 Weakness: Fire Resistance: none Retreat: 1"
+ },
+ "Cynthia's Roserade": {
+  "type": "Grass",
+  "hp": 130,
+  "weakness": "Fire",
+  "text": "Cynthia's Roserade - Grass - 130 HP Pokémon - Stage 1 - Evolves from Cynthia's Roselia Ability: Cheer On to Glory Attacks used by your Cynthia's Pokémon do 30 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance) . GCC Leaf Step 80 Weakness: Fire Resistance: none Retreat: 1"
+ },
+ "Cynthia's Spiritomb": {
+  "type": "Darkness",
+  "hp": 70,
+  "weakness": "Grass",
+  "text": "Cynthia's Spiritomb - Darkness - 70 HP Pokémon - Basic C Raging Curse 10× This attack does 10 damage for each damage counter on all of your Benched Cynthia's Pokémon. This attack's damage isn't affected by Weakness. Weakness: Grass Resistance: none Retreat: 1"
+ },
+ "Cyrano": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Cyrano Trainer - Supporter Search your deck for up to 3 Pokémon ex, reveal them, and put them into your hand. Then, shuffle your deck."
+ },
+ "Darkness Energy": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Darkness Energy Energy - Basic Energy"
+ },
+ "Dartrix": {
+  "type": "Grass",
+  "hp": 100,
+  "weakness": "Fire",
+  "text": "Dartrix - Grass - 100 HP Pokémon - Stage 1 - Evolves from Rowlet G Leafage 20 CCC Feather Shot Discard all Energy from this Pokémon, and this attack does 90 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) Weakness: Fire Resistance: none Retreat: 2"
+ },
+ "Dawn": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Dawn Trainer - Supporter Search your deck for a Basic Pokémon, a Stage 1 Pokémon, and a Stage 2 Pokémon, reveal them, and put them into your hand. Then, shuffle your deck."
+ },
+ "Decidueye ex": {
+  "type": "Grass",
+  "hp": 320,
+  "weakness": "Fire",
+  "text": "Decidueye ex - Grass - 320 HP Pokémon - Stage 2 - Evolves from Dartrix Ability: Sniper's Eye If your opponent has exactly 4 cards in their hand, ignore all [ C ] Energy in the costs of attacks used by this Pokémon. GCCC Crushing Arrow 240 Discard an Energy from your opponent's Active Pokémon. Weakness: Fire Resistance: none Retreat: 2"
+ },
+ "Deluxe Bomb": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Deluxe Bomb Trainer - Tool If the Pokémon this card is attached to is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out) , put 12 damage counters on the Attacking Pokémon. If you placed any damage counters in this way, discard this card."
+ },
+ "Dhelmise": {
+  "type": "Psychic",
+  "hp": 140,
+  "weakness": "Darkness",
+  "text": "Dhelmise - Psychic - 140 HP Pokémon - Basic P Vengeful Anchor 30+ If you have 4 or more Pokémon that have the Hide 'n' Sneak Ability in your discard pile, this attack does 140 more damage. Weakness: Darkness Resistance: Fighting Retreat: 3"
+ },
+ "Dipplin": {
+  "type": "Grass",
+  "hp": 80,
+  "weakness": "Fire",
+  "text": "Dipplin - Grass - 80 HP Pokémon - Stage 1 - Evolves from Applin Ability: Festival Lead If Festival Grounds is in play, this Pokémon may use an attack it has twice. If the first attack Knocks Out your opponent's Active Pokémon, you may attack again after your opponent chooses a new Active Pokémon. G Do the Wave 20× This attack does 20 damage for each of your Benched Pokémon. Weakness: Fire Resistance: none Retreat: 2"
+ },
+ "Dolliv": {
+  "type": "Grass",
+  "hp": 90,
+  "weakness": "Fire",
+  "text": "Dolliv - Grass - 90 HP Pokémon - Stage 1 - Evolves from Smoliv G Leaf Step 40 Weakness: Fire Resistance: none Retreat: 1"
+ },
+ "Doublade": {
+  "type": "Metal",
+  "hp": 100,
+  "weakness": "Fire",
+  "text": "Doublade - Metal - 100 HP Pokémon - Stage 1 - Evolves from Honedge CC Weaponized Swords 60× Reveal any number of Honedge, Doublade, and Aegislash from your hand, and this attack does 60 damage for each card you revealed in this way. Weakness: Fire Resistance: Grass Retreat: 2"
+ },
+ "Dragapult ex": {
+  "type": "Dragon",
+  "hp": 320,
+  "weakness": "none",
+  "text": "Dragapult ex - Dragon - 320 HP Pokémon - Stage 2 - Evolves from Drakloak Tera As long as this Pokémon is on your Bench, prevent all damage done to this Pokémon by attacks (both yours and your opponent’s) . C Jet Headbutt 70 RP Phantom Dive 200 Put 6 damage counters on your opponent's Benched Pokémon in any way you like. Weakness: none Resistance: none Retreat: 1"
+ },
+ "Drakloak": {
+  "type": "Dragon",
+  "hp": 90,
+  "weakness": "none",
+  "text": "Drakloak - Dragon - 90 HP Pokémon - Stage 1 - Evolves from Dreepy Ability: Recon Directive Once during your turn, you may look at the top 2 cards of your deck and put 1 of them into your hand. Put the other card on the bottom of your deck. RP Dragon Headbutt 70 Weakness: none Resistance: none Retreat: 1"
+ },
+ "Dreepy": {
+  "type": "Dragon",
+  "hp": 70,
+  "weakness": "none",
+  "text": "Dreepy - Dragon - 70 HP Pokémon - Basic P Petty Grudge 10 RP Bite 40 Weakness: none Resistance: none Retreat: 1"
+ },
+ "Drilbur": {
+  "type": "Fighting",
+  "hp": 70,
+  "weakness": "Grass",
+  "text": "Drilbur - Fighting - 70 HP Pokémon - Basic C Call for Family Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Then, shuffle your deck. CCC Dig Claws 50 Weakness: Grass Resistance: none Retreat: 2"
+ },
+ "Dudunsparce": {
+  "type": "Colorless",
+  "hp": 140,
+  "weakness": "Fighting",
+  "text": "Dudunsparce - Colorless - 140 HP Pokémon - Stage 1 - Evolves from Dunsparce Ability: Run Away Draw Once during your turn, you may draw 3 cards. If you drew any cards in this way, shuffle this Pokémon and all attached cards into your deck. CCC Land Crush 90 Weakness: Fighting Resistance: none Retreat: 3"
+ },
+ "Dudunsparce ex": {
+  "type": "Colorless",
+  "hp": 270,
+  "weakness": "Fighting",
+  "text": "Dudunsparce ex - Colorless - 270 HP Pokémon - Stage 1 - Evolves from Dunsparce C Tenacious Tail 60× This attack does 60 damage for each of your opponent's Pokémon ex in play. CCC Destructive Drill 150 This attack's damage isn't affected by any effects on your opponent's Active Pokémon. Weakness: Fighting Resistance: none Retreat: 3"
+ },
+ "Dunsparce": {
+  "type": "Colorless",
+  "hp": 60,
+  "weakness": "Fighting",
+  "text": "Dunsparce - Colorless - 60 HP Pokémon - Basic C Gnaw 10 CC Dig 30 Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon. Weakness: Fighting Resistance: none Retreat: 0"
+ },
+ "Duraludon": {
+  "type": "Metal",
+  "hp": 130,
+  "weakness": "Fire",
+  "text": "Duraludon - Metal - 130 HP Pokémon - Basic M Hammer In 30 MMC Raging Hammer 80+ This attack does 10 more damage for each damage counter on this Pokémon. Weakness: Fire Resistance: Grass Retreat: 2"
+ },
+ "Dusclops": {
+  "type": "Psychic",
+  "hp": 90,
+  "weakness": "Darkness",
+  "text": "Dusclops - Psychic - 90 HP Pokémon - Stage 1 - Evolves from Duskull Ability: Cursed Blast Once during your turn, you may put 5 damage counters on 1 of your opponent's Pokémon. If you use this Ability, this Pokémon is Knocked Out. PP Will-O-Wisp 50 Weakness: Darkness Resistance: Fighting Retreat: 2"
+ },
+ "Dusk Ball": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Dusk Ball Trainer - Item Look at the 7 cards from the bottom of your deck. Choose 1 Pokémon you find there, show it to your opponent, and put it into your hand. Put the remaining cards back on top of your deck. Shuffle your deck afterward."
+ },
+ "Dusknoir": {
+  "type": "Psychic",
+  "hp": 160,
+  "weakness": "Darkness",
+  "text": "Dusknoir - Psychic - 160 HP Pokémon - Stage 2 - Evolves from Dusclops Ability: Cursed Blast Once during your turn, you may put 13 damage counters on 1 of your opponent's Pokémon. If you use this Ability, this Pokémon is Knocked Out. PPC Shadow Bind 150 During your opponent's next turn, the Defending Pokémon can't retreat. Weakness: Darkness Resistance: Fighting Retreat: 3"
+ },
+ "Duskull": {
+  "type": "Psychic",
+  "hp": 60,
+  "weakness": "Darkness",
+  "text": "Duskull - Psychic - 60 HP Pokémon - Basic P Come and Get You Put up to 3 Duskull from your discard pile onto your Bench. PP Mumble 30 Weakness: Darkness Resistance: Fighting Retreat: 1"
+ },
+ "Dwebble": {
+  "type": "Grass",
+  "hp": 70,
+  "weakness": "Fire",
+  "text": "Dwebble - Grass - 70 HP Pokémon - Basic C Ascension Search your deck for a card that evolves from this Pokémon and put it onto this Pokémon to evolve it. Then, shuffle your deck. Weakness: Fire Resistance: none Retreat: 2"
+ },
+ "Eelektrik": {
+  "type": "Lightning",
+  "hp": 90,
+  "weakness": "Fighting",
+  "text": "Eelektrik - Lightning - 90 HP Pokémon - Stage 1 - Evolves from Tynamo Ability: Dynamotor Once during your turn (before your attack) , you may attach a [ L ] Energy card from your discard pile to 1 of your Benched Pokémon. LLC Electric Ball 50 Weakness: Fighting Resistance: none Retreat: 2"
+ },
+ "Eevee": {
+  "type": "Colorless",
+  "hp": 50,
+  "weakness": "Fighting",
+  "text": "Eevee - Colorless - 50 HP Pokémon - Basic Ability: Boosted Evolution As long as this Pokémon is in the Active Spot, it can evolve during your first turn or the turn you play it. CC Reckless Charge 30 This Pokémon also does 10 damage to itself. Weakness: Fighting Resistance: none Retreat: 1"
+ },
+ "Eevee ex": {
+  "type": "Colorless",
+  "hp": 200,
+  "weakness": "Fighting",
+  "text": "Eevee ex - Colorless - 200 HP Pokémon - Basic Tera As long as this Pokémon is on your Bench, prevent all damage done to this Pokémon by attacks (both yours and your opponent’s) . Ability: Rainbow DNA This Pokémon can evolve into any Pokémon ex that evolves from Eevee if you play it from your hand onto this Pokémon. (This Pokémon can't evolve during your first turn or the turn you play it.) RWL Coruscating Quartz 200 Weakness: Fighting Resistance: none Retreat: 1"
+ },
+ "Electrike": {
+  "type": "Lightning",
+  "hp": 70,
+  "weakness": "Fighting",
+  "text": "Electrike - Lightning - 70 HP Pokémon - Basic L Collect Draw a card. LL Tackle 30 Weakness: Fighting Resistance: none Retreat: 1"
+ },
+ "Elgyem": {
+  "type": "Psychic",
+  "hp": 60,
+  "weakness": "Darkness",
+  "text": "Elgyem - Psychic - 60 HP Pokémon - Basic P Slight Shift Move an Energy from 1 of your opponent's Pokémon to another of their Pokémon. CCC Beam 40 Weakness: Darkness Resistance: Fighting Retreat: 1"
+ },
+ "Empoleon ex": {
+  "type": "Metal",
+  "hp": 320,
+  "weakness": "Fire",
+  "text": "Empoleon ex - Metal - 320 HP Pokémon - Stage 2 - Evolves from Prinplup Ability: Emperor's Stance Prevent all effects of attacks used by your opponent's Pokémon done to this Pokémon. (Damage is not an effect.) MMC Iron Feathers 210 During your opponent's next turn, this Pokémon takes 60 less damage from attacks (after applying Weakness and Resistance) . Weakness: Fire Resistance: Grass Retreat: 2"
+ },
+ "Energy Recycler": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Energy Recycler Trainer - Item Shuffle up to 5 basic Energy cards from your discard pile into your deck."
+ },
+ "Energy Retrieval": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Energy Retrieval Trainer - Item Put up to 2 Basic Energy cards from your discard pile into your hand."
+ },
+ "Energy Search": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Energy Search Trainer - Item Search your deck for a Basic Energy card, reveal it, and put it into your hand. Then, shuffle your deck."
+ },
+ "Energy Switch": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Energy Switch Trainer - Item Move a basic Energy from 1 of your Pokémon to another of your Pokémon."
+ },
+ "Enhanced Hammer": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Enhanced Hammer Trainer - Item Discard a Special Energy attached to 1 of your opponent's Pokémon."
+ },
+ "Enriching Energy": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Enriching Energy Energy - Special Energy As long as this card is attached to a Pokémon, it provides [ C ] Energy. When you attach this card from your hand to a Pokémon, draw 4 cards."
+ },
+ "Eri": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Eri Trainer - Supporter Your opponent reveals their hand, and you discard up to 2 Item cards you find there."
+ },
+ "Ethan's Adventure": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Ethan's Adventure Trainer - Supporter Search your deck for up to 3 in any combination of Ethan's Pokémon and Basic [ R ] Energy cards, reveal them, and put them into your hand. Then, shuffle your deck."
+ },
+ "Ethan's Cyndaquil": {
+  "type": "Fire",
+  "hp": 70,
+  "weakness": "Water",
+  "text": "Ethan's Cyndaquil - Fire - 70 HP Pokémon - Basic R Ember 30 Discard an Energy from this Pokémon. Weakness: Water Resistance: none Retreat: 1"
+ },
+ "Ethan's Ho-Oh ex": {
+  "type": "Fire",
+  "hp": 230,
+  "weakness": "Water",
+  "text": "Ethan's Ho-Oh ex - Fire - 230 HP Pokémon - Basic Ability: Golden Flame Once during your turn, you may attach up to 2 Basic [ R ] Energy cards from your hand to 1 of your Benched Ethan's Pokémon. RRRR Shining Feathers 160 Heal 50 damage from each of your Pokémon. Weakness: Water Resistance: none Retreat: 2"
+ },
+ "Ethan's Pichu": {
+  "type": "Lightning",
+  "hp": 30,
+  "weakness": "Fighting",
+  "text": "Ethan's Pichu - Lightning - 30 HP Pokémon - Basic 0 Zapping Draw 30 Draw a card. Weakness: Fighting Resistance: none Retreat: 0"
+ },
+ "Ethan's Quilava": {
+  "type": "Fire",
+  "hp": 100,
+  "weakness": "Water",
+  "text": "Ethan's Quilava - Fire - 100 HP Pokémon - Stage 1 - Evolves from Ethan's Cyndaquil Ability: Bonded by the Journey Once during your turn, you may search your deck for an Ethan's Adventure card, reveal it, and put it into your hand. Then, shuffle your deck. R Combustion 40 Weakness: Water Resistance: none Retreat: 1"
+ },
+ "Ethan's Typhlosion": {
+  "type": "Fire",
+  "hp": 170,
+  "weakness": "Water",
+  "text": "Ethan's Typhlosion - Fire - 170 HP Pokémon - Stage 2 - Evolves from Ethan's Quilava R Buddy Blast 40+ This attack does 60 more damage for each Ethan's Adventure card in your discard pile. RRC Steam Artillery 160 Weakness: Water Resistance: none Retreat: 2"
+ },
+ "Explorer's Guidance": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Explorer's Guidance Trainer - Supporter Look at the top 6 cards of your deck and put 2 of them into your hand. Discard the other cards."
+ },
+ "Fan Rotom": {
+  "type": "Colorless",
+  "hp": 70,
+  "weakness": "Lightning",
+  "text": "Fan Rotom - Colorless - 70 HP Pokémon - Basic Ability: Fan Call Once during your first turn, you may search your deck for up to 3 [ C ] Pokémon with 100 HP or less, reveal them, and put them into your hand. Then, shuffle your deck. You can't use more than 1 Fan Call Ability during your turn. C Assault Landing 70 If there is no Stadium in play, this attack does nothing. Weakness: Lightning Resistance: Fighting Retreat: 1"
+ },
+ "Festival Grounds": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Festival Grounds Trainer - Stadium Each Pokémon that has any Energy attached (both yours and your opponent's) recovers from all Special Conditions and can't be affected by any Special Conditions."
+ },
+ "Fezandipiti ex": {
+  "type": "Darkness",
+  "hp": 210,
+  "weakness": "Fighting",
+  "text": "Fezandipiti ex - Darkness - 210 HP Pokémon - Basic Ability: Flip the Script Once during your turn, if any of your Pokémon were Knocked Out during your opponent's last turn, you may draw 3 cards. You can't use more than 1 Flip the Script Ability each turn. CCC Cruel Arrow This attack does 100 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) Weakness: Fighting Resistance: none Retreat: 1"
+ },
+ "Fighting Energy": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Fighting Energy Energy - Basic Energy"
+ },
+ "Fighting Gong": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Fighting Gong Trainer - Item Search your deck for a Basic [ F ] Energy card or a Basic [ F ] Pokémon, reveal it, and put it into your hand. Then, shuffle your deck."
+ },
+ "Fire Energy": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Fire Energy Energy - Basic Energy"
+ },
+ "Firebreather": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Firebreather Trainer - Supporter Search your deck for up to 7 Basic [ R ] Energy cards, reveal them, and put them into your hand. Then, shuffle your deck."
+ },
+ "Flareon ex": {
+  "type": "Fire",
+  "hp": 270,
+  "weakness": "Water",
+  "text": "Flareon ex - Fire - 270 HP Pokémon - Stage 1 - Evolves from Eevee Tera As long as this Pokémon is on your Bench, prevent all damage done to this Pokémon by attacks (both yours and your opponent’s) . RC Burning Charge 130 Search your deck for up to 2 Basic Energy cards and attach them to 1 of your Pokémon. Then, shuffle your deck. RWL Carnelian 280 During your next turn, this Pokémon can't attack. Weakness: Water Resistance: none Retreat: 2"
+ },
+ "Flutter Mane": {
+  "type": "Psychic",
+  "hp": 90,
+  "weakness": "Metal",
+  "text": "Flutter Mane - Psychic - 90 HP Pokémon - Basic Ability: Midnight Fluttering As long as this Pokémon is in the Active Spot, your opponent's Active Pokémon has no Abilities, except for Midnight Fluttering. CCC Hex Hurl 90 Put 2 damage counters on your opponent's Benched Pokémon in any way you like. Weakness: Metal Resistance: none Retreat: 1"
+ },
+ "Forest of Vitality": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Forest of Vitality Trainer - Stadium Each player's [ G ] Pokémon can evolve into [ G ] Pokémon during the turn they play those Pokémon, except during their first turn."
+ },
+ "Frillish": {
+  "type": "Psychic",
+  "hp": 80,
+  "weakness": "Darkness",
+  "text": "Frillish - Psychic - 80 HP Pokémon - Basic P Oceanic Gloom 20 During your opponent's next turn, they can't play any Item cards from their hand. Weakness: Darkness Resistance: Fighting Retreat: 3"
+ },
+ "Froakie": {
+  "type": "Water",
+  "hp": 70,
+  "weakness": "Lightning",
+  "text": "Froakie - Water - 70 HP Pokémon - Basic C Collect Draw a card. W Water Gun 10 Weakness: Lightning Resistance: none Retreat: 1"
+ },
+ "Frogadier": {
+  "type": "Water",
+  "hp": 100,
+  "weakness": "Lightning",
+  "text": "Frogadier - Water - 100 HP Pokémon - Stage 1 - Evolves from Froakie W Summoning Jutsu Search your deck for up to 3 Pokémon, reveal them, and put them into your hand. Then, shuffle your deck. WW Aqua Edge 50 Weakness: Lightning Resistance: none Retreat: 1"
+ },
+ "Froslass": {
+  "type": "Water",
+  "hp": 90,
+  "weakness": "Metal",
+  "text": "Froslass - Water - 90 HP Pokémon - Stage 1 - Evolves from Snorunt Ability: Freezing Shroud During Pokémon Checkup, put 1 damage counter on each Pokémon that has an Ability (both yours and your opponent's) , except any Froslass. WC Frost Smash 60 Weakness: Metal Resistance: none Retreat: 1"
+ },
+ "Genesect": {
+  "type": "Metal",
+  "hp": 110,
+  "weakness": "Fire",
+  "text": "Genesect - Metal - 110 HP Pokémon - Basic Ability: ACE Nullifier If this Pokémon has a Pokémon Tool attached, your opponent can't play any ACE SPEC cards from their hand. MCC Magnetic Blast 100 Weakness: Fire Resistance: Grass Retreat: 1"
+ },
+ "Genesect ex": {
+  "type": "Metal",
+  "hp": 220,
+  "weakness": "Fire",
+  "text": "Genesect ex - Metal - 220 HP Pokémon - Basic Ability: Metallic Signal Once during your turn, you may search your deck for up to 2 Evolution [ M ] Pokémon, reveal them, and put them into your hand. Then, shuffle your deck. MMC Protect Charge 150 During your opponent's next turn, this Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance) . Weakness: Fire Resistance: Grass Retreat: 2"
+ },
+ "Gladion's Final Battle": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Gladion's Final Battle Trainer - Supporter You can use this card only when it is the last card in your hand. During this turn, attacks used by your Pokémon that don't have a Rule Box do 80 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance) . (Pokémon ex, Pokémon V, etc. have Rule Boxes.)"
+ },
+ "Glass Trumpet": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Glass Trumpet Trainer - Item You can use this card only if you have any Tera Pokémon in play. Choose up to 2 of your Benched [ C ] Pokémon and attach a Basic Energy card from your discard pile to each of them."
+ },
+ "Goldeen": {
+  "type": "Water",
+  "hp": 50,
+  "weakness": "Lightning",
+  "text": "Goldeen - Water - 50 HP Pokémon - Basic Ability: Festival Lead If Festival Grounds is in play, this Pokémon may use an attack it has twice. If the first attack Knocks Out your opponent's Active Pokémon, you may attack again after your opponent chooses a new Active Pokémon. CC Whirlpool 10 Flip a coin. If heads, discard an Energy from your opponent's Active Pokémon. Weakness: Lightning Resistance: none Retreat: 1"
+ },
+ "Grand Tree": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Grand Tree Trainer - Stadium Once during each player's turn, that player may search their deck for a Stage 1 Pokémon that evolves from 1 of their Basic Pokémon and put it onto that Pokémon to evolve it. If that Pokémon was evolved in this way, that player may search their deck for a Stage 2 Pokémon that evolves from that Pokémon and put it onto that Pokémon to evolve it. Then, that player shuffles their deck. (Players can't evolve a Basic Pokémon during their first turn or a Basic Pokémon that was put into play this turn.)"
+ },
+ "Grass Energy": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Grass Energy Energy - Basic Energy"
+ },
+ "Gravity Gemstone": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Gravity Gemstone Trainer - Tool As long as the Pokémon this card is attached to is in the Active Spot, the Retreat Cost of both Active Pokémon is [ C ] more."
+ },
+ "Gravity Mountain": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Gravity Mountain Trainer - Stadium Each Stage 2 Pokémon in play (both yours and your opponent's) gets -30 HP."
+ },
+ "Greninja ex": {
+  "type": "Fighting",
+  "hp": 310,
+  "weakness": "Psychic",
+  "text": "Greninja ex - Fighting - 310 HP Pokémon - Stage 2 - Evolves from Frogadier Tera As long as this Pokémon is on your Bench, prevent all damage done to this Pokémon by attacks (both yours and your opponent’s) . W Shinobi Blade 170 You may search your deck for a card and put it into your hand. Then, shuffle your deck. WCC Mirage Barrage Discard 2 Energy from this Pokémon. This attack does 120 damage to 2 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) Weakness: Psychic Resistance: none Retreat: 1"
+ },
+ "Grookey": {
+  "type": "Grass",
+  "hp": 70,
+  "weakness": "Fire",
+  "text": "Grookey - Grass - 70 HP Pokémon - Basic G Smash Kick 10 GG Branch Poke 30 Weakness: Fire Resistance: none Retreat: 1"
+ },
+ "Growing Grass Energy": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Growing Grass Energy Energy - Special Energy As long as this card is attached to a Pokémon, it provides [ G ] Energy. The [ G ] Pokémon this card is attached to gets +20 HP."
+ },
+ "Gwynn": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Gwynn Trainer - Supporter Discard up to 2 Pokémon that don't have a Rule Box from your hand, and draw 3 cards for each card you discarded in this way. (Pokémon ex, Pokémon V, etc. have Rule Boxes.)"
+ },
+ "Handheld Fan": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Handheld Fan Trainer - Tool If the Pokémon this card is attached to is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out) , move an Energy from the Attacking Pokémon to 1 of your opponent's Benched Pokémon."
+ },
+ "Hariyama": {
+  "type": "Fighting",
+  "hp": 150,
+  "weakness": "Psychic",
+  "text": "Hariyama - Fighting - 150 HP Pokémon - Stage 1 - Evolves from Makuhita Ability: Heave-Ho Catcher Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Switch in 1 of your opponent's Benched Pokémon to the Active Spot. FFF Wild Press 210 This Pokémon also does 70 damage to itself. Weakness: Psychic Resistance: none Retreat: 3"
+ },
+ "Hassel": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Hassel Trainer - Supporter You can use this card only if any of your Pokémon were Knocked Out during your opponent's last turn. Look at the top 8 cards of your deck and put up to 3 of them into your hand. Shuffle the other cards back into your deck."
+ },
+ "Heatran": {
+  "type": "Metal",
+  "hp": 140,
+  "weakness": "Fire",
+  "text": "Heatran - Metal - 140 HP Pokémon - Basic Ability: Incandescent Body If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out) , the Attacking Pokémon is now Burned. MCC Steel Burst 50× Discard all [ M ] Energy from this Pokémon. This attack does 50 damage for each card you discarded in this way. Weakness: Fire Resistance: Grass Retreat: 4"
+ },
+ "Hero's Cape": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Hero's Cape Trainer - Tool The Pokémon this card is attached to gets +100 HP."
+ },
+ "Hilda": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Hilda Trainer - Supporter Search your deck for an Evolution Pokémon and an Energy card, reveal them, and put them into your hand. Then, shuffle your deck."
+ },
+ "Honedge": {
+  "type": "Metal",
+  "hp": 70,
+  "weakness": "Fire",
+  "text": "Honedge - Metal - 70 HP Pokémon - Basic C Cut 10 Weakness: Fire Resistance: Grass Retreat: 2"
+ },
+ "Hoothoot": {
+  "type": "Colorless",
+  "hp": 70,
+  "weakness": "Lightning",
+  "text": "Hoothoot - Colorless - 70 HP Pokémon - Basic C Triple Stab 10× Flip 3 coins. This attack does 10 damage for each heads. Weakness: Lightning Resistance: Fighting Retreat: 1"
+ },
+ "Hop's Bag": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Hop's Bag Trainer - Item Search your deck for up to 2 Basic Hop's Pokémon and put them onto your Bench. Then, shuffle your deck."
+ },
+ "Hop's Choice Band": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Hop's Choice Band Trainer - Tool Attacks used by the Hop's Pokémon this card is attached to cost [ C ] less and do 30 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance) ."
+ },
+ "Hop's Cramorant": {
+  "type": "Colorless",
+  "hp": 110,
+  "weakness": "Lightning",
+  "text": "Hop's Cramorant - Colorless - 110 HP Pokémon - Basic C Fickle Spitting 120 If your opponent doesn't have exactly 3 or 4 Prize cards remaining, this attack does nothing. Weakness: Lightning Resistance: Fighting Retreat: 1"
+ },
+ "Hop's Dubwool": {
+  "type": "Colorless",
+  "hp": 120,
+  "weakness": "Fighting",
+  "text": "Hop's Dubwool - Colorless - 120 HP Pokémon - Stage 1 - Evolves from Hop's Wooloo Ability: Defiant Horn When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may switch in 1 of your opponent's Benched Pokémon to the Active Spot. CCC Headbutt 80 Weakness: Fighting Resistance: none Retreat: 2"
+ },
+ "Hop's Phantump": {
+  "type": "Psychic",
+  "hp": 70,
+  "weakness": "Darkness",
+  "text": "Hop's Phantump - Psychic - 70 HP Pokémon - Basic C Splashing Dodge 10 Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon. Weakness: Darkness Resistance: Fighting Retreat: 2"
+ },
+ "Hop's Snorlax": {
+  "type": "Colorless",
+  "hp": 150,
+  "weakness": "Fighting",
+  "text": "Hop's Snorlax - Colorless - 150 HP Pokémon - Basic Ability: Extra Helpings Attacks used by your Hop's Pokémon do 30 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance) . The effect of Extra Helpings doesn't stack. CCC Dynamic Press 140 This Pokémon also does 80 damage to itself. Weakness: Fighting Resistance: none Retreat: 4"
+ },
+ "Hop's Trevenant": {
+  "type": "Psychic",
+  "hp": 140,
+  "weakness": "Darkness",
+  "text": "Hop's Trevenant - Psychic - 140 HP Pokémon - Stage 1 - Evolves from Hop's Phantump C Horrifying Revenge 30+ If any of your Hop's Pokémon were Knocked Out by damage from an attack during your opponent's last turn, this attack does 100 more damage. PCC Corner 90 During your opponent's next turn, the Defending Pokémon can't retreat. Weakness: Darkness Resistance: Fighting Retreat: 2"
+ },
+ "Hop's Wooloo": {
+  "type": "Colorless",
+  "hp": 70,
+  "weakness": "Fighting",
+  "text": "Hop's Wooloo - Colorless - 70 HP Pokémon - Basic CCC Smash Kick 50 Weakness: Fighting Resistance: none Retreat: 1"
+ },
+ "Hop's Zacian ex": {
+  "type": "Metal",
+  "hp": 230,
+  "weakness": "Fire",
+  "text": "Hop's Zacian ex - Metal - 230 HP Pokémon - Basic C Insta-Strike 30 This attack also does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) MMMC Brave Slash 240 During your next turn, this Pokémon can't use Brave Slash. Weakness: Fire Resistance: Grass Retreat: 2"
+ },
+ "Hydrapple ex": {
+  "type": "Grass",
+  "hp": 330,
+  "weakness": "Fire",
+  "text": "Hydrapple ex - Grass - 330 HP Pokémon - Stage 2 - Evolves from Dipplin Ability: Ripening Charge Once during your turn, you may attach a Basic [ G ] Energy card from your hand to 1 of your Pokémon. If you attached Energy to a Pokémon in this way, heal 30 damage from that Pokémon. CC Syrup Storm 30+ This attack does 30 more damage for each [ G ] Energy attached to all of your Pokémon. Weakness: Fire Resistance: none Retreat: 3"
+ },
+ "Igglybuff": {
+  "type": "Colorless",
+  "hp": 30,
+  "weakness": "Fighting",
+  "text": "Igglybuff - Colorless - 30 HP Pokémon - Basic 0 Bouncy Circle 30× This attack does 30 damage for each of your Benched Pokémon that has a maximum HP of 30. Weakness: Fighting Resistance: none Retreat: 0"
+ },
+ "Ignition Energy": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Ignition Energy Energy - Special Energy If this card is attached to 1 of your Pokémon, discard it at the end of your turn. As long as this card is attached to a Pokémon, it provides [ C ] Energy. If this card is attached to an Evolution Pokémon, it provides [ C ] [ C ] [ C ] Energy instead."
+ },
+ "Inkay": {
+  "type": "Darkness",
+  "hp": 60,
+  "weakness": "Grass",
+  "text": "Inkay - Darkness - 60 HP Pokémon - Basic D Knock Off 10 Discard a random card from your opponent's hand. Weakness: Grass Resistance: none Retreat: 1"
+ },
+ "Iono's Kilowattrel": {
+  "type": "Lightning",
+  "hp": 120,
+  "weakness": "Lightning",
+  "text": "Iono's Kilowattrel - Lightning - 120 HP Pokémon - Stage 1 - Evolves from Iono's Wattrel Ability: Flashing Draw You must discard a Basic [ L ] Energy from this Pokémon in order to use this Ability. Once during your turn, you may draw cards until you have 6 cards in your hand. LCC Mach Bolt 70 Weakness: Lightning Resistance: Fighting Retreat: 1"
+ },
+ "Iono's Wattrel": {
+  "type": "Lightning",
+  "hp": 60,
+  "weakness": "Lightning",
+  "text": "Iono's Wattrel - Lightning - 60 HP Pokémon - Basic L Quick Attack 10+ Flip a coin. If heads, this attack does 20 more damage. Weakness: Lightning Resistance: Fighting Retreat: 1"
+ },
+ "Iron Leaves ex": {
+  "type": "Grass",
+  "hp": 220,
+  "weakness": "Fire",
+  "text": "Iron Leaves ex - Grass - 220 HP Pokémon - Basic Ability: Rapid Vernier When you play this Pokémon from your hand onto your Bench during your turn, you may switch it with your Active Pokémon. If you do, you may move any amount of Energy from your other Pokémon to this Pokémon. GGC Prism Edge 180 During your next turn, this Pokémon can't attack. Weakness: Fire Resistance: none Retreat: 1"
+ },
+ "Iron Thorns ex": {
+  "type": "Lightning",
+  "hp": 230,
+  "weakness": "Fighting",
+  "text": "Iron Thorns ex - Lightning - 230 HP Pokémon - Basic Ability: Initialization As long as this Pokémon is in the Active Spot, Pokémon with a Rule Box in play (both yours and your opponent's) have no Abilities, except for Future Pokémon. (Pokémon ex, Pokémon V, etc. have Rule Boxes.) LCC Volt Cyclone 140 Move an Energy from this Pokémon to 1 of your Benched Pokémon. Weakness: Fighting Resistance: none Retreat: 4"
+ },
+ "Ivysaur": {
+  "type": "Grass",
+  "hp": 110,
+  "weakness": "Fire",
+  "text": "Ivysaur - Grass - 110 HP Pokémon - Stage 1 - Evolves from Bulbasaur GG Razor Leaf 60 Weakness: Fire Resistance: none Retreat: 3"
+ },
+ "Jamming Tower": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Jamming Tower Trainer - Stadium Pokémon Tools attached to each Pokémon (both yours and your opponent's) have no effect."
+ },
+ "Janine's Secret Art": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Janine's Secret Art Trainer - Supporter Choose up to 2 of your [ D ] Pokémon. For each of those Pokémon, search your deck for a Basic [ D ] Energy card and attach it to that Pokémon. Then, shuffle your deck. If you attached Energy to your Active Pokémon in this way, it is now Poisoned."
+ },
+ "Joltik": {
+  "type": "Lightning",
+  "hp": 30,
+  "weakness": "Fighting",
+  "text": "Joltik - Lightning - 30 HP Pokémon - Basic C Jolting Charge Search your deck for up to 2 Basic [ G ] Energy cards and up to 2 Basic [ L ] Energy cards and attach them to your Pokémon in any way you like. Then, shuffle your deck. Weakness: Fighting Resistance: none Retreat: 1"
+ },
+ "Judge": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Judge Trainer - Supporter Each player shuffles their hand into their deck and draws 4 cards."
+ },
+ "Jumbo Ice Cream": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Jumbo Ice Cream Trainer - Item Heal 80 damage from your Active Pokémon that has 3 or more Energy attached."
+ },
+ "Kadabra": {
+  "type": "Psychic",
+  "hp": 80,
+  "weakness": "Darkness",
+  "text": "Kadabra - Psychic - 80 HP Pokémon - Stage 1 - Evolves from Abra Ability: Psychic Draw Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Draw 2 cards. P Super Psy Bolt 30 Weakness: Darkness Resistance: Fighting Retreat: 1"
+ },
+ "Kakuna": {
+  "type": "Grass",
+  "hp": 80,
+  "weakness": "Fire",
+  "text": "Kakuna - Grass - 80 HP Pokémon - Stage 1 - Evolves from Weedle Ability: Exoskeleton This Pokémon takes 20 less damage from attacks (after applying Weakness and Resistance) . G Hang Down 20 Weakness: Fire Resistance: none Retreat: 3"
+ },
+ "Kieran": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Kieran Trainer - Supporter Choose 1: • Switch your Active Pokémon with 1 of your Benched Pokémon. • During this turn, attacks used by your Pokémon do 30 more damage to your opponent's Active Pokémon ex and Active Pokémon V (before applying Weakness and Resistance) ."
+ },
+ "Koraidon ex": {
+  "type": "Fighting",
+  "hp": 230,
+  "weakness": "Psychic",
+  "text": "Koraidon ex - Fighting - 230 HP Pokémon - Basic Tera As long as this Pokémon is on your Bench, prevent all damage done to this Pokémon by attacks (both yours and your opponent’s) . FC Orichalcum Fang 50+ If any of your Pokémon were Knocked Out by damage from an attack during your opponent's last turn, this attack does 120 more damage. FFC Impact Blow 200 During your next turn, this Pokémon can't use Impact Blow. Weakness: Psychic Resistance: none Retreat: 2"
+ },
+ "Kyurem": {
+  "type": "Dragon",
+  "hp": 130,
+  "weakness": "none",
+  "text": "Kyurem - Dragon - 130 HP Pokémon - Basic Ability: Plasma Bane If your opponent has any cards in their discard pile that have \"Colress\" in the name, this Pokémon can use the Trifrost attack for [ C ] . WWMMC Trifrost Discard all Energy from this Pokémon. This attack does 110 damage to 3 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) Weakness: none Resistance: none Retreat: 2"
+ },
+ "Lampent": {
+  "type": "Psychic",
+  "hp": 90,
+  "weakness": "Darkness",
+  "text": "Lampent - Psychic - 90 HP Pokémon - Stage 1 - Evolves from Litwick P Spreading Light Search your deck for up to 3 Lampent and put them onto your Bench. Then, shuffle your deck. Weakness: Darkness Resistance: Fighting Retreat: 1"
+ },
+ "Lana's Aid": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Lana's Aid Trainer - Supporter Put up to 3 in any combination of Pokémon that don't have a Rule Box and Basic Energy cards from your discard pile into your hand. (Pokémon ex, Pokémon V, etc. have Rule Boxes.)"
+ },
+ "Latias ex": {
+  "type": "Psychic",
+  "hp": 210,
+  "weakness": "Darkness",
+  "text": "Latias ex - Psychic - 210 HP Pokémon - Basic Ability: Skyliner Your Basic Pokémon in play have no Retreat Cost. PPC Eon Blade 200 During your next turn, this Pokémon can't attack. Weakness: Darkness Resistance: Fighting Retreat: 2"
+ },
+ "Leafeon ex": {
+  "type": "Grass",
+  "hp": 270,
+  "weakness": "Fire",
+  "text": "Leafeon ex - Grass - 270 HP Pokémon - Stage 1 - Evolves from Eevee Tera As long as this Pokémon is on your Bench, prevent all damage done to this Pokémon by attacks (both yours and your opponent’s) . GC Verdant Storm 60× This attack does 60 damage for each Energy attached to all of your opponent's Pokémon. GRW Moss Agate 230 Heal 100 damage from each of your Benched Pokémon. Weakness: Fire Resistance: none Retreat: 2"
+ },
+ "Legacy Energy": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Legacy Energy Energy - Special Energy As long as this card is attached to a Pokémon, it provides every type of Energy but provides only 1 Energy at a time. If the Pokémon this card is attached to is Knocked Out by damage from an attack from your opponent's Pokémon, that player takes 1 fewer Prize card. This effect of your Legacy Energy can't be applied more than once per game."
+ },
+ "Legendary Pyroduct": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Legendary Pyroduct Trainer - Stadium Evolution Pokémon in play (both yours and your opponent's) have no Abilities."
+ },
+ "Light Ball": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Light Ball Trainer - Tool Attacks used by the Pikachu ex this card is attached to do 50 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance) ."
+ },
+ "Lightning Energy": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Lightning Energy Energy - Basic Energy"
+ },
+ "Lillie's Clefairy ex": {
+  "type": "Psychic",
+  "hp": 190,
+  "weakness": "Metal",
+  "text": "Lillie's Clefairy ex - Psychic - 190 HP Pokémon - Basic Ability: Fairy Zone The Weakness of each of your opponent's [ N ] Pokémon in play is now [ P ] . (Apply Weakness as ×2.) PC Full Moon Rondo 20+ This attack does 20 more damage for each Benched Pokémon (both yours and your opponent's) . Weakness: Metal Resistance: none Retreat: 1"
+ },
+ "Lillie's Determination": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Lillie's Determination Trainer - Supporter Shuffle your hand into your deck. Then, draw 6 cards. If you have exactly 6 Prize cards remaining, draw 8 cards instead."
+ },
+ "Lillie's Pearl": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Lillie's Pearl Trainer - Tool If the Lillie's Pokémon this card is attached to is Knocked Out by damage from an attack from your opponent's Pokémon, that player takes 1 fewer Prize card."
+ },
+ "Litwick": {
+  "type": "Psychic",
+  "hp": 70,
+  "weakness": "Darkness",
+  "text": "Litwick - Psychic - 70 HP Pokémon - Basic P Will-O-Wisp 20 Weakness: Darkness Resistance: Fighting Retreat: 1"
+ },
+ "Lucian": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Lucian Trainer - Supporter Each player shuffles their hand and puts it on the bottom of their deck. If either player put any cards on the bottom of their deck in this way, each player flips a coin. If heads, that player draws 6 cards. If tails, they draw 3 cards."
+ },
+ "Lucky Helmet": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Lucky Helmet Trainer - Tool Whenever the Pokémon this card is attached to is your Active Pokémon and is damaged by an opponent's attack (even if that Pokémon is Knocked Out) , draw 2 cards."
+ },
+ "Lumiose City": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Lumiose City Trainer - Stadium Once during each player's turn, that player may search their deck for a Basic Pokémon and put it onto their Bench. Then, that player shuffles their deck. If a player searches their deck in this way, their turn ends."
+ },
+ "Lunatone": {
+  "type": "Fighting",
+  "hp": 110,
+  "weakness": "Grass",
+  "text": "Lunatone - Fighting - 110 HP Pokémon - Basic Ability: Lunar Cycle Once during your turn, if you have Solrock in play, you may discard a Basic [ F ] Energy card from your hand in order to use this Ability. Draw 3 cards. You can't use more than 1 Lunar Cycle Ability each turn. FF Power Gem 50 Weakness: Grass Resistance: none Retreat: 1"
+ },
+ "Makuhita": {
+  "type": "Fighting",
+  "hp": 80,
+  "weakness": "Psychic",
+  "text": "Makuhita - Fighting - 80 HP Pokémon - Basic F Corkscrew Punch 10 FF Confront 30 Weakness: Psychic Resistance: none Retreat: 2"
+ },
+ "Manectric": {
+  "type": "Lightning",
+  "hp": 120,
+  "weakness": "Fighting",
+  "text": "Manectric - Lightning - 120 HP Pokémon - Stage 1 - Evolves from Electrike LL Flashing Barrier 50 During your opponent's next turn, prevent all damage done to this Pokémon by attacks from Evolution Pokémon. LLL Sonic Edge 110 This attack's damage isn't affected by any effects on your opponent's Active Pokémon. Weakness: Fighting Resistance: none Retreat: 1"
+ },
+ "Marnie's Grimmsnarl ex": {
+  "type": "Darkness",
+  "hp": 320,
+  "weakness": "Grass",
+  "text": "Marnie's Grimmsnarl ex - Darkness - 320 HP Pokémon - Stage 2 - Evolves from Marnie's Morgrem Ability: Punk Up When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may search your deck for up to 5 Basic [ D ] Energy cards and attach them to your Marnie's Pokémon in any way you like. Then, shuffle your deck. DD Shadow Bullet 180 This attack also does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) Weakness: Grass Resistance: none Retreat: 2"
+ },
+ "Marnie's Impidimp": {
+  "type": "Darkness",
+  "hp": 70,
+  "weakness": "Grass",
+  "text": "Marnie's Impidimp - Darkness - 70 HP Pokémon - Basic C Filch Draw a card. D Corkscrew Punch 10 Weakness: Grass Resistance: none Retreat: 1"
+ },
+ "Marnie's Morgrem": {
+  "type": "Darkness",
+  "hp": 100,
+  "weakness": "Grass",
+  "text": "Marnie's Morgrem - Darkness - 100 HP Pokémon - Stage 1 - Evolves from Marnie's Impidimp DD Corkscrew Punch 60 Weakness: Grass Resistance: none Retreat: 1"
+ },
+ "Max Rod": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Max Rod Trainer - Item Put up to 5 in any combination of Pokémon and Basic Energy cards from your discard pile into your hand."
+ },
+ "Maximum Belt": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Maximum Belt Trainer - Tool Attacks used by the Pokémon this card is attached to do 50 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance) ."
+ },
+ "Mega Absol ex": {
+  "type": "Darkness",
+  "hp": 280,
+  "weakness": "Grass",
+  "text": "Mega Absol ex - Darkness - 280 HP Pokémon - Basic DC Terminal Period If your opponent's Active Pokémon has exactly 6 damage counters on it, that Pokémon is Knocked Out. DDC Claw of Darkness 200 Your opponent reveals their hand, and you discard a card you find there. Weakness: Grass Resistance: none Retreat: 2"
+ },
+ "Mega Audino ex": {
+  "type": "Colorless",
+  "hp": 270,
+  "weakness": "Fighting",
+  "text": "Mega Audino ex - Colorless - 270 HP Pokémon - Basic C Kaleidowaltz Flip 3 coins. For each heads, search your deck for up to 2 Basic Energy cards and attach them to your Pokémon in any way you like. Then, shuffle your deck. CCC Ear Force 20+ This attack does 80 more damage for each Energy attached to your opponent's Active Pokémon. Weakness: Fighting Resistance: none Retreat: 1"
+ },
+ "Mega Camerupt ex": {
+  "type": "Fire",
+  "hp": 340,
+  "weakness": "Water",
+  "text": "Mega Camerupt ex - Fire - 340 HP Pokémon - Stage 1 - Evolves from Numel R Roasting Heat 80+ If your opponent's Active Pokémon is Burned, this attack does 160 more damage. RCCC Volcanic Meteor 280 Discard 2 Energy from this Pokémon. Weakness: Water Resistance: none Retreat: 4"
+ },
+ "Mega Chandelure ex": {
+  "type": "Psychic",
+  "hp": 350,
+  "weakness": "Darkness",
+  "text": "Mega Chandelure ex - Psychic - 350 HP Pokémon - Stage 2 - Evolves from Lampent Ability: Binding Flame Your opponent's Active Pokémon's Retreat Cost is [ C ] more. PP Phantom Maze 130+ This attack does 50 more damage for each [ C ] in your opponent's Active Pokémon's Retreat Cost. Weakness: Darkness Resistance: Fighting Retreat: 2"
+ },
+ "Mega Charizard X ex": {
+  "type": "Fire",
+  "hp": 360,
+  "weakness": "Water",
+  "text": "Mega Charizard X ex - Fire - 360 HP Pokémon - Stage 2 - Evolves from Charmeleon RR Inferno X 90× Discard any amount of [ R ] Energy from among your Pokémon, and this attack does 90 damage for each card you discarded in this way. Weakness: Water Resistance: none Retreat: 2"
+ },
+ "Mega Charizard Y ex": {
+  "type": "Fire",
+  "hp": 360,
+  "weakness": "Water",
+  "text": "Mega Charizard Y ex - Fire - 360 HP Pokémon - Stage 2 - Evolves from Charmeleon RRC Explosion Y Discard 3 Energy from this Pokémon, and this attack does 280 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) Weakness: Water Resistance: none Retreat: 1"
+ },
+ "Mega Excadrill ex": {
+  "type": "Metal",
+  "hp": 340,
+  "weakness": "Fire",
+  "text": "Mega Excadrill ex - Metal - 340 HP Pokémon - Stage 1 - Evolves from Drilbur MM Undermine 90 Discard the top 2 cards of your opponent's deck. MMM Maximum Drilling 200+ If this Pokémon has at least 2 extra Energy attached (in addition to this attack's cost) , this attack does 130 more damage. Weakness: Fire Resistance: Grass Retreat: 4"
+ },
+ "Mega Froslass ex": {
+  "type": "Water",
+  "hp": 310,
+  "weakness": "Metal",
+  "text": "Mega Froslass ex - Water - 310 HP Pokémon - Stage 1 - Evolves from Snorunt W Resentful Refrain 50× This attack does 50 damage for each card in your opponent's hand. WCC Absolute Snow 150 Your opponent's Active Pokémon is now Asleep. Weakness: Metal Resistance: none Retreat: 1"
+ },
+ "Mega Golisopod ex": {
+  "type": "Grass",
+  "hp": 340,
+  "weakness": "Fire",
+  "text": "Mega Golisopod ex - Grass - 340 HP Pokémon - Stage 1 - Evolves from Wimpod G Finishing Blow 60+ If your opponent's Active Pokémon already has any damage counters on it, this attack does 160 more damage. CCC Quadruple Hold 160 During your opponent's next turn, the Defending Pokémon can't retreat. Weakness: Fire Resistance: none Retreat: 3"
+ },
+ "Mega Greninja ex": {
+  "type": "Water",
+  "hp": 350,
+  "weakness": "Lightning",
+  "text": "Mega Greninja ex - Water - 350 HP Pokémon - Stage 2 - Evolves from Frogadier Ability: Mortal Shuriken Once during your turn, if this Pokémon is in the Active Spot, you may discard a Basic [ W ] Energy card from your hand in order to use this Ability. Place 6 damage counters on 1 of your opponent's Pokémon. WW Ninja Spinner 120+ You may put a [ W ] Energy attached to this Pokémon into your hand and have this attack do 80 more damage. Weakness: Lightning Resistance: none Retreat: 1"
+ },
+ "Mega Kangaskhan ex": {
+  "type": "Colorless",
+  "hp": 300,
+  "weakness": "Fighting",
+  "text": "Mega Kangaskhan ex - Colorless - 300 HP Pokémon - Basic Ability: Run Errand Once during your turn, if this Pokémon is in the Active Spot, you may use this Ability. Draw 2 cards. You can't use more than 1 Run Errand Ability each turn. CCC Rapid-Fire Combo 200+ Flip a coin until you get tails. This attack does 50 more damage for each heads. Weakness: Fighting Resistance: none Retreat: 3"
+ },
+ "Mega Lopunny ex": {
+  "type": "Colorless",
+  "hp": 330,
+  "weakness": "Fighting",
+  "text": "Mega Lopunny ex - Colorless - 330 HP Pokémon - Stage 1 - Evolves from Buneary C Gale Thrust 60+ If this Pokémon moved from your Bench to the Active Spot this turn, this attack does 170 more damage. CC Spiky Hopper 160 This attack's damage isn't affected by any effects on your opponent's Active Pokémon. Weakness: Fighting Resistance: none Retreat: 1"
+ },
+ "Mega Lucario ex": {
+  "type": "Fighting",
+  "hp": 340,
+  "weakness": "Psychic",
+  "text": "Mega Lucario ex - Fighting - 340 HP Pokémon - Stage 1 - Evolves from Riolu F Aura Jab 130 Attach up to 3 Basic [ F ] Energy cards from your discard pile to your Benched Pokémon in any way you like. FF Mega Brave 270 During your next turn, this Pokémon can't use Mega Brave. Weakness: Psychic Resistance: none Retreat: 2"
+ },
+ "Mega Malamar ex": {
+  "type": "Darkness",
+  "hp": 320,
+  "weakness": "Grass",
+  "text": "Mega Malamar ex - Darkness - 320 HP Pokémon - Stage 1 - Evolves from Inkay DD Psychic Marionette 70× This attack does 70 damage for each of your opponent's Benched Pokémon. DDD Eerie Wave 200 Your opponent's Active Pokémon is now Confused. Weakness: Grass Resistance: none Retreat: 2"
+ },
+ "Mega Manectric ex": {
+  "type": "Lightning",
+  "hp": 330,
+  "weakness": "Fighting",
+  "text": "Mega Manectric ex - Lightning - 330 HP Pokémon - Stage 1 - Evolves from Electrike LL Flash Ray 120 During your opponent's next turn, prevent all damage done to this Pokémon by attacks from Basic Pokémon. LLL Riotous Blasting 200+ You may discard all Energy from this Pokémon and have this attack do 130 more damage. Weakness: Fighting Resistance: none Retreat: 0"
+ },
+ "Mega Mawile ex": {
+  "type": "Metal",
+  "hp": 270,
+  "weakness": "Fire",
+  "text": "Mega Mawile ex - Metal - 270 HP Pokémon - Basic MM Gobble Down 80× This attack does 80 damage for each Prize card you have taken. MMC Huge Bite 260 If your opponent's Active Pokémon already has any damage counters on it, this attack's base damage is 30. Weakness: Fire Resistance: Grass Retreat: 2"
+ },
+ "Mega Rayquaza ex": {
+  "type": "Colorless",
+  "hp": 280,
+  "weakness": "Lightning",
+  "text": "Mega Rayquaza ex - Colorless - 280 HP Pokémon - Basic Ability: Ruler's Roar Once during your turn, when you play this Pokémon from your hand onto your Bench, you may use this Ability. Look at the top 4 cards of your deck and attach a Basic Energy card you find there to this Pokémon. Shuffle the other cards and put them on the bottom of your deck. RLC Storm Emerald 50× This attack does 50 damage for each [ R ] Energy and each [ L ] Energy attached to all of your Pokémon. Weakness: Lightning Resistance: Fighting Retreat: 2"
+ },
+ "Mega Sharpedo ex": {
+  "type": "Darkness",
+  "hp": 330,
+  "weakness": "Grass",
+  "text": "Mega Sharpedo ex - Darkness - 330 HP Pokémon - Stage 1 - Evolves from Carvanha D Greedy Fang 70 Draw 2 cards. DD Hungry Jaws 120+ If this Pokémon has any damage counters on it, this attack does 150 more damage. Weakness: Grass Resistance: none Retreat: 0"
+ },
+ "Mega Skarmory ex": {
+  "type": "Metal",
+  "hp": 260,
+  "weakness": "Lightning",
+  "text": "Mega Skarmory ex - Metal - 260 HP Pokémon - Basic MMC Sonic Ripper Shuffle all Energy attached to this Pokémon into your deck, and this attack does 220 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) Weakness: Lightning Resistance: Fighting Retreat: 0"
+ },
+ "Mega Starmie ex": {
+  "type": "Water",
+  "hp": 330,
+  "weakness": "Lightning",
+  "text": "Mega Starmie ex - Water - 330 HP Pokémon - Stage 1 - Evolves from Staryu W Jetting Blow 120 This attack also does 50 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) CCC Nebula Beam 210 This attack's damage isn't affected by Weakness or Resistance, or by any effects on your opponent's Active Pokémon. Weakness: Lightning Resistance: none Retreat: 2"
+ },
+ "Mega Venusaur ex": {
+  "type": "Grass",
+  "hp": 380,
+  "weakness": "Fire",
+  "text": "Mega Venusaur ex - Grass - 380 HP Pokémon - Stage 2 - Evolves from Ivysaur Ability: Solar Transfer As often as you like during your turn, you may use this Ability. Move a Basic [ G ] Energy from 1 of your Pokémon to another of your Pokémon. GGGG Jungle Dump 240 Heal 30 damage from this Pokémon. Weakness: Fire Resistance: none Retreat: 4"
+ },
+ "Meganium": {
+  "type": "Grass",
+  "hp": 160,
+  "weakness": "Fire",
+  "text": "Meganium - Grass - 160 HP Pokémon - Stage 2 - Evolves from Bayleef Ability: Wild Growth Each Basic [ G ] Energy attached to all of your Pokémon provides [ G ] [ G ] Energy. The effect of Wild Growth doesn't stack. GGCC Solar Beam 140 Weakness: Fire Resistance: none Retreat: 2"
+ },
+ "Meowth ex": {
+  "type": "Colorless",
+  "hp": 170,
+  "weakness": "Fighting",
+  "text": "Meowth ex - Colorless - 170 HP Pokémon - Basic Ability: Last-Ditch Catch Once during your turn, when you play this Pokémon from your hand onto your Bench, you may use this Ability. Search your deck for a Supporter card, reveal it, and put it into your hand. Then, shuffle your deck. You can't use more than 1 Ability that has \"Last-Ditch\" in its name each turn. CCC Tuck Tail 60 Put this Pokémon and all attached cards into your hand. Weakness: Fighting Resistance: none Retreat: 1"
+ },
+ "Metagross": {
+  "type": "Metal",
+  "hp": 180,
+  "weakness": "Fire",
+  "text": "Metagross - Metal - 180 HP Pokémon - Stage 2 - Evolves from Metang M Bounce Back 60 Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.) MMMC Metallic Hammer 150+ You may discard 3 [ M ] Energy from this Pokémon and have this attack do 150 more damage. Weakness: Fire Resistance: Grass Retreat: 3"
+ },
+ "Metal Energy": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Metal Energy Energy - Basic Energy"
+ },
+ "Metang": {
+  "type": "Metal",
+  "hp": 100,
+  "weakness": "Fire",
+  "text": "Metang - Metal - 100 HP Pokémon - Stage 1 - Evolves from Beldum Ability: Metal Maker Once during your turn, you may look at the top 4 cards of your deck and attach any number of Basic [ M ] Energy cards you find there to your Pokémon in any way you like. Shuffle the other cards and put them on the bottom of your deck. MCC Beam 60 Weakness: Fire Resistance: Grass Retreat: 2"
+ },
+ "Mew ex": {
+  "type": "Psychic",
+  "hp": 160,
+  "weakness": "Darkness",
+  "text": "Mew ex - Psychic - 160 HP Pokémon - Basic Ability: Memory Helix This Pokémon can use the attacks of any of your Benched Pokémon. (You still need the necessary Energy to use each attack.) P Teleportation Burst 30 You may switch this Pokémon with 1 of your Benched Pokémon. Weakness: Darkness Resistance: Fighting Retreat: 0"
+ },
+ "Minccino": {
+  "type": "Colorless",
+  "hp": 70,
+  "weakness": "Fighting",
+  "text": "Minccino - Colorless - 70 HP Pokémon - Basic C Take Down 30 This Pokémon also does 10 damage to itself. Weakness: Fighting Resistance: none Retreat: 1"
+ },
+ "Miracle Headset": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Miracle Headset Trainer - Item Put up to 2 Supporter cards from your discard pile into your hand."
+ },
+ "Mist Energy": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Mist Energy Energy - Special Energy As long as this card is attached to a Pokémon, it provides [ C ] Energy. Prevent all effects of attacks used by your opponent's Pokémon done to the Pokémon this card is attached to. (Existing effects are not removed. Damage is not an effect.)"
+ },
+ "Moltres": {
+  "type": "Fire",
+  "hp": 120,
+  "weakness": "Water",
+  "text": "Moltres - Fire - 120 HP Pokémon - Basic R Fighting Wings 20+ If your opponent's Active Pokémon is a Pokémon ex, this attack does 90 more damage. Weakness: Water Resistance: none Retreat: 1"
+ },
+ "Morty's Conviction": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Morty's Conviction Trainer - Supporter You can use this card only if you discard another card from your hand. Draw a card for each of your opponent's Benched Pokémon."
+ },
+ "Munkidori": {
+  "type": "Psychic",
+  "hp": 110,
+  "weakness": "Darkness",
+  "text": "Munkidori - Psychic - 110 HP Pokémon - Basic Ability: Adrena-Brain Once during your turn, if this Pokémon has any [ D ] Energy attached, you may move up to 3 damage counters from 1 of your Pokémon to 1 of your opponent's Pokémon. PC Mind Bend 60 Your opponent's Active Pokémon is now Confused. Weakness: Darkness Resistance: Fighting Retreat: 1"
+ },
+ "N's Castle": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "N's Castle Trainer - Stadium N's Pokémon in play (both yours and your opponent's) have no Retreat Cost."
+ },
+ "N's Darmanitan": {
+  "type": "Fire",
+  "hp": 140,
+  "weakness": "Water",
+  "text": "N's Darmanitan - Fire - 140 HP Pokémon - Stage 1 - Evolves from N's Darumaka CC Back Draft 30× This attack does 30 damage for each Basic Energy card in your opponent's discard pile. RRC Flamebody Cannon 90 Discard all Energy from this Pokémon, and this attack also does 90 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) Weakness: Water Resistance: none Retreat: 3"
+ },
+ "N's Darumaka": {
+  "type": "Fire",
+  "hp": 80,
+  "weakness": "Water",
+  "text": "N's Darumaka - Fire - 80 HP Pokémon - Basic CC Rolling Tackle 20 RRC Flare 50 Weakness: Water Resistance: none Retreat: 2"
+ },
+ "N's PP Up": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "N's PP Up Trainer - Item Attach a Basic Energy card from your discard pile to 1 of your Benched N's Pokémon."
+ },
+ "N's Reshiram": {
+  "type": "Dragon",
+  "hp": 130,
+  "weakness": "none",
+  "text": "N's Reshiram - Dragon - 130 HP Pokémon - Basic RL Powerful Rage 20× This attack does 20 damage for each damage counter on this Pokémon. RRLC Virtuous Flame 170 Weakness: none Resistance: none Retreat: 2"
+ },
+ "N's Zekrom": {
+  "type": "Dragon",
+  "hp": 130,
+  "weakness": "none",
+  "text": "N's Zekrom - Dragon - 130 HP Pokémon - Basic CCC Shred 70 This attack's damage isn't affected by any effects on your opponent's Active Pokémon. RLLC Rampaging Thunder 250 During your next turn, this Pokémon can't use attacks. Weakness: none Resistance: none Retreat: 2"
+ },
+ "N's Zoroark ex": {
+  "type": "Darkness",
+  "hp": 280,
+  "weakness": "Grass",
+  "text": "N's Zoroark ex - Darkness - 280 HP Pokémon - Stage 1 - Evolves from N's Zorua Ability: Trade You must discard a card from your hand in order to use this Ability. Once during your turn, you may draw 2 cards. DD Night Joker Choose 1 of your Benched N's Pokémon's attacks and use it as this attack. Weakness: Grass Resistance: none Retreat: 2"
+ },
+ "N's Zorua": {
+  "type": "Darkness",
+  "hp": 70,
+  "weakness": "Grass",
+  "text": "N's Zorua - Darkness - 70 HP Pokémon - Basic D Scratch 20 Weakness: Grass Resistance: none Retreat: 1"
+ },
+ "Neo Upper Energy": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Neo Upper Energy Energy - Special Energy As long as this card is attached to a Pokémon, it provides [ C ] Energy. If this card is attached to a Stage 2 Pokémon, this card provides every type of Energy but provides only 2 Energy at a time."
+ },
+ "Night Stretcher": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Night Stretcher Trainer - Item Put a Pokémon or a Basic Energy card from your discard pile into your hand."
+ },
+ "Nighttime Mine": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Nighttime Mine Trainer - Stadium Attacks used by each Tera Pokémon in play (both yours and your opponent's) cost [ C ] more."
+ },
+ "Noctowl": {
+  "type": "Colorless",
+  "hp": 100,
+  "weakness": "Lightning",
+  "text": "Noctowl - Colorless - 100 HP Pokémon - Stage 1 - Evolves from Hoothoot Ability: Jewel Seeker Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, if you have any Tera Pokémon in play, you may search your deck for up to 2 Trainer cards, reveal them, and put them into your hand. Then, shuffle your deck. CC Speed Wing 60 Weakness: Lightning Resistance: Fighting Retreat: 1"
+ },
+ "Numel": {
+  "type": "Fire",
+  "hp": 80,
+  "weakness": "Water",
+  "text": "Numel - Fire - 80 HP Pokémon - Basic Ability: Incandescent Body If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out) , the Attacking Pokémon is now Burned. RC Combustion 20 Weakness: Water Resistance: none Retreat: 3"
+ },
+ "Okidogi": {
+  "type": "Fighting",
+  "hp": 130,
+  "weakness": "Psychic",
+  "text": "Okidogi - Fighting - 130 HP Pokémon - Basic Ability: Adrena-Power If this Pokémon has any [ D ] Energy attached, it gets +100 HP, and the attacks it uses do 100 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance) . FF Good Punch 70 Weakness: Psychic Resistance: none Retreat: 2"
+ },
+ "Oricorio ex": {
+  "type": "Fire",
+  "hp": 190,
+  "weakness": "Water",
+  "text": "Oricorio ex - Fire - 190 HP Pokémon - Basic Ability: Excited Turbo As often as you like during your turn, if you have any [ R ] Mega Evolution Pokémon ex in play, you may use this Ability. Attach a Basic [ R ] Energy card from your hand to 1 of your Benched [ R ] Pokémon. RRC Fire Wing 110 Weakness: Water Resistance: none Retreat: 1"
+ },
+ "Passimian": {
+  "type": "Fighting",
+  "hp": 110,
+  "weakness": "Psychic",
+  "text": "Passimian - Fighting - 110 HP Pokémon - Basic FC Coordinated Throwing 20× This attack does 20 damage for each of your Basic Pokémon in play. Weakness: Psychic Resistance: none Retreat: 1"
+ },
+ "Patrat": {
+  "type": "Colorless",
+  "hp": 70,
+  "weakness": "Fighting",
+  "text": "Patrat - Colorless - 70 HP Pokémon - Basic Ability: Watchful Eye Damage counters on each Pokémon (both yours and your opponent's) can't be moved to other Pokémon. C Bite 10 Weakness: Fighting Resistance: none Retreat: 1"
+ },
+ "Pawmot": {
+  "type": "Lightning",
+  "hp": 140,
+  "weakness": "Fighting",
+  "text": "Pawmot - Lightning - 140 HP Pokémon - Stage 2 - Evolves from Pawmo LL Voltaic Fist 130 You may have this Pokémon also do 60 damage to itself and make your opponent's Active Pokémon Paralyzed. Weakness: Fighting Resistance: none Retreat: 1"
+ },
+ "Pecharunt": {
+  "type": "Darkness",
+  "hp": 80,
+  "weakness": "Fighting",
+  "text": "Pecharunt - Darkness - 80 HP Pokémon - Basic Ability: Toxic Subjugation As long as this Pokémon is in the Active Spot, put 5 more damage counters on your opponent's Poisoned Pokémon during Pokémon Checkup. DC Poison Chain 10 Your opponent's Active Pokémon is now Poisoned. During your opponent's next turn, that Pokémon can't retreat. Weakness: Fighting Resistance: none Retreat: 1"
+ },
+ "Pecharunt ex": {
+  "type": "Darkness",
+  "hp": 190,
+  "weakness": "Fighting",
+  "text": "Pecharunt ex - Darkness - 190 HP Pokémon - Basic Ability: Subjugating Chains Once during your turn, you may switch 1 of your Benched [ D ] Pokémon, except any Pecharunt ex, with your Active Pokémon. If you do, the new Active Pokémon is now Poisoned. You can't use more than 1 Subjugating Chains Ability each turn. DD Irritated Outburst 60× This attack does 60 damage for each Prize card your opponent has taken. Weakness: Fighting Resistance: none Retreat: 1"
+ },
+ "Philippe": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Philippe Trainer - Supporter Attach up to 2 Basic [ M ] Energy cards from your discard pile to 1 of your [ M ] Pokémon."
+ },
+ "Pikachu ex": {
+  "type": "Lightning",
+  "hp": 200,
+  "weakness": "Fighting",
+  "text": "Pikachu ex - Lightning - 200 HP Pokémon - Basic Tera As long as this Pokémon is on your Bench, prevent all damage done to this Pokémon by attacks (both yours and your opponent’s) . Ability: Resolute Heart If this Pokémon has full HP and would be Knocked Out by damage from an attack, it is not Knocked Out, and its remaining HP becomes 10. GLM Topaz Bolt 300 Discard 3 Energy from this Pokémon. Weakness: Fighting Resistance: none Retreat: 1"
+ },
+ "Pikipek": {
+  "type": "Colorless",
+  "hp": 70,
+  "weakness": "Lightning",
+  "text": "Pikipek - Colorless - 70 HP Pokémon - Basic C Double Stab 10× Flip 2 coins. This attack does 10 damage for each heads. Weakness: Lightning Resistance: Fighting Retreat: 1"
+ },
+ "Piplup": {
+  "type": "Water",
+  "hp": 70,
+  "weakness": "Lightning",
+  "text": "Piplup - Water - 70 HP Pokémon - Basic C Call for Support Search your deck for a Supporter card, reveal it, and put it into your hand. Then, shuffle your deck. CC Tackle 20 Weakness: Lightning Resistance: none Retreat: 1"
+ },
+ "Poké Pad": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Poké Pad Trainer - Item Search your deck for a Pokémon that doesn't have a Rule Box, reveal it, and put it into your hand. Then, shuffle your deck. (Pokémon ex, Pokémon V, etc. have Rule Boxes.)"
+ },
+ "Pokégear 3.0": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Pokégear 3.0 Trainer - Item Look at the top 7 cards of your deck. You may reveal a Supporter card you find there and put it into your hand. Shuffle the other cards back into your deck."
+ },
+ "Pokémon Center Lady": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Pokémon Center Lady Trainer - Supporter Heal 60 damage and remove all Special Conditions from 1 of your Pokémon."
+ },
+ "Poltchageist": {
+  "type": "Grass",
+  "hp": 30,
+  "weakness": "Fire",
+  "text": "Poltchageist - Grass - 30 HP Pokémon - Basic Ability: Hide 'n' Sneak Prevent all effects of your opponent's Pokémon's attacks and Abilities done to this Pokémon. (Damage is not an effect.) C Furtive Drop Place 1 damage counter on your opponent's Active Pokémon. Weakness: Fire Resistance: none Retreat: 0"
+ },
+ "Postwick": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Postwick Trainer - Stadium Attacks used by Hop's Pokémon (both yours and your opponent's) do 30 more damage to the opponent's Active Pokémon (before applying Weakness and Resistance) ."
+ },
+ "Powerglass": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Powerglass Trainer - Tool At the end of your turn (after your attack) , if the Pokémon this card is attached to is in the Active Spot, you may attach a Basic Energy card from your discard pile to it."
+ },
+ "Precious Trolley": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Precious Trolley Trainer - Item Search your deck for any number of Basic Pokémon and put them onto your Bench. Then, shuffle your deck."
+ },
+ "Premium Power Pro": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Premium Power Pro Trainer - Item During this turn, attacks used by your [ F ] Pokémon do 30 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance) ."
+ },
+ "Prime Catcher": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Prime Catcher Trainer - Item Switch in 1 of your opponent's Benched Pokémon to the Active Spot. If you do, switch your Active Pokémon with 1 of your Benched Pokémon."
+ },
+ "Prism Energy": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Prism Energy Energy - Special Energy This card provides [ C ] Energy. If the Pokémon this card is attached to is a Basic Pokémon, this card provides every type of Energy but provides only 1 Energy at a time."
+ },
+ "Prism Tower": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Prism Tower Trainer - Stadium Once during each player's turn, that player may discard 2 cards from their hand in order to draw a card."
+ },
+ "Psychic Energy": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Psychic Energy Energy - Basic Energy"
+ },
+ "Psyduck": {
+  "type": "Water",
+  "hp": 70,
+  "weakness": "Lightning",
+  "text": "Psyduck - Water - 70 HP Pokémon - Basic Ability: Damp Pokémon in play (both yours and your opponent's) lose any Ability that requires the Pokémon using it to Knock Out itself. CC Ram 20 Weakness: Lightning Resistance: none Retreat: 1"
+ },
+ "Rabsca": {
+  "type": "Grass",
+  "hp": 70,
+  "weakness": "Fire",
+  "text": "Rabsca - Grass - 70 HP Pokémon - Stage 1 - Evolves from Rellor Ability: Spherical Shield Prevent all damage from and effects of attacks from your opponent's Pokémon done to your Benched Pokémon. G Psychic 10+ This attack does 30 more damage for each Energy attached to your opponent's Active Pokémon. Weakness: Fire Resistance: none Retreat: 1"
+ },
+ "Raging Bolt ex": {
+  "type": "Dragon",
+  "hp": 240,
+  "weakness": "none",
+  "text": "Raging Bolt ex - Dragon - 240 HP Pokémon - Basic C Burst Roar Discard your hand and draw 6 cards. LF Bellowing Thunder 70× You may discard any amount of Basic Energy from your Pokémon. This attack does 70 damage for each card you discarded in this way. Weakness: none Resistance: none Retreat: 3"
+ },
+ "Rare Candy": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Rare Candy Trainer - Item Choose 1 of your Basic Pokémon in play. If you have a Stage 2 card in your hand that evolves from that Pokémon, put that card on the Basic Pokémon. (This counts as evolving that Pokémon.) You can't use this card during your first turn or on a Basic Pokémon that was put into play this turn."
+ },
+ "Redeemable Ticket": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Redeemable Ticket Trainer - Item Count your Prize cards, shuffle them, and put them on the bottom of your deck. Then, take that many cards from the top of your deck and put them face down as your Prize cards."
+ },
+ "Regigigas": {
+  "type": "Colorless",
+  "hp": 160,
+  "weakness": "Fighting",
+  "text": "Regigigas - Colorless - 160 HP Pokémon - Basic CCCC Jewel Breaker 100+ If your opponent's Active Pokémon is a Tera Pokémon, this attack does 230 more damage. Weakness: Fighting Resistance: none Retreat: 4"
+ },
+ "Rellor": {
+  "type": "Grass",
+  "hp": 50,
+  "weakness": "Fire",
+  "text": "Rellor - Grass - 50 HP Pokémon - Basic C Slight Intrusion 30 This Pokémon also does 10 damage to itself. Weakness: Fire Resistance: none Retreat: 1"
+ },
+ "Riolu": {
+  "type": "Fighting",
+  "hp": 80,
+  "weakness": "Psychic",
+  "text": "Riolu - Fighting - 80 HP Pokémon - Basic F Accelerating Stab 30 During your next turn, this Pokémon can't use Accelerating Stab. Weakness: Psychic Resistance: none Retreat: 2"
+ },
+ "Risky Ruins": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Risky Ruins Trainer - Stadium Whenever any player puts a Basic non- [ D ] Pokémon onto their Bench during their turn, place 2 damage counters on that Pokémon."
+ },
+ "Rocky Fighting Energy": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Rocky Fighting Energy Energy - Special Energy As long as this card is attached to a Pokémon, it provides [ F ] Energy. Prevent all effects of attacks used by your opponent's Pokémon done to the [ F ] Pokémon this card is attached to. (Existing effects are not removed. Damage is not an effect.)"
+ },
+ "Rosa's Encouragement": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Rosa's Encouragement Trainer - Supporter You can use this card only if you have more Prize cards remaining than your opponent. Attach up to 2 Basic Energy cards from your discard pile to 1 of your Stage 2 Pokémon."
+ },
+ "Roto-Stick": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Roto-Stick Trainer - Item Look at the top 4 cards of your deck. You may reveal any number of Supporter cards you find there and put them into your hand. Shuffle the other cards back into your deck."
+ },
+ "Rowlet": {
+  "type": "Grass",
+  "hp": 70,
+  "weakness": "Fire",
+  "text": "Rowlet - Grass - 70 HP Pokémon - Basic C Add On Draw a card. G Leafage 10 Weakness: Fire Resistance: none Retreat: 1"
+ },
+ "Sacred Ash": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Sacred Ash Trainer - Item Shuffle 5 Pokémon from your discard pile into your deck."
+ },
+ "Salvatore": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Salvatore Trainer - Supporter Search your deck for a card that has no Abilities and evolves from 1 of your Pokémon, and put it onto that Pokémon to evolve it. Then, shuffle your deck. You can use this card on a Pokémon you put down when you were setting up to play or on a Pokémon that was put into play this turn."
+ },
+ "Scatterbug": {
+  "type": "Grass",
+  "hp": 40,
+  "weakness": "Fire",
+  "text": "Scatterbug - Grass - 40 HP Pokémon - Basic C Call for Family Search your deck for a Basic Pokémon and put it onto your Bench. Then, shuffle your deck. Weakness: Fire Resistance: none Retreat: 1"
+ },
+ "Scoop Up Cyclone": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Scoop Up Cyclone Trainer - Item Put 1 of your Pokémon and all cards attached to it into your hand."
+ },
+ "Seaking": {
+  "type": "Water",
+  "hp": 110,
+  "weakness": "Lightning",
+  "text": "Seaking - Water - 110 HP Pokémon - Stage 1 - Evolves from Goldeen Ability: Festival Lead If Festival Grounds is in play, this Pokémon may use an attack it has twice. If the first attack Knocks Out your opponent's Active Pokémon, you may attack again after your opponent chooses a new Active Pokémon. C Rapid Draw 60 Draw 2 cards. Weakness: Lightning Resistance: none Retreat: 1"
+ },
+ "Secret Box": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Secret Box Trainer - Item You can use this card only if you discard 3 other cards from your hand. Search your deck for an Item card, a Pokémon Tool card, a Supporter card, and a Stadium card, reveal them, and put them into your hand. Then, shuffle your deck."
+ },
+ "Shaymin": {
+  "type": "Grass",
+  "hp": 80,
+  "weakness": "Fire",
+  "text": "Shaymin - Grass - 80 HP Pokémon - Basic Ability: Flower Curtain Prevent all damage done to your Benched Pokémon that don't have a Rule Box by attacks from your opponent's Pokémon. (Pokémon ex, Pokémon V, etc. have Rule Boxes.) CC Smash Kick 30 Weakness: Fire Resistance: none Retreat: 1"
+ },
+ "Shuppet": {
+  "type": "Psychic",
+  "hp": 50,
+  "weakness": "Darkness",
+  "text": "Shuppet - Psychic - 50 HP Pokémon - Basic Ability: Hide 'n' Sneak Prevent all effects of your opponent's Pokémon's attacks and Abilities done to this Pokémon. (Damage is not an effect.) P Hang Down 10 Weakness: Darkness Resistance: Fighting Retreat: 1"
+ },
+ "Sinistcha": {
+  "type": "Grass",
+  "hp": 60,
+  "weakness": "Fire",
+  "text": "Sinistcha - Grass - 60 HP Pokémon - Stage 1 - Evolves from Poltchageist Ability: Hide 'n' Sneak Prevent all effects of your opponent's Pokémon's attacks and Abilities done to this Pokémon. (Damage is not an effect.) C Matcha Spin If you have 6 or more Pokémon that have the Hide 'n' Sneak Ability in your discard pile, place 4 damage counters on each of your opponent's Pokémon. Weakness: Fire Resistance: none Retreat: 1"
+ },
+ "Slowking": {
+  "type": "Psychic",
+  "hp": 120,
+  "weakness": "Darkness",
+  "text": "Slowking - Psychic - 120 HP Pokémon - Stage 1 - Evolves from Slowpoke PC Seek Inspiration Discard the top card of your deck, and if that card is a Pokémon that doesn't have a Rule Box, choose 1 of its attacks and use it as this attack. (Pokémon ex, Pokémon V, etc. have Rule Boxes.) PPC Super Psy Bolt 120 Weakness: Darkness Resistance: Fighting Retreat: 3"
+ },
+ "Slowpoke": {
+  "type": "Psychic",
+  "hp": 80,
+  "weakness": "Darkness",
+  "text": "Slowpoke - Psychic - 80 HP Pokémon - Basic C Dangle Tail Put a Pokémon from your discard pile into your hand. PC Tackle 30 Weakness: Darkness Resistance: Fighting Retreat: 2"
+ },
+ "Smoliv": {
+  "type": "Grass",
+  "hp": 60,
+  "weakness": "Fire",
+  "text": "Smoliv - Grass - 60 HP Pokémon - Basic G Spray Fluid 20 Weakness: Fire Resistance: none Retreat: 1"
+ },
+ "Snorunt": {
+  "type": "Water",
+  "hp": 70,
+  "weakness": "Metal",
+  "text": "Snorunt - Water - 70 HP Pokémon - Basic W Chilly 10 Weakness: Metal Resistance: none Retreat: 1"
+ },
+ "Solrock": {
+  "type": "Fighting",
+  "hp": 110,
+  "weakness": "Grass",
+  "text": "Solrock - Fighting - 110 HP Pokémon - Basic F Cosmic Beam 70 If you don't have Lunatone on your Bench, this attack does nothing. This attack's damage isn't affected by Weakness or Resistance. Weakness: Grass Resistance: none Retreat: 1"
+ },
+ "Sparkling Crystal": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Sparkling Crystal Trainer - Tool When the Tera Pokémon this card is attached to uses an attack, that attack costs 1 Energy less. (The Energy can be of any type.)"
+ },
+ "Special Red Card": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Special Red Card Trainer - Item You can use this card only if your opponent has 3 or fewer Prize cards remaining. Your opponent shuffles their hand and puts it on the bottom of their deck. If they put any cards on the bottom of their deck in this way, they draw 3 cards."
+ },
+ "Spewpa": {
+  "type": "Grass",
+  "hp": 80,
+  "weakness": "Fire",
+  "text": "Spewpa - Grass - 80 HP Pokémon - Stage 1 - Evolves from Scatterbug G Hide Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon. Weakness: Fire Resistance: none Retreat: 3"
+ },
+ "Spikemuth Gym": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Spikemuth Gym Trainer - Stadium Once during each player's turn, that player may search their deck for a Marnie's Pokémon, reveal it, and put it into their hand. Then, that player shuffles their deck."
+ },
+ "Spiky Energy": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Spiky Energy Energy - Special Energy As long as this card is attached to a Pokémon, it provides [ C ] Energy. If the Pokémon this card is attached to is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out) , put 2 damage counters on the Attacking Pokémon."
+ },
+ "Spiritomb": {
+  "type": "Psychic",
+  "hp": 60,
+  "weakness": "Darkness",
+  "text": "Spiritomb - Psychic - 60 HP Pokémon - Basic P Spiritual End If you have 13 or more Pokémon that have the Hide 'n' Sneak Ability in your discard pile, choose 2 of your opponent's Pokémon and quadruple the number of damage counters on each of them. Weakness: Darkness Resistance: Fighting Retreat: 1"
+ },
+ "Staryu": {
+  "type": "Water",
+  "hp": 70,
+  "weakness": "Lightning",
+  "text": "Staryu - Water - 70 HP Pokémon - Basic W Water Gun 20 Weakness: Lightning Resistance: none Retreat: 1"
+ },
+ "Strange Timepiece": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Strange Timepiece Trainer - Item Devolve 1 of your evolved [ P ] Pokémon by putting any number of Evolution cards on it into your hand. (That Pokémon can't evolve this turn.)"
+ },
+ "Super Potion": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Super Potion Trainer - Item Heal 60 damage from 1 of your Pokémon. If you do, discard an Energy attached to that Pokémon."
+ },
+ "Surfer": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Surfer Trainer - Supporter Switch your Active Pokémon with 1 of your Benched Pokémon. If you do, draw cards until you have 5 cards in your hand."
+ },
+ "Surfing Beach": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Surfing Beach Trainer - Stadium Once during each player's turn, that player may switch their Active [ W ] Pokémon with 1 of their Benched [ W ] Pokémon."
+ },
+ "Switch": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Switch Trainer - Item Switch your Active Pokémon with 1 of your Benched Pokémon."
+ },
+ "Talonflame ex": {
+  "type": "Colorless",
+  "hp": 280,
+  "weakness": "Lightning",
+  "text": "Talonflame ex - Colorless - 280 HP Pokémon - Stage 2 - Evolves from Fletchling Ability: Excited Dive Once during your turn, if this Pokémon is in your hand, and if you have any [ C ] Mega Evolution Pokémon ex in play, you may use this Ability. Put this Pokémon onto your Bench. CC Talon Hunt 150 You may search your deck for up to 2 cards and put them into your hand. Then, shuffle your deck. Weakness: Lightning Resistance: Fighting Retreat: 0"
+ },
+ "Tapu Bulu": {
+  "type": "Grass",
+  "hp": 140,
+  "weakness": "Fire",
+  "text": "Tapu Bulu - Grass - 140 HP Pokémon - Basic GGCC Wood Hammer 220 This Pokémon also does 30 damage to itself. Weakness: Fire Resistance: none Retreat: 3"
+ },
+ "Tapu Koko ex": {
+  "type": "Lightning",
+  "hp": 200,
+  "weakness": "Fighting",
+  "text": "Tapu Koko ex - Lightning - 200 HP Pokémon - Basic LC Linked Lightning 60+ This attack does 20 more damage for each of your Benched Pokémon. Weakness: Fighting Resistance: none Retreat: 0"
+ },
+ "Tarragon": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Tarragon Trainer - Supporter Put up to 4 in any combination of [ F ] Pokémon and Basic [ F ] Energy cards from your discard pile into your hand."
+ },
+ "Tasty Rice Ball": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Tasty Rice Ball Trainer - Item Heal 30 damage from your Active Pokémon. For each Tasty Rice Ball card (not including this card) in your discard pile, heal 30 more damage."
+ },
+ "Tatsugiri": {
+  "type": "Dragon",
+  "hp": 70,
+  "weakness": "none",
+  "text": "Tatsugiri - Dragon - 70 HP Pokémon - Basic Ability: Attract Customers Once during your turn, if this Pokémon is in the Active Spot, you may look at the top 6 cards of your deck, reveal a Supporter card you find there, and put it into your hand. Shuffle the other cards back into your deck. RW Surf 50 Weakness: none Resistance: none Retreat: 1"
+ },
+ "Teal Mask Ogerpon ex": {
+  "type": "Grass",
+  "hp": 210,
+  "weakness": "Fire",
+  "text": "Teal Mask Ogerpon ex - Grass - 210 HP Pokémon - Basic Tera As long as this Pokémon is on your Bench, prevent all damage done to this Pokémon by attacks (both yours and your opponent’s) . Ability: Teal Dance Once during your turn, you may attach a Basic [ G ] Energy card from your hand to this Pokémon. If you attached Energy to a Pokémon in this way, draw a card. GGG Myriad Leaf Shower 30+ This attack does 30 more damage for each Energy attached to both Active Pokémon. Weakness: Fire Resistance: none Retreat: 1"
+ },
+ "Team Rocket's Archer": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Team Rocket's Archer Trainer - Supporter You can use this card only if any of your Team Rocket's Pokémon were Knocked Out during your opponent's last turn. Each player shuffles their hand into their deck. Then, you draw 5 cards, and your opponent draws 3 cards."
+ },
+ "Team Rocket's Ariana": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Team Rocket's Ariana Trainer - Supporter Draw cards until you have 5 cards in your hand. If all of your Pokémon in play are Team Rocket's Pokémon, draw cards until you have 8 cards in your hand instead."
+ },
+ "Team Rocket's Articuno": {
+  "type": "Water",
+  "hp": 120,
+  "weakness": "Lightning",
+  "text": "Team Rocket's Articuno - Water - 120 HP Pokémon - Basic Ability: Repelling Veil Prevent all effects of attacks used by your opponent's Pokémon done to your Basic Team Rocket's Pokémon. (Existing effects are not removed. Damage is not an effect.) WCC Dark Frost 60+ If this Pokémon has any Team Rocket's Energy attached, this attack does 60 more damage. Weakness: Lightning Resistance: Fighting Retreat: 1"
+ },
+ "Team Rocket's Energy": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Team Rocket's Energy Energy - Special Energy This card can only be attached to a Team Rocket's Pokémon. If this card is attached to anything other than a Team Rocket's Pokémon, discard this card. As long as this card is attached to a Pokémon, it provides 2 in any combination of [ P ] Energy and [ D ] Energy."
+ },
+ "Team Rocket's Factory": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Team Rocket's Factory Trainer - Stadium Once during each player's turn, if they played a Supporter card that has \"Team Rocket\" in its name from their hand this turn, they may draw 2 cards."
+ },
+ "Team Rocket's Giovanni": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Team Rocket's Giovanni Trainer - Supporter Switch your Active Team Rocket's Pokémon with 1 of your Benched Team Rocket's Pokémon. If you do, switch in 1 of your opponent's Benched Pokémon to the Active Spot."
+ },
+ "Team Rocket's Honchkrow": {
+  "type": "Darkness",
+  "hp": 130,
+  "weakness": "Lightning",
+  "text": "Team Rocket's Honchkrow - Darkness - 130 HP Pokémon - Stage 1 - Evolves from Team Rocket's Murkrow CC Rocket Feathers 60× You may discard any number of Supporter cards that have \"Team Rocket\" in their name from your hand, and this attack does 60 damage for each card you discarded in this way. DCC Hammer In 100 Weakness: Lightning Resistance: Fighting Retreat: 1"
+ },
+ "Team Rocket's Mewtwo ex": {
+  "type": "Psychic",
+  "hp": 280,
+  "weakness": "Darkness",
+  "text": "Team Rocket's Mewtwo ex - Psychic - 280 HP Pokémon - Basic Ability: Power Saver This Pokémon can't attack unless you have 4 or more Team Rocket's Pokémon in play. PPC Erasure Ball 160+ You may discard up to 2 Energy from your Benched Pokémon. This attack does 60 more damage for each card you discarded in this way. Weakness: Darkness Resistance: Fighting Retreat: 3"
+ },
+ "Team Rocket's Mimikyu": {
+  "type": "Psychic",
+  "hp": 60,
+  "weakness": "Darkness",
+  "text": "Team Rocket's Mimikyu - Psychic - 60 HP Pokémon - Basic PC Gemstone Mimicry Choose 1 of your opponent's Active Tera Pokémon's attacks and use it as this attack. Weakness: Darkness Resistance: Fighting Retreat: 0"
+ },
+ "Team Rocket's Murkrow": {
+  "type": "Darkness",
+  "hp": 80,
+  "weakness": "Lightning",
+  "text": "Team Rocket's Murkrow - Darkness - 80 HP Pokémon - Basic C Deceit Search your deck for a Supporter card, reveal it, and put it into your hand. Then, shuffle your deck. DC Torment 30 Choose 1 of your opponent's Active Pokémon's attacks. During your opponent's next turn, that Pokémon can't use that attack. Weakness: Lightning Resistance: Fighting Retreat: 1"
+ },
+ "Team Rocket's Petrel": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Team Rocket's Petrel Trainer - Supporter Search your deck for a Trainer card, reveal it, and put it into your hand. Then, shuffle your deck."
+ },
+ "Team Rocket's Porygon": {
+  "type": "Colorless",
+  "hp": 60,
+  "weakness": "Fighting",
+  "text": "Team Rocket's Porygon - Colorless - 60 HP Pokémon - Basic C Hacking Discard a card from your hand. If you do, your opponent discards a card from their hand. Weakness: Fighting Resistance: none Retreat: 1"
+ },
+ "Team Rocket's Porygon2": {
+  "type": "Colorless",
+  "hp": 90,
+  "weakness": "Fighting",
+  "text": "Team Rocket's Porygon2 - Colorless - 90 HP Pokémon - Stage 1 - Evolves from Team Rocket's Porygon CCC R Command 20× This attack does 20 damage for each Supporter card that has \"Team Rocket\" in its name in your discard pile. Weakness: Fighting Resistance: none Retreat: 1"
+ },
+ "Team Rocket's Proton": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Team Rocket's Proton Trainer - Supporter If you go first, you may use this card during your first turn. Search your deck for up to 3 Basic Team Rocket's Pokémon, reveal them, and put them into your hand. Then, shuffle your deck."
+ },
+ "Team Rocket's Sneasel": {
+  "type": "Darkness",
+  "hp": 80,
+  "weakness": "Grass",
+  "text": "Team Rocket's Sneasel - Darkness - 80 HP Pokémon - Basic D Scratch 20 DD Strike the Sleeper This attack does 20 damage to 1 of your opponent's Benched Pokémon for each damage counter on that Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) Weakness: Grass Resistance: none Retreat: 1"
+ },
+ "Team Rocket's Spidops": {
+  "type": "Grass",
+  "hp": 130,
+  "weakness": "Fire",
+  "text": "Team Rocket's Spidops - Grass - 130 HP Pokémon - Stage 1 - Evolves from Team Rocket's Tarountula Ability: Charging Up Once during your turn, you may attach a Basic Energy card from your discard pile to this Pokémon. GC Rocket Rush 30× This attack does 30 damage for each of your Team Rocket's Pokémon in play. Weakness: Fire Resistance: none Retreat: 2"
+ },
+ "Team Rocket's Tarountula": {
+  "type": "Grass",
+  "hp": 50,
+  "weakness": "Fire",
+  "text": "Team Rocket's Tarountula - Grass - 50 HP Pokémon - Basic G Take Down 30 This Pokémon also does 10 damage to itself. Weakness: Fire Resistance: none Retreat: 1"
+ },
+ "Team Rocket's Transceiver": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Team Rocket's Transceiver Trainer - Item Search your deck for a Supporter card that has \"Team Rocket\" in its name, reveal it, and put it into your hand. Then, shuffle your deck."
+ },
+ "Team Rocket's Watchtower": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Team Rocket's Watchtower Trainer - Stadium [ C ] Pokémon in play (both yours and your opponent's) have no Abilities."
+ },
+ "Telepathic Psychic Energy": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Telepathic Psychic Energy Energy - Special Energy As long as this card is attached to a Pokémon, it provides [ P ] Energy. When you attach this card from your hand to a [ P ] Pokémon, search your deck for up to 2 Basic [ P ] Pokémon and put them onto your Bench. Then, shuffle your deck."
+ },
+ "Tera Orb": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Tera Orb Trainer - Item Search your deck for a Tera Pokémon, reveal it, and put it into your hand. Then, shuffle your deck."
+ },
+ "Thwackey": {
+  "type": "Grass",
+  "hp": 100,
+  "weakness": "Fire",
+  "text": "Thwackey - Grass - 100 HP Pokémon - Stage 1 - Evolves from Grookey Ability: Boom Boom Groove Once during your turn, if your Active Pokémon has the Festival Lead Ability, you may search your deck for a card and put it into your hand. Then, shuffle your deck. GG Beat 50 Weakness: Fire Resistance: none Retreat: 2"
+ },
+ "Tool Scrapper": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Tool Scrapper Trainer - Item Choose up to 2 Pokémon Tool cards attached to Pokémon in play (yours or your opponent's) and discard them."
+ },
+ "Torchic": {
+  "type": "Fire",
+  "hp": 70,
+  "weakness": "Water",
+  "text": "Torchic - Fire - 70 HP Pokémon - Basic C Collect Draw a card. R Combustion 10 Weakness: Water Resistance: none Retreat: 1"
+ },
+ "Toucannon": {
+  "type": "Colorless",
+  "hp": 150,
+  "weakness": "Lightning",
+  "text": "Toucannon - Colorless - 150 HP Pokémon - Stage 2 - Evolves from Trumbeak Ability: Aerial Draw Once during your turn, you may use this Ability. Draw a card. C Feather Rondo 60+ This attack does 20 more damage for each Benched Pokémon (both yours and your opponent's) . Weakness: Lightning Resistance: Fighting Retreat: 2"
+ },
+ "Toxel": {
+  "type": "Darkness",
+  "hp": 70,
+  "weakness": "Fighting",
+  "text": "Toxel - Darkness - 70 HP Pokémon - Basic D Call for Family Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Then, shuffle your deck. DC Playful Kick 20 Weakness: Fighting Resistance: none Retreat: 1"
+ },
+ "Toxtricity": {
+  "type": "Darkness",
+  "hp": 140,
+  "weakness": "Fighting",
+  "text": "Toxtricity - Darkness - 140 HP Pokémon - Stage 1 - Evolves from Toxel Ability: Sinister Surge Once during your turn, you may use this Ability. Search your deck for a Basic [ D ] Energy card and attach it to 1 of your Benched [ D ] Pokémon. Then, shuffle your deck. If you attached Energy to a Pokémon in this way, place 2 damage counters on that Pokémon. DDC Gentle Slap 100 Weakness: Fighting Resistance: none Retreat: 2"
+ },
+ "Transformation Tome": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Transformation Tome Trainer - Item You must play 2 Transformation Tome cards at once. (This effect works one time for 2 cards.) Choose a Basic Pokémon in your discard pile and switch it with 1 of your Basic Pokémon in play. Any attached cards, damage counters, Special Conditions, turns in play, and any other effects remain on the new Pokémon."
+ },
+ "Trumbeak": {
+  "type": "Colorless",
+  "hp": 90,
+  "weakness": "Lightning",
+  "text": "Trumbeak - Colorless - 90 HP Pokémon - Stage 1 - Evolves from Pikipek C Fly 30 Flip a coin. If tails, this attack does nothing. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon. Weakness: Lightning Resistance: Fighting Retreat: 1"
+ },
+ "Tynamo": {
+  "type": "Lightning",
+  "hp": 40,
+  "weakness": "Fighting",
+  "text": "Tynamo - Lightning - 40 HP Pokémon - Basic C Hold Still Heal 10 damage from this Pokémon. Weakness: Fighting Resistance: none Retreat: 0"
+ },
+ "Ultra Ball": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Ultra Ball Trainer - Item You can use this card only if you discard 2 other cards from your hand. Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck."
+ },
+ "Unfair Stamp": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Unfair Stamp Trainer - Item You can use this card only if any of your Pokémon were Knocked Out during your opponent's last turn. Each player shuffles their hand into their deck. Then, you draw 5 cards, and your opponent draws 2 cards."
+ },
+ "Victini": {
+  "type": "Fire",
+  "hp": 70,
+  "weakness": "Water",
+  "text": "Victini - Fire - 70 HP Pokémon - Basic Ability: Victory Cheer Attacks used by your Evolution [ R ] Pokémon do 10 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance) . RC Flare 30 Weakness: Water Resistance: none Retreat: 1"
+ },
+ "Vivillon": {
+  "type": "Grass",
+  "hp": 120,
+  "weakness": "Fire",
+  "text": "Vivillon - Grass - 120 HP Pokémon - Stage 2 - Evolves from Spewpa Ability: Grand Wing Once during your turn, you may use this Ability. Your opponent shuffles their hand and puts it on the bottom of their deck. If they put any cards on the bottom of their deck in this way, they draw 4 cards. G Blow Through 60+ If a Stadium is in play, this attack does 60 more damage. Weakness: Fire Resistance: none Retreat: 1"
+ },
+ "Volcanion ex": {
+  "type": "Fire",
+  "hp": 220,
+  "weakness": "Water",
+  "text": "Volcanion ex - Fire - 220 HP Pokémon - Basic Ability: Scalding Steam Once during your turn, if this Pokémon is in the Active Spot, you may make your opponent's Active Pokémon Burned. RRC Scorching Cyclone 160 Move an Energy from this Pokémon to 1 of your Benched Pokémon. Weakness: Water Resistance: none Retreat: 3"
+ },
+ "Voltaic Lightning Energy": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Voltaic Lightning Energy Energy - Special Energy As long as this card is attached to a Pokémon, it provides [ L ] Energy. Attacks used by the [ L ] Pokémon this card is attached to do 20 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance) ."
+ },
+ "Wally's Compassion": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Wally's Compassion Trainer - Supporter Heal all damage from 1 of your Mega Evolution Pokémon ex. If you healed any damage in this way, put all Energy attached to that Pokémon into your hand."
+ },
+ "Water Energy": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Water Energy Energy - Basic Energy"
+ },
+ "Weedle": {
+  "type": "Grass",
+  "hp": 50,
+  "weakness": "Fire",
+  "text": "Weedle - Grass - 50 HP Pokémon - Basic G Surprise Attack 30 Flip a coin. If tails, this attack does nothing. Weakness: Fire Resistance: none Retreat: 1"
+ },
+ "Wellspring Mask Ogerpon ex": {
+  "type": "Water",
+  "hp": 210,
+  "weakness": "Lightning",
+  "text": "Wellspring Mask Ogerpon ex - Water - 210 HP Pokémon - Basic Tera As long as this Pokémon is on your Bench, prevent all damage done to this Pokémon by attacks (both yours and your opponent’s) . C Sob 20 During your opponent's next turn, the Defending Pokémon can't retreat. WCC Torrential Pump 100 You may shuffle 3 Energy attached to this Pokémon into your deck. If you do, this attack also does 120 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) Weakness: Lightning Resistance: none Retreat: 1"
+ },
+ "Wimpod": {
+  "type": "Grass",
+  "hp": 70,
+  "weakness": "Fire",
+  "text": "Wimpod - Grass - 70 HP Pokémon - Basic Ability: Punk Out If your opponent has any Pokémon ex in play, this Pokémon has no Retreat Cost. G Ram 10 Weakness: Fire Resistance: none Retreat: 3"
+ },
+ "Wondrous Patch": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Wondrous Patch Trainer - Item Attach a Basic [ P ] Energy card from your discard pile to 1 of your Benched [ P ] Pokémon."
+ },
+ "Xerosic's Machinations": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Xerosic's Machinations Trainer - Supporter Your opponent discards cards from their hand until they have 3 cards in their hand."
+ },
+ "Yveltal": {
+  "type": "Darkness",
+  "hp": 110,
+  "weakness": "Lightning",
+  "text": "Yveltal - Darkness - 110 HP Pokémon - Basic D Clutch 20 During your opponent's next turn, the Defending Pokémon can't retreat. DDC Dark Feather 110 Weakness: Lightning Resistance: Fighting Retreat: 0"
+ },
+ "Zeraora": {
+  "type": "Lightning",
+  "hp": 100,
+  "weakness": "Fighting",
+  "text": "Zeraora - Lightning - 100 HP Pokémon - Basic C Scratch 20 LLL Thunder Raid Discard all Energy from this Pokémon, and this attack does 210 damage to 1 of your opponent's Benched Pokémon ex. (Don't apply Weakness and Resistance for Benched Pokémon.) Weakness: Fighting Resistance: none Retreat: 1"
+ },
+ "Zinnia's Trust": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Zinnia's Trust Trainer - Supporter Switch your Active Pokémon with 1 of your Benched Pokémon. If you do, move an Energy from the Pokémon you moved to your Bench to the new Active Pokémon."
+ }
+}

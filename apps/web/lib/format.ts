@@ -1,0 +1,49 @@
+import type { ListCard } from './types';
+
+export const pct = (x: number, digits = 0) => `${(100 * x).toFixed(digits)}%`;
+
+export const signed = (x: number, digits = 0) =>
+  `${x >= 0 ? '+' : '−'}${Math.abs(100 * x).toFixed(digits)}`;
+
+export const longDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+
+/** Half-width of the 95% interval around a win rate. Same formula as graph/meta.py. */
+export const margin = (win: number, n: number) =>
+  1.96 * Math.sqrt(Math.max(win * (1 - win), 0.01) / n);
+
+export type Verdict = 'good' | 'bad' | 'even';
+
+/** Which side of 50% the result is on, and whether there are enough matches to be sure of it. */
+export function verdict(win: number, n: number): { side: Verdict; sure: boolean } {
+  const side = win < 0.45 ? 'bad' : win > 0.55 ? 'good' : 'even';
+  return { side, sure: side === 'even' || Math.abs(win - 0.5) > margin(win, n) };
+}
+
+export const cardUrl = (ref: string) => `https://limitlesstcg.com/cards/${ref}`;
+
+const KINDS = [
+  ['pokemon', 'Pokémon'],
+  ['trainer', 'Trainer'],
+  ['energy', 'Energy'],
+] as const;
+
+export const byKind = <T extends { kind: string }>(cards: T[]) =>
+  KINDS.map(([kind, label]) => ({ label, cards: cards.filter((c) => c.kind === kind) }));
+
+/** Plain text list in the format deck builders import. */
+export const listText = (cards: ListCard[]) =>
+  byKind(cards)
+    .map(
+      (g) =>
+        `${g.label}: ${g.cards.reduce((n, c) => n + c.count, 0)}\n` +
+        g.cards.map((c) => `${c.count} ${c.name} ${c.ref.replace('/', ' ')}`).join('\n'),
+    )
+    .join('\n\n');
+
+export const joinNames = (names: string[]) =>
+  names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;

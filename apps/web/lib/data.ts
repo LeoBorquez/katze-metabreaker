@@ -1,0 +1,27 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import type { CardInfo, Deck, SavedList, Site } from './types';
+
+// Read at build time only. `make data` creates these files.
+const DATA = path.join(process.cwd(), 'data');
+const LISTS = path.join(process.cwd(), '..', '..', 'content', 'lists');
+
+function read<T>(file: string): T {
+  if (!fs.existsSync(file)) throw new Error(`${file} is missing. Run "make data" first.`);
+  return JSON.parse(fs.readFileSync(file, 'utf8')) as T;
+}
+
+export const getSite = () => read<Site>(path.join(DATA, 'site.json'));
+export const getCards = () => read<CardInfo[]>(path.join(DATA, 'cards.json'));
+export const getDeck = (id: string) => read<Deck>(path.join(DATA, 'decks', `${id}.json`));
+
+export function getSavedList(id: string): SavedList | null {
+  const file = path.join(LISTS, `${id}.json`);
+  return fs.existsSync(file) ? read<SavedList>(file) : null;
+}
+
+export const savedListIds = () =>
+  fs
+    .readdirSync(LISTS)
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => f.replace('.json', ''));

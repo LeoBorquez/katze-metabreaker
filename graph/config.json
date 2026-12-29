@@ -1,0 +1,6 @@
+{
+  "min_players": 64,
+  "min_deck_matches": 100,
+  "window_days": 28,
+  "format_start": "2026-12-10"
+}
