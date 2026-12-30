@@ -1,3 +1,6 @@
+'use client';
+
+import type { MouseEvent } from 'react';
 import { longDate, pct } from '@/lib/format';
 import type { BestList } from '@/lib/types';
 import { DeckList } from './DeckList';
@@ -5,6 +8,15 @@ import { DeckList } from './DeckList';
 const COUNT = ['', 'The best list', 'The 2 best lists', 'The 3 best lists'];
 const many = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
 const cards = (list: [number, string][]) => list.map(([n, c]) => `${n} ${c}`).join(', ');
+
+/** Closing a list above would pull the clicked one off the screen, so scroll by as much as it moved. */
+function toggle(e: MouseEvent<HTMLElement>) {
+  const list = e.currentTarget.parentElement as HTMLDetailsElement;
+  e.preventDefault();
+  const before = list.getBoundingClientRect().top;
+  list.open = !list.open;
+  window.scrollBy({ top: list.getBoundingClientRect().top - before, behavior: 'instant' });
+}
 
 export function BestLists({ lists, usual }: { lists: BestList[]; usual: number }) {
   if (!lists.length) return null;
@@ -20,8 +32,9 @@ export function BestLists({ lists, usual }: { lists: BestList[]; usual: number }
         {lists.map((l, i) => {
           const n = l.wins + l.losses + l.ties;
           return (
-            <details key={i} className="best" open={i === 0}>
-              <summary>
+            // Sharing a name makes the browser close the open list when another one opens.
+            <details key={i} name="best-list" className="best" open={i === 0}>
+              <summary onClick={toggle}>
                 <span className="rank">{i + 1}</span>
                 <span className="figure">{pct(l.win)}</span>
                 <span>
