@@ -21,7 +21,9 @@ Limitless API ──► graph/events/*.json.gz ──► graph/meta.db ──►
   the website when it is built. They are not kept in git.
 - `graph/pictures/`: a small picture of each card in the lists on the site, from Limitless. `meta.py pictures` downloads
   the ones that are missing and copies them into the website.
-- `graph/config.json`: time window, smallest tournament, and `format_start`.
+- `graph/japan/`: top 16 lists of Japanese City Leagues, one file per event. They have no match results, so they only feed
+  the Japan page and the Japanese lists on deck pages, never a win rate.
+- `graph/config.json`: time window, smallest tournament, `format_start`, and the City League dates in `japan`.
 - `content/lists/`: decklists kept by hand. Name the file after the deck's id and it shows up on that deck's page.
 - `apps/web/`: Next.js static site.
 
@@ -39,6 +41,7 @@ make dev
 | ------------------------------- | --------------------------------------------- |
 | Get new tournaments and rebuild | `make refresh`                                |
 | Rebuild from saved tournaments  | `make data`                                   |
+| Get City League lists           | `make japan`                                  |
 | All checks                      | `make test`                                   |
 | Deck advice in the terminal     | `python3 graph/meta.py improve "N's Zoroark"` |
 
@@ -48,6 +51,9 @@ make dev
 
 Set `format_start` in `graph/config.json` to the first legal day, for example `"2027-01-30"`. Older results then stop
 counting toward win rates. They stay in the week by week history.
+
+Japan gets new cards first. Set `japan` in `graph/config.json` to dates when Japan had the same cards as the English
+format, then run `make japan`. Only City Leagues between those dates are shown.
 
 ## The graph
 

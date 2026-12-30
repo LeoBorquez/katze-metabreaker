@@ -1,13 +1,14 @@
 import { compare, type ExtraCard } from '@/lib/compare';
 import { cardImage, cardUrl } from '@/lib/format';
 import type { ListCard } from '@/lib/types';
+import { Fold } from './Fold';
 
 type Props = { lists: { label: string; cards: ListCard[] }[] };
 
 const size = (cards: ListCard[]) => cards.reduce((n, c) => n + c.count, 0);
 
 /** Card pictures with the number of copies. `added` is for copies on top of the shared ones. */
-function Cards({ cards, added }: { cards: ExtraCard[]; added?: boolean }) {
+export function CardPictures({ cards, added }: { cards: ExtraCard[]; added?: boolean }) {
   return (
     <ul className="pictures">
       {cards.map((c) => (
@@ -32,10 +33,7 @@ export function ListComparison({ lists }: Props) {
   const { base, extras } = compare(lists.map((l) => l.cards));
   const shared = size(base);
   return (
-    <div id="compare" className="mt-10">
-      <h3 className="!font-display !text-3xl !font-normal leading-none">
-        What makes each different
-      </h3>
+    <Fold id="compare" title="What makes each different" hint={`${60 - shared} of 60 cards`}>
       <p className="note">
         All {lists.length} lists share the same {shared} cards. Below are only the other{' '}
         {60 - shared} cards of each.
@@ -43,13 +41,13 @@ export function ListComparison({ lists }: Props) {
       {lists.map((l, i) => (
         <div key={l.label} className="mt-8">
           <h4 className="text-lg">{l.label}</h4>
-          <Cards cards={extras[i]!} added />
+          <CardPictures cards={extras[i]!} added />
         </div>
       ))}
       <details className="mt-10">
         <summary className="font-bold">Show the {shared} cards they share</summary>
-        <Cards cards={base} />
+        <CardPictures cards={base} />
       </details>
-    </div>
+    </Fold>
   );
 }

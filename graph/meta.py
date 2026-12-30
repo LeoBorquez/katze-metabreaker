@@ -3,6 +3,7 @@
 Decks and cards are the nodes. Tournament results are the edges.
 
     python3 graph/meta.py fetch [--days 14] [--max-new 40]   save new tournaments to graph/events/
+    python3 graph/meta.py japan                              save City League lists to graph/japan/, for the dates in config.json
     python3 graph/meta.py build                              rebuild graph/meta.db from the saved files
     python3 graph/meta.py cards                              look up details for newly popular cards
     python3 graph/meta.py export                             write the website's data files
@@ -10,12 +11,13 @@ Decks and cards are the nodes. Tournament results are the edges.
     python3 graph/meta.py pictures                           save new card pictures and copy those the website shows
     python3 graph/meta.py improve "N's Zoroark"              deck advice in the terminal
 
-Standard library only. graph/events/, graph/cards.json, graph/icons.json and graph/pictures/ are the permanent record
-and belong in git.
+Standard library only. graph/events/, graph/japan/, graph/cards.json, graph/icons.json and graph/pictures/ are the
+permanent record and belong in git.
 Everything else can be rebuilt from them.
 """
 import argparse, gzip, hashlib, html, json, math, re, shutil, sqlite3, ssl, sys, time, urllib.error, urllib.request
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -24,6 +26,7 @@ EVENTS = HERE / "events"
 CARDS = HERE / "cards.json"
 ICONS = HERE / "icons.json"
 PICTURES = HERE / "pictures"
+JAPAN = HERE / "japan"
 LISTS = HERE.parent / "content" / "lists"
 DB = HERE / "meta.db"
 SITE_DATA = HERE.parent / "apps" / "web" / "data"
@@ -33,6 +36,7 @@ CONFIG = json.loads((HERE / "config.json").read_text())
 
 API = "https://play.limitlesstcg.com/api/tournaments"
 SPRITE_URL = "https://r2.limitlesstcg.net/pokemon/gen9"
+DATABASE = "https://limitlesstcg.com"
 PICTURE_URL = "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci"
 API_DELAY = 6.3  # Limitless allows 50 API requests per 5 minutes
 MIN_PLAYERS = CONFIG["min_players"]
@@ -158,6 +162,57 @@ def fetch(days, max_new):
         save_event(compact(t, *parts))
         save_icons(parts[0])
         print(t["date"][:10], t["players"], t["name"], flush=True)
+
+
+LEAGUE = re.compile(r'<tr data-date="([^"]+)" data-city="([^"]*)".*?/tournaments/jp/(\d+)"', re.S)
+LIST_CARD = re.compile(r'<div class="decklist-card"[^>]*? data-set="([^"]+)" data-number="([^"]+)"[^>]*? data-type="([^"]+)"'
+                       r'[^>]*? data-name="([^"]+)".*?card-count">(\d+)<', re.S)
+
+
+def league_entries(page):
+    """The players on a City League page: hashed player, placing, deck icons and the number of their list."""
+    out = []
+    for row in re.findall(r"<tr>(.*?)</tr>", page, re.S):
+        placing = re.search(r"<td>(\d+)</td>", row)
+        if placing:
+            player = re.search(r"/players/jp/(\w+)", row)
+            list_ = re.search(r"/decks/list/jp/(\d+)", row)
+            out.append([hashlib.sha256(player[1].encode()).hexdigest()[:10] if player else None, int(placing[1]),
+                        " ".join(re.findall(r'class="pokemon"[^>]* alt="([^"]+)"', row)), list_[1] if list_ else None])
+    return out
+
+
+def league_list(page):
+    """The cards on a deck list page, or nothing when it isn't a full 60 cards."""
+    found = [(kind, html.unescape(name), set_, number, int(n)) for set_, number, kind, name, n in LIST_CARD.findall(page)]
+    return found if sum(c[4] for c in found) == 60 else []
+
+
+def japan():
+    """Save the top finishers of every Japanese City League between two dates, with their lists.
+    Only the top 16 is published and no matches, so this data has no win rates."""
+    span = CONFIG["japan"]
+    leagues, page = {}, 1
+    while True:
+        found = LEAGUE.findall(get(f"{DATABASE}/tournaments/jp?show=100&page={page}"))
+        leagues.update((i, (day, city)) for day, city, i in found if span["from"] <= day <= span["to"])
+        if not found or found[-1][0] < span["from"]:
+            break
+        page += 1
+    todo = [i for i in leagues if not (JAPAN / f"{leagues[i][0]}_{i}.json.gz").exists()]
+    print(f"{len(leagues)} City Leagues, {len(todo)} new", flush=True)
+    with ThreadPoolExecutor(4) as pool:
+        for i in todo:
+            entries = league_entries(get(f"{DATABASE}/tournaments/jp/{i}"))
+            pages = pool.map(lambda e: get(f"{DATABASE}/decks/list/jp/{e[3]}") if e[3] else "", entries)
+            index = {}
+            for e, page in zip(entries, pages):
+                cards_ = league_list(page)
+                if not cards_:
+                    print(f"no full list for place {e[1]} of {i}", flush=True)
+                e.append([x for *card, n in cards_ for x in (index.setdefault(tuple(card), len(index)), n)])
+            save_event(dict(id=i, date=leagues[i][0], city=html.unescape(leagues[i][1]), cards=[list(c) for c in index], entries=entries), JAPAN)
+            print(*leagues[i], len(entries), flush=True)
 
 
 # ---------------------------------------------------------------- graph
@@ -382,6 +437,99 @@ def best_lists(db, deck, refs, limit=3, min_matches=5, prior=50, apart=4):
         if len(out) == limit:
             break
     return out
+
+
+# ---------------------------------------------------------------- Japan
+
+def overlap(a, b):
+    """How many cards two lists share. Works for average lists too."""
+    return sum(min(n, b.get(c, 0)) for c, n in a.items())
+
+
+def matcher(db, per_deck=200, near=7, least=38):
+    """A function that names the deck of a list, by the online lists it shares most cards with.
+
+    City Leagues have no deck names, only icons, and those don't follow the names used online. Lists that
+    share fewer than `least` cards with every online list are a deck that nobody plays online: None."""
+    known = defaultdict(list)
+    for deck, e in db.execute("SELECT deck, id FROM entry WHERE has_list AND deck<>'other' ORDER BY day DESC, id"):
+        if len(known[deck]) < per_deck:
+            known[deck].append(e)
+    lists = defaultdict(dict)
+    wanted = {e for ids in known.values() for e in ids}
+    for e, card, n in db.execute("SELECT entry, card, count FROM entry_card"):
+        if e in wanted:
+            lists[e][card] = n
+    average = {}
+    for deck, ids in known.items():
+        total = Counter()
+        for e in ids:
+            total.update(lists[e])
+        average[deck] = {c: n / len(ids) for c, n in total.items()}
+
+    def name(cards_):
+        likely = sorted(average, key=lambda d: (-overlap(cards_, average[d]), d))[:5]
+        best = sorted(((overlap(cards_, lists[e]), d) for d in likely for e in known[d]), reverse=True)[:near]
+        if not best or best[0][0] < least:
+            return None
+        return Counter(d for o, d in best if o >= best[0][0] - 3).most_common(1)[0][0]
+
+    return name
+
+
+def icon_name(icons):
+    """'sharpedo-mega pecharunt' is 'Mega Sharpedo Pecharunt'."""
+    words = [("Mega " if i.endswith("-mega") else "") + i.removesuffix("-mega").replace("-", " ").title() for i in icons.split()]
+    return " ".join(words) or "Unknown"
+
+
+def top_lists(found, limit=3, apart=4):
+    """The best finishes of a deck, at least `apart` cards from each other.
+    Between equal finishes, the one with most other lists close to it comes first: it is less of a one-off."""
+    close = lambda f: sum(60 - overlap(f["cards"], o["cards"]) < apart for o in found)
+    out = []
+    for f in sorted(found, key=lambda f: (f["placing"], -close(f), f["event"]["id"])):
+        if all(60 - overlap(f["cards"], o["cards"]) >= apart for o in out):
+            out.append(f)
+            if len(out) == limit:
+                break
+    return out
+
+
+def leagues(db, names, refs, min_spots=5):
+    """What the saved City Leagues say: every deck's top 16 spots, and the best lists of each deck."""
+    span = CONFIG["japan"]
+    events = [load_event(p) for p in sorted(JAPAN.glob("*.json.gz")) if span["from"] <= p.name[:10] <= span["to"]]
+    name = matcher(db) if events else None
+    found, icons = defaultdict(list), defaultdict(Counter)
+    kinds, refs = {}, dict(refs)
+    for ev in events:
+        for _, placing, icon, list_, flat in ev["entries"]:
+            cards_ = Counter()
+            for i, n in zip(flat[::2], flat[1::2]):
+                kind, card, set_, number = ev["cards"][i]
+                cards_[card] += n
+                kinds[card] = kind
+                refs.setdefault(card, f"{set_}/{number}")
+            deck = name(cards_) if cards_ else None
+            # The same two icons in another order are the same deck.
+            deck = deck or "jp-" + "-".join(sorted(icon.split()))
+            icons[deck][icon] += 1
+            found[deck].append(dict(placing=placing, list=list_, event=ev, cards=cards_))
+    spots = sum(map(len, found.values()))
+    rows, lists = [], {}
+    for deck, all_ in sorted(found.items(), key=lambda x: (-len(x[1]), x[0])):
+        icon = icons[deck].most_common(1)[0][0]
+        row = dict(id=deck, name=names.get(deck) or icon_name(icon), icons=icon.split(), spots=len(all_), share=len(all_) / spots,
+                   wins=sum(f["placing"] == 1 for f in all_))
+        if len(all_) >= min_spots:
+            rows.append(row)
+        lists[deck] = dict(spots=row["spots"], share=row["share"], wins=row["wins"], lists=[
+            dict(placing=f["placing"], city=f["event"]["city"], date=f["event"]["date"], eventId=f["event"]["id"], listId=f["list"],
+                 cards=[dict(name=c, count=n, kind=kinds[c], ref=refs[c]) for c, n in sorted(f["cards"].items(), key=lambda x: (-x[1], x[0]))])
+            for f in top_lists([f for f in all_ if f["cards"]])])
+    days = [ev["date"] for ev in events]
+    return dict(first=min(days, default=None), last=max(days, default=None), events=len(events), spots=spots, decks=rows), lists
 
 
 # ---------------------------------------------------------------- how one deck beats another
@@ -774,6 +922,8 @@ def export():
                       "ORDER BY (SELECT count(*) FROM entry e WHERE e.deck=match.deck) DESC", (CONFIG["min_deck_matches"],)).fetchall()
     shown = {r[0] for r in rows}
     profiles = {did: profile(db, did) for did in shown}
+    japan_, in_japan = leagues(db, names, refs)
+    write_json(SITE_DATA / "japan.json", rounded(japan_))
     for did, n, win in rows:
         weak, part = weakness_of(db, did)
         d = dict(id=did, name=names[did], n=n, players=count[did], share=shares[did], win=win,
@@ -784,7 +934,7 @@ def export():
         decks.append(dict(d, vs=vs))
         write_json(links / f"{did}.json", rounded({v["id"]: how_to_win(db, did, v["id"], profiles, refs) for v in vs}))
         write_json(folder / f"{did}.json", rounded(dict(
-            d, vs=vs, advice=advice(db, did, names, shares), tech=tech_groups(db, did), lists=best_lists(db, did, refs),
+            d, vs=vs, advice=advice(db, did, names, shares), tech=tech_groups(db, did), lists=best_lists(db, did, refs), japan=in_japan.get(did),
             weeks=[dict(w, share=w["players"] / totals[k]) for k, w in sorted(weeks[did].items()) if w.get("n")],
             cards=[dict(name=c, avg=a, share=s, kind=k, ref=r) for c, a, s, k, r in db.execute(
                 "SELECT u.card, u.avg_count, u.share, c.kind, c.ref FROM uses u JOIN card c ON c.name=u.card "
@@ -811,9 +961,12 @@ def sprites():
     icons = json.loads(ICONS.read_text()) if ICONS.exists() else {}
     SPRITES.mkdir(parents=True, exist_ok=True)
     out = {}
-    for deck in json.loads((SITE_DATA / "site.json").read_text())["decks"]:
+    shown = {d["id"]: icons.get(d["id"], []) for d in json.loads((SITE_DATA / "site.json").read_text())["decks"]}
+    for d in json.loads((SITE_DATA / "japan.json").read_text())["decks"]:
+        shown.setdefault(d["id"], icons.get(d["id"]) or d["icons"])
+    for deck, wanted in shown.items():
         found = []
-        for name in icons.get(deck["id"], []):
+        for name in wanted:
             if not re.fullmatch(r"[a-z0-9-]+", name):
                 continue
             path = SPRITES / f"{name}.png"
@@ -829,7 +982,7 @@ def sprites():
                 continue
             found.append(dict(name=name, w=int.from_bytes(head[:4], "big"), h=int.from_bytes(head[4:], "big")))
         if found:
-            out[deck["id"]] = found
+            out[deck] = found
     write_json(SITE_DATA / "sprites.json", out)
     print(f"sprites for {len(out)} decks")
 
@@ -839,7 +992,8 @@ def pictures():
     A card without a picture is shown by name only, so a failed download never stops an update."""
     refs = set()
     for path in SITE_DATA.glob("decks/*.json"):
-        refs |= {c["ref"] for l in json.loads(path.read_text())["lists"] for c in l["cards"]}
+        deck = json.loads(path.read_text())
+        refs |= {c["ref"] for l in deck["lists"] + (deck.get("japan") or {}).get("lists", []) for c in l["cards"]}
     for path in LISTS.glob("*.json"):
         refs |= {c["ref"] for c in json.loads(path.read_text())["cards"]}
     PICTURES.mkdir(exist_ok=True)
@@ -899,7 +1053,7 @@ if __name__ == "__main__":
     f = s.add_parser("fetch")
     f.add_argument("--days", type=int, default=14)
     f.add_argument("--max-new", type=int, default=40)
-    for c in ("build", "cards", "export", "sprites", "pictures"):
+    for c in ("build", "cards", "export", "sprites", "pictures", "japan"):
         s.add_parser(c)
     s.add_parser("improve").add_argument("deck")
     a = p.parse_args()

@@ -59,3 +59,11 @@ export const joinNames = (names: string[]) =>
 /** Numbers for the stylesheet to calculate with: `{ w: 2 }` becomes `--w: 2`. */
 export const vars = (values: Record<string, string | number>) =>
   Object.fromEntries(Object.entries(values).map(([k, v]) => [`--${k}`, v])) as CSSProperties;
+
+export const many = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
+
+/** 1 is '1st', 2 is '2nd', 12 is '12th'. */
+export const ordinal = (n: number) => {
+  const teen = n % 100 > 10 && n % 100 < 14;
+  return `${n}${(!teen && ['', 'st', 'nd', 'rd'][n % 10]) || 'th'}`;
+};

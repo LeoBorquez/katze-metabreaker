@@ -2,10 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BestLists } from '@/components/BestLists';
 import { DeckList } from '@/components/DeckList';
+import { Fold } from '@/components/Fold';
+import { JapanLists } from '@/components/JapanLists';
 import { MatchupMap, MatchupRows } from '@/components/MatchupMap';
 import { DeckLink, Sprite } from '@/components/Sprite';
 import { getDeck, getSavedList, getSite } from '@/lib/data';
-import { byKind, cardUrl, joinNames, longDate, pct, signed, vsUrl } from '@/lib/format';
+import { byKind, cardUrl, joinNames, longDate, many, pct, signed, vsUrl } from '@/lib/format';
 import type { Tech } from '@/lib/types';
 
 type Props = { params: { id: string } };
@@ -78,9 +80,9 @@ export default function DeckPage({ params }: Props) {
         </div>
 
         <BestLists lists={deck.lists} usual={deck.win} mine={saved?.cards} />
+        <JapanLists japan={deck.japan} best={deck.lists[0]?.cards} />
 
-        <section>
-          <h2>Matchups to fix first</h2>
+        <Fold title="Matchups to fix first" hint={many(deck.advice.length, 'matchup')}>
           {deck.advice.length === 0 ? (
             <p className="note">No matchup is clearly losing with the matches played so far.</p>
           ) : (
@@ -128,11 +130,13 @@ export default function DeckPage({ params }: Props) {
               </div>
             </>
           )}
-        </section>
+        </Fold>
 
         {hasTech && (
-          <section>
-            <h2>Cards that change results</h2>
+          <Fold
+            title="Cards that change results"
+            hint={many(staples.length + tryout.length + doubt.length, 'card')}
+          >
             <p className="note">
               Effect is the win rate of lists with the card minus lists without it, in percentage
               points, adjusted for opponents. It shows what winning lists have in common, not proof
@@ -151,12 +155,11 @@ export default function DeckPage({ params }: Props) {
                 items={staples}
               />
             </div>
-          </section>
+          </Fold>
         )}
 
         {saved && (
-          <section id="list">
-            <h2>The list I&apos;m working on</h2>
+          <Fold id="list" title="The list I’m working on">
             <p className="note">
               {saved.summary} Updated {longDate(saved.updated)}.
             </p>
@@ -182,12 +185,11 @@ export default function DeckPage({ params }: Props) {
                 </p>
               </>
             )}
-          </section>
+          </Fold>
         )}
       </div>
       <div className="reference">
-        <section>
-          <h2>Week by week</h2>
+        <Fold title="Week by week" openWide>
           <div className="scroll">
             <table className="data max-w-xl">
               <thead>
@@ -216,18 +218,16 @@ export default function DeckPage({ params }: Props) {
               </tbody>
             </table>
           </div>
-        </section>
+        </Fold>
 
-        <section>
-          <h2>Every matchup</h2>
+        <Fold title="Every matchup" hint={many(deck.vs.length, 'opponent')} openWide>
           <p className="note">
             Opponents with 10 or more matches. Open a win rate to see how to win that matchup.
           </p>
           <MatchupRows id={deck.id} vs={deck.vs} />
-        </section>
+        </Fold>
 
-        <section>
-          <h2>What lists play</h2>
+        <Fold title="What lists play" hint={many(deck.cards.length, 'card')} openWide>
           <p className="note">
             Share of lists with the card, and the average number of copies in those lists.
           </p>
@@ -264,7 +264,7 @@ export default function DeckPage({ params }: Props) {
                 </div>
               ))}
           </div>
-        </section>
+        </Fold>
       </div>
     </div>
   );

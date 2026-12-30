@@ -635,6 +635,37 @@
     @apply text-lg font-bold;
   }
 
+  /* Sections of a deck page that open and close with their title. */
+  main .fold {
+    @apply mt-0;
+  }
+  .card-frame + .fold {
+    @apply mt-12;
+  }
+  .fold > details > summary {
+    @apply flex flex-wrap items-baseline gap-x-4 gap-y-1 py-5 pl-9;
+    position: relative;
+  }
+  .fold > details > summary::-webkit-details-marker {
+    display: none;
+  }
+  .fold > details > summary::before {
+    @apply absolute left-0 font-display text-4xl leading-none sm:text-5xl;
+    color: var(--quiet);
+    content: '+';
+  }
+  .fold > details[open] > summary::before {
+    content: '−';
+  }
+  .fold > details > summary:hover h2 {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
+  .reference {
+    border-bottom: 1px solid var(--line);
+  }
+
   .best summary {
     @apply flex items-center gap-4 py-4;
   }

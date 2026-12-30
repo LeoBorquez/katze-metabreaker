@@ -2,5 +2,6 @@
   "min_players": 64,
   "min_deck_matches": 100,
   "window_days": 28,
-  "format_start": "2026-12-10"
+  "format_start": "2026-12-10",
+  "japan": { "from": "2026-11-02", "to": "2026-11-15" }
 }

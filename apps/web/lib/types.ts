@@ -58,7 +58,30 @@ export type BestList = {
   cards: ListCard[];
 };
 
+/** A top 16 list from a Japanese City League. There are no match results. */
+export type JapanList = {
+  placing: number;
+  city: string;
+  date: string;
+  eventId: string;
+  listId: string;
+  cards: ListCard[];
+};
+
+/** How a deck did in the saved City Leagues. `share` is of all top 16 spots. */
+export type JapanResult = { spots: number; share: number; wins: number };
+
+export type Japan = {
+  first: string | null;
+  last: string | null;
+  events: number;
+  spots: number;
+  decks: (JapanResult & { id: string; name: string })[];
+};
+
 export type Deck = DeckSummary & {
+  /** Null when the deck took no top 16 spot. */
+  japan: (JapanResult & { lists: JapanList[] }) | null;
   advice: Advice[];
   tech: { staples: Tech[]; tryout: Tech[]; doubt: Tech[] };
   lists: BestList[];

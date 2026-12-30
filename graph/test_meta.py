@@ -69,6 +69,41 @@ class Pictures(unittest.TestCase):
             self.assertEqual([c.args[0][-19:] for c in calls.call_args_list], ["/AAA_001_R_EN_SM.png"[-19:]] + ["/AAA_002_R_EN_SM.png"[-19:]] * 2)
 
 
+class Japan(unittest.TestCase):
+    ROW = ('<tr> <td>{0}</td> <td><a href="/players/jp/000{0}">Ash</a></td> <td><a href="https://limitlesstcg.com/decks/list/jp/9{0}">'
+           '<img class="pokemon" src="x.png" alt="mewtwo"><img class="pokemon" src="y.png" alt="mew-mega"></a></td> </tr>')
+    CARD = ('<div class="decklist-card" data-id="1" data-set="AAA" data-number="{1}" data-lang="en" data-type="pokemon" data-name="N&#039;s {0}" >'
+            ' <a class="card-link"> <span class="card-count">{2}</span> </a></div>')
+
+    def test_reads_pages_and_hides_players(self):
+        entry, = meta.league_entries("<tr> <th>#</th> </tr>" + self.ROW.format(1))
+        self.assertEqual(entry[1:], [1, "mewtwo mew-mega", "91"])
+        self.assertNotIn("0001", entry[0])
+        page = self.CARD.format("Zorua", 1, 20) + self.CARD.format("Zoroark", 2, 40)
+        self.assertEqual(meta.league_list(page), [("pokemon", "N's Zorua", "AAA", "1", 20), ("pokemon", "N's Zoroark", "AAA", "2", 40)])
+        self.assertEqual(meta.league_list(self.CARD.format("Zorua", 1, 20)), [])  # not a full list
+
+    def test_names_decks_by_their_cards(self):
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        db.executescript(meta.SCHEMA)
+        for e, (deck, cards) in enumerate([("fire", dict(A=40, B=20)), ("fire", dict(A=38, B=22)), ("water", dict(C=40, B=20))], 1):
+            db.execute("INSERT INTO entry VALUES(?,'t','p',?,1,0,0,0,1,'2026-01-05')", (e, deck))
+            db.executemany("INSERT INTO entry_card VALUES(?,?,?)", [(e, c, n) for c, n in cards.items()])
+        flat = [[0, 39, 1, 21], [0, 40, 1, 20], [2, 50, 1, 10], [3, 60]]  # two fire lists, one water, one deck nobody plays online
+        event = dict(id="7", date="2026-01-02", city="Shiga", cards=[["pokemon", c, "AAA", str(i)] for i, c in enumerate("ABCD")],
+                     entries=[["p", i, "mew-mega" if i == 4 else "x", str(i), f] for i, f in enumerate(flat, 1)])
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(meta, "JAPAN", Path(d)), \
+                mock.patch.dict(meta.CONFIG, japan={"from": "2026-01-01", "to": "2026-01-31"}):
+            meta.save_event(event, Path(d))
+            out, lists = meta.leagues(db, dict(fire="Fire"), dict(A="BBB/9"), min_spots=1)
+        self.assertEqual([(d["id"], d["name"], d["spots"], d["wins"]) for d in out["decks"]],
+                         [("fire", "Fire", 2, 1), ("jp-mew-mega", "Mega Mew", 1, 0), ("water", "X", 1, 0)])
+        self.assertEqual((out["events"], out["spots"], out["first"]), (1, 4, "2026-01-02"))
+        top, = lists["fire"]["lists"]  # the second list is one card away from the first
+        self.assertEqual((top["placing"], top["city"], top["cards"][0]["ref"]), (1, "Shiga", "BBB/9"))
+
+
 class Tech(unittest.TestCase):
     def test_lift_is_with_minus_without(self):
         db = sqlite3.connect(":memory:")

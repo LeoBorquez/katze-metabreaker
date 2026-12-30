@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { CardInfo, Deck, HowToWin, SavedList, Site } from './types';
+import type { CardInfo, Deck, HowToWin, Japan, SavedList, Site } from './types';
 
 // Read at build time only. `make data` creates these files.
 const DATA = path.join(process.cwd(), 'data');
@@ -12,6 +12,7 @@ function read<T>(file: string): T {
 }
 
 export const getSite = () => read<Site>(path.join(DATA, 'site.json'));
+export const getJapan = () => read<Japan>(path.join(DATA, 'japan.json'));
 export const getCards = () => read<CardInfo[]>(path.join(DATA, 'cards.json'));
 export const getDeck = (id: string) => read<Deck>(path.join(DATA, 'decks', `${id}.json`));
 

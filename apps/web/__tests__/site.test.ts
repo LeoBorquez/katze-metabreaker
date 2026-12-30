@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { compare } from '@/lib/compare';
-import { getDeck, getHowToWin, getSavedList, getSite, savedListIds } from '@/lib/data';
+import { getDeck, getHowToWin, getJapan, getSavedList, getSite, savedListIds } from '@/lib/data';
 import { listText, verdict } from '@/lib/format';
 import { LABEL, layout, WIDE, WIDTH } from '@/lib/layout';
 import { network } from '@/lib/links';
@@ -73,6 +73,20 @@ describe('list comparison', () => {
           c.name,
         ).toBe(false);
       }
+    }
+  });
+});
+
+describe('Japan', () => {
+  it('counts every spot once and shows full lists', () => {
+    const { decks, spots, events } = getJapan();
+    expect(decks.reduce((n, d) => n + d.spots, 0)).toBeLessThanOrEqual(spots);
+    expect(decks.reduce((n, d) => n + d.wins, 0)).toBeLessThanOrEqual(events);
+    for (const { id, name } of site.decks) {
+      const { japan } = getDeck(id);
+      if (!japan) continue;
+      expect(japan.lists.length, name).toBeLessThanOrEqual(3);
+      for (const l of japan.lists) expect(l.cards.reduce((n, c) => n + c.count, 0)).toBe(60);
     }
   });
 });

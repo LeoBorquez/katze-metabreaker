@@ -25,6 +25,15 @@ export default function AboutPage() {
           </p>
         </div>
         <div>
+          <h2>What the Japan page adds</h2>
+          <p>
+            City Leagues are official events in Japanese shops. Limitless lists the top 16 of each,
+            with their cards but without match results, so they never change a win rate on this
+            site. Their decks have no names, so each list gets the name of the online deck it shares
+            most cards with. In a test on online lists that was right about 97% of the time.
+          </p>
+        </div>
+        <div>
           <h2>When a matchup counts as good or bad</h2>
           <p>
             Below 45% is losing and above 55% is winning. A hollow ring means the result could still
