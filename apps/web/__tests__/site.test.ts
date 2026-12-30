@@ -1,9 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { getDeck, getSavedList, getSite, savedListIds } from '@/lib/data';
+import { getDeck, getHowToWin, getSavedList, getSite, savedListIds } from '@/lib/data';
 import { listText, verdict } from '@/lib/format';
 import { LABEL, layout, WIDE, WIDTH } from '@/lib/layout';
+import { network } from '@/lib/links';
 import { spritesOf } from '@/lib/sprites';
 
 const site = getSite();
@@ -19,6 +20,25 @@ describe('data', () => {
         expect(l.cards.reduce((n, c) => n + c.count, 0)).toBe(60);
         expect(total(l.in)).toBe(total(l.out));
         expect(l.win).toBeGreaterThan(deck.win);
+      }
+    }
+  });
+});
+
+describe('how to win', () => {
+  it('covers every matchup, and every card has a line and a page', () => {
+    for (const d of site.decks) {
+      for (const m of d.vs) {
+        const data = getHowToWin(d.id, m.id);
+        const { left, right, lines } = network(data);
+        for (const name of [...left, ...right]) expect(data.refs[name], name).toBeTruthy();
+        for (const l of lines) {
+          expect(left).toContain(l.from);
+          expect(right).toContain(l.to);
+        }
+        for (const l of [...data.help, ...data.risk, ...data.ideas]) {
+          expect(l.to.length, `${d.name}, ${m.name}: ${l.card}`).toBeGreaterThan(0);
+        }
       }
     }
   });

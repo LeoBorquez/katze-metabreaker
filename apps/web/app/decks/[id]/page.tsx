@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { BestLists } from '@/components/BestLists';
 import { DeckList } from '@/components/DeckList';
 import { MatchupMap, MatchupRows } from '@/components/MatchupMap';
 import { DeckLink, Sprite } from '@/components/Sprite';
 import { getDeck, getSavedList, getSite } from '@/lib/data';
-import { byKind, cardUrl, joinNames, longDate, pct, signed } from '@/lib/format';
+import { byKind, cardUrl, joinNames, longDate, pct, signed, vsUrl } from '@/lib/format';
 import type { Tech } from '@/lib/types';
 
 type Props = { params: { id: string } };
@@ -86,7 +87,7 @@ export default function DeckPage({ params }: Props) {
             <>
               <p className="note">
                 Losing matchups, starting with the ones that cost the most wins because the opponent
-                is popular.
+                is popular. Open a win rate to see how to win it.
               </p>
               <div className="scroll">
                 <table className="data">
@@ -108,7 +109,9 @@ export default function DeckPage({ params }: Props) {
                           <DeckLink id={a.id} name={a.name} />
                         </td>
                         <td className="num whitespace-nowrap">
-                          {pct(a.win)} of {a.n}
+                          <Link href={vsUrl(deck.id, a.id)} aria-label={`How to beat ${a.name}`}>
+                            {pct(a.win)} of {a.n}
+                          </Link>
                         </td>
                         <td>{a.weak ?? 'Mixed'}</td>
                         <td>{joinNames(a.attackers.map((x) => x.name)) || 'None found'}</td>
@@ -217,8 +220,10 @@ export default function DeckPage({ params }: Props) {
 
         <section>
           <h2>Every matchup</h2>
-          <p className="note">Opponents with 10 or more matches.</p>
-          <MatchupRows vs={deck.vs} />
+          <p className="note">
+            Opponents with 10 or more matches. Open a win rate to see how to win that matchup.
+          </p>
+          <MatchupRows id={deck.id} vs={deck.vs} />
         </section>
 
         <section>

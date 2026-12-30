@@ -43,6 +43,14 @@ export default function AboutPage() {
           </p>
         </div>
         <div>
+          <h2>Where the how to win pages come from</h2>
+          <p>
+            A set of rules reads the card texts of both decks and looks for links: weaknesses,
+            one-hit knockouts, Abilities that stop attacks, and cards that get around them. It
+            can&apos;t see combinations, hand size or timing, so treat it as a starting point.
+          </p>
+        </div>
+        <div>
           <h2>Known gaps</h2>
           <p>
             Different cards with the same name are counted as one card. Decks are named by

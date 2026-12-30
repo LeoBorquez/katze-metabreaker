@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { DeckLink, Sprite } from '@/components/Sprite';
 import { getSite } from '@/lib/data';
-import { pct } from '@/lib/format';
+import { pct, vsUrl } from '@/lib/format';
 
 export const metadata: Metadata = { title: 'Matchups' };
 
@@ -17,7 +18,7 @@ export default function MatchupsPage() {
         <h1>Who beats whom</h1>
         <p className="lead">
           Read across: each row shows how often that deck wins against the deck in the column. Blank
-          means fewer than {MIN_MATCHES} matches.
+          means fewer than {MIN_MATCHES} matches. Open a number to see how to win that matchup.
         </p>
       </div>
       <div className="scroll matrix-box">
@@ -53,7 +54,9 @@ export default function MatchupsPage() {
                         background: `color-mix(in oklab, var(--${m.win < 0.5 ? 'bad' : 'good'}) ${strength.toFixed(0)}%, var(--cell))`,
                       }}
                     >
-                      {Math.round(m.win * 100)}
+                      <Link href={vsUrl(row.id, col.id)} prefetch={false}>
+                        {Math.round(m.win * 100)}
+                      </Link>
                     </td>
                   );
                 })}

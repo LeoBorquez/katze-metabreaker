@@ -27,6 +27,9 @@ export function verdict(win: number, n: number): { side: Verdict; sure: boolean 
 
 export const cardUrl = (ref: string) => `https://limitlesstcg.com/cards/${ref}`;
 
+/** The page on how one deck beats another. */
+export const vsUrl = (id: string, opp: string) => `/decks/${id}/vs/${opp}/`;
+
 const KINDS = [
   ['pokemon', 'Pokémon'],
   ['trainer', 'Trainer'],

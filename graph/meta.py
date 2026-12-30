@@ -379,6 +379,196 @@ def best_lists(db, deck, refs, limit=3, min_matches=5, prior=50, apart=4):
     return out
 
 
+# ---------------------------------------------------------------- how one deck beats another
+# These rules only read what the cards say, so they hold however few matches there are.
+
+LETTERS = dict(Grass="G", Fire="R", Water="W", Lightning="L", Psychic="P", Fighting="F", Darkness="D", Metal="M")
+WORD = r"(?:[A-Z][^\s.]*|of|the|and|to|a|in|on|for)"
+COST = re.compile(r"(?<=[^\[] )([GRWLPFDMC]{1,5}|0) (?=[A-Z])")
+HEAD = re.compile(rf"({WORD}(?: {WORD}){{0,4}}?) (\d{{2,3}})([+×-]?)(?: |$)")
+WALL = "Prevent all damage done to this Pokémon by attacks from your opponent's Pokémon ex"
+SHIELD = "Prevent all effects of attacks used by your opponent's Pokémon done to the Pokémon this card is attached to"
+COUNTERS = re.compile(r"(?:[Pp]ut|[Pp]lace|[Mm]ove) (?:up to )?(\d+) damage counters (?:from 1 of your Pokémon to|on) (?:your opponent's Benched|(?:1|each) of your opponent's Pokémon)")
+IGNORES = "isn't affected by any effects on your opponent's Active"
+
+
+def and_(names):
+    names = list(names)
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def prizes(name):
+    return 3 if name.startswith("Mega ") and name.endswith(" ex") else 2 if name.endswith(" ex") else 1
+
+
+def moves(text):
+    """Split a Pokémon's text into what comes before its attacks and the attacks: cost, name, damage, sign, effect.
+    Attacks without a damage number have no name either, because the page doesn't mark where it ends."""
+    body = text.split(" Weakness:")[0]
+    starts = list(COST.finditer(body))
+    out = []
+    for a, b in zip(starts, [*starts[1:], None]):
+        part = body[a.end():b and b.start()]
+        h = HEAD.match(part)
+        out.append((a[1], h and h[1], int(h[2]) if h else 0, h[3] if h else "", part[h.end():] if h else part))
+    return body[:starts[0].start()] if starts else body, out
+
+
+def profile(db, deck):
+    """What a deck is made of: `all` its usual cards, `energy` the types it can pay for, and `main`, the
+    Pokémon that do the fighting: played in numbers, not evolving further, with an attack the deck can use."""
+    rows = [dict(name=n, share=s, avg=a, kind=k, type=t, hp=hp or 0, weak=w, text=x or "") for n, s, a, k, t, hp, w, x in db.execute(
+        "SELECT c.name, u.share, u.avg_count, c.kind, c.type, c.hp, c.weakness, c.text FROM uses u JOIN card c ON c.name=u.card "
+        "WHERE u.deck=? AND u.share>=0.3 ORDER BY u.share*u.avg_count DESC, c.name", (deck,))]
+    energy = set()
+    for c in rows:
+        if c["kind"] == "energy":
+            basic = LETTERS.get(c["name"].removesuffix(" Energy"))
+            energy |= {basic} if basic else set(LETTERS.values()) if "every type" in c["text"] else set(re.findall(r"\[ (\w) \]", c["text"]))
+    usual = {c["name"]: c for c in rows if c["share"] >= 0.5}
+    pokemon = [c for c in usual.values() if c["kind"] == "pokemon"]
+    for c in pokemon:
+        before, attacks = moves(c["text"])
+        c["ability"] = before.partition("Ability:")[2]
+        c["attacks"] = [a for a in attacks if set(a[0]) - {"C", "0"} <= energy]
+        c["stage2"] = " - Stage 2 " in before
+        c["resists"] = (re.search(r"Resistance: (\w+)", c["text"]) or [0, None])[1]
+        # N's Zoroark ex attacks with whatever the other N's Pokémon know, without paying for it.
+        if c["attacks"] and "Choose 1 of your Benched N's Pokémon's attacks" in c["text"]:
+            c["attacks"] = [a for o in pokemon if o is not c and o["name"].startswith("N's ") for a in moves(o["text"])[1]]
+    main = [c for c in pokemon if c["avg"] >= 1.5 and c["hp"] >= 100 and c["attacks"]
+            and any(not a[1] or a[2] >= 70 or a[3] for a in c["attacks"])  # Munkidori is there for its Ability
+            and not any(f"Evolves from {c['name']} " in o["text"] for o in pokemon)]
+    return dict(all=usual, main=main, energy=energy, pokemon=pokemon)
+
+
+def damage(card, attack, foe):
+    """The least an attack does to a Pokémon, or 0 when that depends on something we can't know."""
+    _, _, base, sign, effect = attack
+    if sign == "×" or "attack does nothing" in effect:
+        return 0
+    if WALL in foe["text"] and prizes(card["name"]) > 1 and IGNORES not in effect:
+        return 0
+    if "affected by Weakness" in effect:
+        return base
+    return max(0, base * (2 if foe["weak"] == card["type"] else 1) - (30 if foe["resists"] == card["type"] else 0))
+
+
+def hits(me, hp_of, foe):
+    """Fewest attacks any main Pokémon of a deck needs to knock out `foe`, as (hits, card, attack)."""
+    return min(((-(-hp_of // d), c["name"], a[1]) for c in me["main"] for a in c["attacks"] if (d := damage(c, a, foe))), default=None)
+
+
+def counters(card):
+    """Damage counters a Pokémon can put on the Bench: (how many, whether an attack does it)."""
+    found = [(int(m[1]), False)] if (m := COUNTERS.search(card["ability"])) else []
+    return found + [(int(m[1]), True) for a in card["attacks"] if (m := COUNTERS.search(a[4]))]
+
+
+def answers(me, foe):
+    """Cards any deck could play that do something special against `foe`: (card, targets, what it does)."""
+    out = []
+    placing = [c["name"] for c in foe["pokemon"] if counters(c)]
+    if placing and not any(counters(c) for c in me["pokemon"]):
+        out.append(("Battle Cage", placing[:3], f"Stops {and_(placing[:3])} from putting damage counters on your Bench."))
+    if not any(c["stage2"] for c in me["main"]):
+        for c in foe["main"]:
+            now, then = hits(me, c["hp"], c), hits(me, c["hp"] - 30, c)
+            if c["stage2"] and now and then[0] < now[0]:
+                out.append(("Gravity Mountain", [c["name"]], f"Stage 2 Pokémon lose 30 HP. {then[1]} then knocks out {c['name']} in {then[0]} "
+                                                             f"{'hit' if then[0] == 1 else 'hits'} with {then[2]}, not {now[0]}."))
+                break
+    colorless = lambda deck: [c["name"] for c in deck["pokemon"] if c["type"] == "Colorless" and c["ability"] and c["avg"] >= 1.5]
+    if colorless(foe) and not colorless(me):
+        off = colorless(foe)[:3]
+        out.append(("Team Rocket's Watchtower", off, f"Switches off the {'Ability' if len(off) == 1 else 'Abilities'} of {and_(off)}."))
+    dragons = [c["name"] for c in foe["main"] if c["type"] == "Dragon"]
+    if dragons and "P" in me["energy"]:
+        out.append(("Lillie's Clefairy ex", dragons, f"Makes {and_(dragons)} weak to Psychic, so Psychic attacks do double damage."))
+    return out
+
+
+def links(me, foe):
+    """What the usual cards of one deck do to the usual cards of the other: one entry per card."""
+    out = []
+    ex = [c["name"] for c in foe["main"] if prizes(c["name"]) > 1]
+    walls = [c["name"] for c in foe["all"].values() if WALL in c["text"]]
+    through = {c["name"]: a[1] for c in foe["main"] for a in c["attacks"] if IGNORES in a[4]}
+    for c in me["all"].values():
+        if WALL in c["text"] and ex:
+            but = [f"{through[n]} from {n}" for n in ex[:3] if n in through]
+            out.append((c["name"], ex[:3], f"Takes no damage from the attacks of {and_(ex[:3])}, because {'it is a' if len(ex[:3]) == 1 else 'they are'} Pokémon ex."
+                                           + (f" The exception is {and_(but)}." if but else "")))
+        if SHIELD in c["text"]:
+            by = [f["name"] for f in foe["pokemon"] if any(attack for _, attack in counters(f))]
+            if by:
+                out.append((c["name"], by, f"A Pokémon with it attached can't get damage counters from the attacks of {and_(by)}."))
+    if walls:
+        for c in me["pokemon"]:
+            name = next((a[1] for a in c["attacks"] if IGNORES in a[4]), None)
+            if name:
+                out.append((c["name"], walls, f"{name} ignores effects, so it damages {and_(walls)} too."))
+            elif counters(c):
+                out.append((c["name"], walls, f"Its damage counters aren't attack damage, so the Ability of {and_(walls)} doesn't stop them."))
+            elif c in me["main"] and prizes(c["name"]) == 1 and any(a[2] >= 90 or a[3] for a in c["attacks"]):
+                out.append((c["name"], walls, f"Isn't a Pokémon ex, so it can damage {and_(walls)}."))
+    for c in me["main"]:
+        weak = [f["name"] for f in foe["main"] if f["weak"] == c["type"]][:3]
+        best = {}
+        for f in foe["main"]:
+            a = next((a for a in sorted(c["attacks"], key=lambda a: len(a[0])) if damage(c, a, f) >= f["hp"]), None)
+            if a:
+                best.setdefault(a[1], []).append(f["name"])
+        text = [f"{and_(weak)} {'is' if len(weak) == 1 else 'are'} weak to {c['type']} and {'takes' if len(weak) == 1 else 'take'} double damage from it."] if weak else []
+        text += [f"{attack} knocks out {and_(names[:3])} in one hit." for attack, names in best.items()]
+        # The opponent's most played fighter, when it takes two hits.
+        first = foe["main"][0] if c is me["main"][0] and foe["main"] else None
+        two = next((a[1] for a in c["attacks"] if first and first["hp"] / 2 <= damage(c, a, first) < first["hp"]), None)
+        if two and first["name"] not in sum(best.values(), []):
+            text.append(f"{two} knocks out {first['name']} in two hits.")
+            best[two] = [first["name"], *best.get(two, [])]
+        if text:
+            out.append((c["name"], list(dict.fromkeys(weak + [n for names in best.values() for n in names[:3]])), " ".join(text)))
+    for c in me["pokemon"]:
+        most = max((n for n, _ in counters(c)), default=0)
+        small = [f["name"] for f in foe["pokemon"] if f["hp"] <= 10 * most]
+        if small:
+            out.append((c["name"], small[:3], f"Its {most} damage counters are enough to knock out {and_(small[:3])} on the Bench."
+                                               + (" Using them knocks it out too." if "this Pokémon is Knocked Out" in c["ability"] else "")))
+    out += [a for a in answers(me, foe) if a[0] in me["all"]]
+    if me["main"] and prizes(me["main"][0]["name"]) == 1 and ex and len(ex) == len(foe["main"]):
+        most = max(ex, key=prizes)
+        out.append((me["main"][0]["name"], [most], f"Gives up 1 Prize card when it is knocked out. {most} gives up {prizes(most)}."))
+    cards = {}
+    for card, to, text in out:
+        c = cards.setdefault(card, dict(card=card, to=[], text=[]))
+        c["to"] += [t for t in to if t not in c["to"]]
+        c["text"].append(text)
+    return [dict(c, text=" ".join(c["text"])) for c in list(cards.values())[:6]]
+
+
+def how_to_win(db, deck, opp, profiles, refs):
+    """What helps `deck` against `opp`, what helps `opp`, and cards `deck` could add."""
+    me, foe = profiles[deck], profiles[opp]
+    played = dict(db.execute("SELECT card, share FROM uses WHERE deck=?", (deck,)))
+    ideas = [i for i in answers(me, foe) if i[0] not in me["all"]]
+    # An attacker of a type that most of the opponent's fighters are weak to.
+    weak = Counter()
+    for c in foe["main"]:
+        weak[c["weak"]] += c["avg"]
+    type_, copies = weak.most_common(1)[0] if weak else (None, 0)
+    if type_ in LETTERS and copies >= weak.total() / 2 and not any(c["type"] == type_ for c in me["main"]):
+        to = [c["name"] for c in foe["main"] if c["weak"] == type_][:3]
+        for a in splashable(db, type_):
+            text = db.execute("SELECT text FROM card WHERE name=?", (a["name"],)).fetchone()[0]
+            if a["name"] not in me["all"] and any(set(m[0]) - {"C", "0"} <= me["energy"] for m in moves(text)[1]):
+                ideas.append((a["name"], to, f"A {type_} attacker your Energy can pay for. {and_(to)} {'takes' if len(to) == 1 else 'take'} double damage from it."))
+    out = dict(help=links(me, foe), risk=links(foe, me),
+               ideas=[dict(card=c, to=to, text=t, share=played.get(c, 0)) for c, to, t in ideas[:4]])
+    named = {n for group in out.values() for link in group for n in (link["card"], *link["to"])}
+    return dict(out, refs={n: refs[n] for n in sorted(named) if n in refs})
+
+
 def write_json(path, data, indent=None):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=indent, separators=None if indent else (",", ":")) + "\n")
@@ -419,11 +609,13 @@ def export():
 
     decks = []
     folder = SITE_DATA / "decks"
-    for old in folder.glob("*.json"):
+    links = SITE_DATA / "matchups"
+    for old in (*folder.glob("*.json"), *links.glob("*.json")):
         old.unlink()
     rows = db.execute("SELECT deck, count(*) n, avg(result) FROM match WHERE deck<>'other' GROUP BY deck HAVING n>=? "
                       "ORDER BY (SELECT count(*) FROM entry e WHERE e.deck=match.deck) DESC", (CONFIG["min_deck_matches"],)).fetchall()
     shown = {r[0] for r in rows}
+    profiles = {did: profile(db, did) for did in shown}
     for did, n, win in rows:
         weak, part = weakness_of(db, did)
         d = dict(id=did, name=names[did], n=n, players=count[did], share=shares[did], win=win,
@@ -432,6 +624,7 @@ def export():
         vs = [dict(id=o, name=names[o], n=k, win=w, share=shares.get(o, 0)) for o, k, w in db.execute(
             "SELECT opp_deck, n, win FROM matchup WHERE deck=? AND n>=10 AND opp_deck<>'other' ORDER BY n DESC, opp_deck", (did,)) if o in shown and o != did]
         decks.append(dict(d, vs=vs))
+        write_json(links / f"{did}.json", rounded({v["id"]: how_to_win(db, did, v["id"], profiles, refs) for v in vs}))
         write_json(folder / f"{did}.json", rounded(dict(
             d, vs=vs, advice=advice(db, did, names, shares), tech=tech_groups(db, did), lists=best_lists(db, did, refs),
             weeks=[dict(w, share=w["players"] / totals[k]) for k, w in sorted(weeks[did].items()) if w.get("n")],

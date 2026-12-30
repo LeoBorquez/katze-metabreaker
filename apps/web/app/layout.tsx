@@ -41,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <nav className="flex flex-wrap gap-x-6 gap-y-1">
             <Link href="/">Decks</Link>
             <Link href="/matchups/">Matchups</Link>
+            <Link href="/how-to-win/">How to win</Link>
             <Link href="/cards/">Cards</Link>
             <Link href="/about/">How it works</Link>
           </nav>

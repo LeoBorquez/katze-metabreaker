@@ -69,6 +69,18 @@ export type Deck = DeckSummary & {
   cards: { name: string; avg: number; share: number; kind: Kind; ref: string }[];
 };
 
+/** A card, the opposing cards it matters against, and why. */
+export type CardLink = { card: string; to: string[]; text: string };
+export type Idea = CardLink & { share: number };
+
+/** Worked out by graph/meta.py from what the cards say. */
+export type HowToWin = {
+  help: CardLink[];
+  risk: CardLink[];
+  ideas: Idea[];
+  refs: Record<string, string>;
+};
+
 export type CardInfo = {
   name: string;
   kind: Kind;

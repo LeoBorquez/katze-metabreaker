@@ -469,6 +469,92 @@
   summary {
     @apply cursor-pointer py-3;
   }
+  h1.long {
+    font-size: clamp(2.75rem, 5.5vw, 5rem);
+    max-width: 22ch;
+  }
+  .rate-chip {
+    @apply rounded-lg px-3 pb-1.5 pt-1 font-display text-5xl leading-none;
+    background: color-mix(in oklab, var(--c) 45%, var(--court));
+  }
+
+  .versus {
+    @apply mt-12 grid gap-x-16 gap-y-16;
+  }
+  .versus section {
+    @apply mt-0;
+  }
+  @media (min-width: 1600px) {
+    .versus {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    }
+  }
+
+  /* Two columns of cards with the lines between them. One row is 3.5rem. */
+  .network {
+    --card: min(40%, 18rem);
+    @apply relative mt-4;
+    height: calc(var(--rows) * 3.5rem);
+  }
+  .network svg {
+    @apply absolute top-0 h-full;
+    left: var(--card);
+    width: calc(100% - 2 * var(--card));
+  }
+  .network path {
+    fill: none;
+    stroke: var(--c);
+    stroke-width: 3px;
+    vector-effect: non-scaling-stroke;
+    transition: opacity 0.2s;
+  }
+  .network path.idea {
+    --c: var(--good);
+    stroke-dasharray: 7 6;
+  }
+  .network li {
+    @apply absolute flex h-14 items-center;
+    top: calc((var(--y) - 0.5) * 3.5rem);
+    width: var(--card);
+  }
+  .network .right li {
+    @apply right-0;
+  }
+  .network button {
+    @apply w-full px-3 py-1.5 text-left leading-tight max-sm:px-2 max-sm:text-sm;
+    border-color: var(--line);
+    transition: opacity 0.2s;
+  }
+  .network button.idea {
+    border: 2px dashed var(--good);
+  }
+  .network button:hover {
+    border-color: var(--ink);
+  }
+  .network button[aria-pressed='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--ground);
+  }
+  .network .dim {
+    opacity: 0.2;
+  }
+  .network button.dim {
+    opacity: 0.45;
+  }
+  .reasons {
+    @apply mt-5 max-w-prose space-y-4;
+  }
+  .reasons li {
+    transition: opacity 0.2s;
+  }
+  .reasons li.dim {
+    opacity: 0.45;
+  }
+  .reasons a {
+    @apply text-lg font-bold;
+  }
+
   .best summary {
     @apply flex items-center gap-4 py-4;
   }
@@ -515,6 +601,9 @@
   }
   .matrix tbody td {
     @apply h-11 min-w-[2.6rem] rounded p-0 text-center font-display text-2xl leading-none;
+  }
+  .matrix tbody td a {
+    @apply flex h-11 items-center justify-center rounded no-underline hover:underline;
   }
   /* A laptop fits 20 decks. */
   @media (max-width: 1599.98px) {

@@ -83,6 +83,51 @@ class BestLists(unittest.TestCase):
         self.assertEqual(top[0]["best"]["placing"], 1)
 
 
+class HowToWin(unittest.TestCase):
+    CARDS = [
+        ("Wall", "Grass", 150, "Fire", "Wall - Grass - 150 HP Pokémon - Stage 1 - Evolves from Dwebble Ability: Inn Prevent all damage done to this Pokémon by "
+         "attacks from your opponent's Pokémon ex. GCC Big Scissors 120 This attack's damage isn't affected by any effects on your opponent's Active Pokémon. "
+         "Weakness: Fire Resistance: none Retreat: 3"),
+        ("Ghost ex", "Dragon", 320, "none", "Ghost ex - Dragon - 320 HP Pokémon - Stage 2 - Evolves from Drakloak C Jet Headbutt 70 RP Phantom Dive 200 "
+         "Put 6 damage counters on your opponent's Benched Pokémon in any way you like. Weakness: none Resistance: none Retreat: 1"),
+        ("Torch", "Fire", 120, "Water", "Torch - Fire - 120 HP Pokémon - Basic R Burn 80 Weakness: Water Resistance: none Retreat: 1"),
+    ]
+
+    def setUp(self):
+        self.db = sqlite3.connect(":memory:")
+        self.addCleanup(self.db.close)
+        self.db.executescript(meta.SCHEMA)
+        for n, t, hp, weak, text in self.CARDS:
+            self.db.execute("INSERT INTO card VALUES(?,'pokemon','AAA/1',?,?,?,?)", (n, t, hp, weak, text))
+        self.db.execute("INSERT INTO card(name, kind, ref) VALUES('Battle Cage','trainer','AAA/2')")
+        decks = dict(wall=("Wall", "Grass Energy"), ghost=("Ghost ex", "Fire Energy", "Psychic Energy"), torch=("Torch", "Fire Energy"))
+        for e, (deck, cards) in enumerate(decks.items(), 1):
+            self.db.execute("INSERT INTO entry VALUES(?,'t','p',?,1,0,0,0,1,'2026-01-05')", (e, deck))
+            for c in cards:
+                self.db.execute("INSERT OR IGNORE INTO card(name, kind, ref) VALUES(?,'energy','AAA/3')", (c,))
+                self.db.execute("INSERT INTO entry_card VALUES(?,?,3)", (e, c))
+        self.profiles = {d: meta.profile(self.db, d) for d in decks}
+
+    def how(self, me, foe):
+        return meta.how_to_win(self.db, me, foe, self.profiles, {})
+
+    def test_reads_attacks(self):
+        _, attacks = meta.moves(self.CARDS[1][4])
+        self.assertEqual([a[:4] for a in attacks], [("C", "Jet Headbutt", 70, ""), ("RP", "Phantom Dive", 200, "")])
+
+    def test_wall_stops_ex_attacks_but_not_counters(self):
+        out = self.how("wall", "ghost")
+        self.assertIn("Takes no damage from the attacks of Ghost ex", out["help"][0]["text"])
+        self.assertIn("damage counters aren't attack damage", out["risk"][0]["text"])
+        self.assertNotIn("Phantom Dive knocks out", out["risk"][0]["text"])
+        self.assertEqual([i["card"] for i in out["ideas"]], ["Battle Cage"])
+
+    def test_weakness_doubles_damage(self):
+        text = self.how("torch", "wall")["help"][0]["text"]
+        self.assertIn("Wall is weak to Fire", text)
+        self.assertIn("Burn knocks out Wall in one hit", text)  # 80 doubled against 150 HP
+
+
 class Margin(unittest.TestCase):
     def test_shrinks_with_more_matches(self):
         self.assertAlmostEqual(meta.margin(0.5, 100), 0.098, places=3)

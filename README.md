@@ -51,11 +51,12 @@ counting toward win rates. They stay in the week by week history.
 
 `graph/meta.db` is plain SQLite.
 
-| Link                   | Table     | Meaning                                                                        |
-| ---------------------- | --------- | ------------------------------------------------------------------------------ |
-| deck → deck            | `matchup` | win rate and number of matches                                                 |
-| deck → card            | `uses`    | share of lists with the card, average copies                                   |
-| deck + card → opponent | `tech`    | win rate with the card minus without it (filled during `export` and `improve`) |
+| Link                   | Table     | Meaning                                                                                  |
+| ---------------------- | --------- | ---------------------------------------------------------------------------------------- |
+| deck → deck            | `matchup` | win rate and number of matches                                                           |
+| deck → card            | `uses`    | share of lists with the card, average copies                                             |
+| card → card            | (export)  | what a deck's usual cards do to another deck's, read from the card texts by `how_to_win` |
+| deck + card → opponent | `tech`    | win rate with the card minus without it (filled during `export` and `improve`)           |
 
 ```sh
 sqlite3 -box graph/meta.db "SELECT opp_deck, n, round(100*win,1) win FROM matchup WHERE deck='n-zoroark' AND n>=20 ORDER BY win"

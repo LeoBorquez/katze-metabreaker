@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import type { MouseEvent } from 'react';
-import { margin, pct, vars, verdict } from '@/lib/format';
+import { margin, pct, vars, verdict, vsUrl } from '@/lib/format';
 import { along, CENTER_SCALE, layout, percent, WIDE, WIDTH } from '@/lib/layout';
 import { arrange } from '@/lib/sprites';
 import type { Matchup } from '@/lib/types';
@@ -121,7 +121,7 @@ export function MatchupMap({ id, name, vs, onPick }: Props) {
         </ul>
       </div>
       <div className="px-3 pt-2 sm:px-5 min-[1200px]:hidden">
-        <MatchupRows vs={shown} />
+        <MatchupRows id={id} vs={shown} />
       </div>
       <figcaption className="flex flex-wrap gap-x-5 gap-y-1 px-3 py-3 text-sm text-quiet sm:px-5">
         <span>
@@ -151,7 +151,7 @@ const onTrack = (win: number) =>
   `${(100 * (Math.max(TRACK.from, Math.min(TRACK.to, win)) - TRACK.from)) / (TRACK.to - TRACK.from)}%`;
 
 /** The win rate as a dot, with a bar for the range it could really be in. The line in the middle is 50%. */
-function Track({ m }: { m: Matchup }) {
+export function Track({ m }: { m: Matchup }) {
   const v = verdict(m.win, m.n);
   const half = margin(m.win, m.n);
   return (
@@ -165,8 +165,8 @@ function Track({ m }: { m: Matchup }) {
   );
 }
 
-/** The same numbers as rows, for small screens and for reading exact values. */
-export function MatchupRows({ vs }: { vs: Matchup[] }) {
+/** The same numbers as rows, for small screens and for reading exact values. `id` is the deck they belong to. */
+export function MatchupRows({ id, vs }: { id: string; vs: Matchup[] }) {
   return (
     <table className="data">
       <thead>
@@ -200,7 +200,15 @@ export function MatchupRows({ vs }: { vs: Matchup[] }) {
               <td className="hidden sm:table-cell">
                 <Track m={m} />
               </td>
-              <td className="num figure">{pct(m.win)}</td>
+              <td className="num figure">
+                <Link
+                  href={vsUrl(id, m.id)}
+                  prefetch={false}
+                  aria-label={`${pct(m.win)}, how to beat ${m.name}`}
+                >
+                  {pct(m.win)}
+                </Link>
+              </td>
               <td className="num">{m.n}</td>
               <td className="num hidden sm:table-cell">{pct(m.share, 1)}</td>
             </tr>
