@@ -39,8 +39,14 @@
 }
 
 @layer base {
+  /* On a 4K screen at 100% zoom everything grows by half. Sprites follow with the steps below. */
+  @media (min-width: 3600px) {
+    html {
+      font-size: 150%;
+    }
+  }
   body {
-    @apply font-sans text-[17px] leading-relaxed;
+    @apply font-sans text-[1.0625rem] leading-relaxed;
     background: var(--ground);
     color: var(--ink);
   }
@@ -95,6 +101,44 @@
   .wrap {
     @apply mx-auto max-w-[80rem] px-4 sm:px-6;
   }
+  @media (min-width: 1600px) {
+    .wrap {
+      @apply max-w-none px-12;
+    }
+  }
+  /* Without room for a second column, the last sections of a deck page share the width. */
+  @media (min-width: 1600px) and (max-width: 2399.98px) {
+    .reference {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto 1fr;
+      column-gap: 4rem;
+    }
+    .reference > :last-child {
+      grid-area: 1 / 2 / span 2;
+    }
+  }
+  /* The map and what belongs to it on the left, long tables on the right. */
+  @media (min-width: 2400px) {
+    .split {
+      display: grid;
+      grid-template-columns: minmax(71.5rem, 1.4fr) minmax(0, 1fr);
+      column-gap: 4rem;
+      align-items: start;
+    }
+    /* The deck table takes the width it needs and the map gets the rest. */
+    .split.home {
+      grid-template-columns: minmax(71.5rem, 1fr) auto;
+    }
+    .split > * > section:first-child {
+      margin-top: 0;
+    }
+    /* Stays in view while the longer column scrolls. */
+    .split > .stay {
+      position: sticky;
+      top: 1.5rem;
+    }
+  }
   .site-name {
     @apply flex items-center gap-3 font-display text-3xl leading-none no-underline;
   }
@@ -110,6 +154,16 @@
   .intro {
     @apply mb-8 flex flex-col gap-5;
   }
+  @media (min-width: 1600px) {
+    .intro {
+      @apply flex-row items-end justify-between gap-16;
+    }
+  }
+  @media (min-width: 2400px) {
+    .split .intro {
+      @apply flex-col items-start gap-5;
+    }
+  }
   .note {
     @apply mt-3 max-w-[70ch];
     color: var(--quiet);
@@ -117,7 +171,7 @@
   main .card-frame {
     @apply mt-0 overflow-hidden rounded-2xl;
     background: var(--panel);
-    border: clamp(6px, 1vw, 10px) solid var(--frame);
+    border: clamp(6px, 1vw, 0.625rem) solid var(--frame);
   }
   .scroll {
     @apply relative overflow-x-auto;
@@ -133,6 +187,21 @@
   }
   .prose-page p {
     @apply mt-3;
+  }
+  @media (min-width: 1600px) {
+    .prose-page {
+      @apply max-w-none;
+    }
+    .topics {
+      columns: 26rem;
+      column-gap: 4rem;
+    }
+    .topics > * {
+      @apply mb-10 break-inside-avoid;
+    }
+    .prose-page h2 {
+      @apply mt-0;
+    }
   }
 
   .data {
@@ -176,11 +245,44 @@
   }
 
   /* Pixel art is only ever enlarged in whole or half steps, never smoothed. */
+  .x1 {
+    --s: 1;
+  }
+  .x1-half {
+    --s: 1.5;
+  }
+  .x2 {
+    --s: 2;
+  }
+  .x3 {
+    --s: 3;
+  }
+  /* No step grows by more than the text does, so the matchup map still fits. */
+  @media (min-width: 3600px) {
+    .x1 {
+      --s: 1.5;
+    }
+    .x1-half {
+      --s: 2;
+    }
+    .x2 {
+      --s: 3;
+    }
+    .x3 {
+      --s: 4;
+    }
+  }
+  .sprite,
+  .sprite img {
+    width: calc(var(--w) * var(--s) * 1px);
+    height: calc(var(--h) * var(--s) * 1px);
+  }
   .sprite {
     @apply relative inline-block shrink-0 align-middle;
   }
   .sprite img {
     @apply absolute bottom-0 max-w-none;
+    left: calc(var(--left) * var(--s) * 1px);
     image-rendering: pixelated;
   }
   .deck-link {
@@ -226,6 +328,7 @@
 
   .court {
     @apply relative overflow-hidden;
+    height: var(--tall);
     background: linear-gradient(
       90deg,
       color-mix(in oklab, var(--bad) 42%, var(--court)),
@@ -249,6 +352,7 @@
   }
   .circle {
     @apply absolute left-1/2 aspect-square rounded-full;
+    top: var(--y);
     background: var(--court);
     border: 4px solid color-mix(in oklab, var(--chalk) 70%, var(--court));
     transform: translate(-50%, -62%);
@@ -260,11 +364,25 @@
 
   .stand {
     @apply absolute;
+    left: var(--x);
+    top: calc(var(--y) - var(--h) * var(--s) * 1px);
     transform: translateX(-50%);
     transition:
       left 0.6s cubic-bezier(0.3, 0.8, 0.3, 1),
       top 0.6s cubic-bezier(0.3, 0.8, 0.3, 1);
     animation: arrive 0.4s backwards;
+  }
+  @media (min-width: 1600px) and (max-width: 2399.98px) {
+    .court {
+      height: var(--wide-tall);
+    }
+    .circle {
+      top: var(--wide-y);
+    }
+    .stand {
+      left: var(--wide-x);
+      top: calc(var(--wide-y) - var(--h) * var(--s) * 1px);
+    }
   }
   .stand > * {
     @apply flex flex-col items-center no-underline;
@@ -377,6 +495,28 @@
   }
   .matrix tbody td {
     @apply h-11 min-w-[2.6rem] rounded p-0 text-center font-display text-2xl leading-none;
+  }
+  /* A laptop fits 20 decks. */
+  @media (max-width: 1599.98px) {
+    .matrix tbody tr:nth-child(n + 21),
+    .matrix tr > :nth-child(n + 22) {
+      display: none;
+    }
+  }
+  @media (min-width: 1600px) {
+    .matrix-box {
+      overflow: visible;
+    }
+    .matrix {
+      width: 100%;
+    }
+    .matrix tbody td {
+      min-width: 2.5rem;
+    }
+    .matrix thead {
+      @apply sticky top-0 z-10;
+      background: var(--ground);
+    }
   }
 }
 

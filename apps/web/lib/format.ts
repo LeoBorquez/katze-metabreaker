@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import type { ListCard } from './types';
 
 export const pct = (x: number, digits = 0) => `${(100 * x).toFixed(digits)}%`;
@@ -47,3 +48,7 @@ export const listText = (cards: ListCard[]) =>
 
 export const joinNames = (names: string[]) =>
   names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+
+/** Numbers for the stylesheet to calculate with: `{ w: 2 }` becomes `--w: 2`. */
+export const vars = (values: Record<string, string | number>) =>
+  Object.fromEntries(Object.entries(values).map(([k, v]) => [`--${k}`, v])) as CSSProperties;

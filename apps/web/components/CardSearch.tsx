@@ -6,6 +6,9 @@ import type { CardInfo } from '@/lib/types';
 import { DeckLink } from './Sprite';
 
 const PAGE = 60;
+/** Decks named per card, on normal and on wide screens. */
+const FEW = 3;
+const MANY = 6;
 
 export function CardSearch({ cards }: { cards: CardInfo[] }) {
   const [text, setText] = useState('');
@@ -76,11 +79,23 @@ export function CardSearch({ cards }: { cards: CardInfo[] }) {
                   <td>{c.weak}</td>
                   <td>
                     <span className="flex flex-wrap items-center gap-x-5">
-                      {c.decks.slice(0, 3).map((d) => (
+                      {c.decks.slice(0, FEW).map((d) => (
                         <DeckLink key={d.id} id={d.id} name={d.name} compact />
                       ))}
-                      {c.decks.length > 3 && (
-                        <span className="text-quiet">and {c.decks.length - 3} more</span>
+                      {c.decks.length > FEW && (
+                        <span className="text-quiet min-[1600px]:hidden">
+                          and {c.decks.length - FEW} more
+                        </span>
+                      )}
+                      {c.decks.slice(FEW, MANY).map((d) => (
+                        <span key={d.id} className="hidden min-[1600px]:block">
+                          <DeckLink id={d.id} name={d.name} compact />
+                        </span>
+                      ))}
+                      {c.decks.length > MANY && (
+                        <span className="hidden text-quiet min-[1600px]:inline">
+                          and {c.decks.length - MANY} more
+                        </span>
                       )}
                     </span>
                   </td>

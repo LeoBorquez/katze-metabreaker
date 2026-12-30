@@ -5,7 +5,8 @@ import { pct } from '@/lib/format';
 
 export const metadata: Metadata = { title: 'Matchups' };
 
-const SIZE = 20;
+/** Rarer decks have too few matches to fill a row. The stylesheet hides the last 8 on small screens. */
+const SIZE = 28;
 const MIN_MATCHES = 20;
 
 export default function MatchupsPage() {
@@ -19,7 +20,7 @@ export default function MatchupsPage() {
           means fewer than {MIN_MATCHES} matches.
         </p>
       </div>
-      <div className="scroll">
+      <div className="scroll matrix-box">
         <table className="matrix">
           <thead>
             <tr>

@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 /** The matchup court in miniature. Same drawing as app/icon.svg. */
 const Mark = () => (
-  <svg viewBox="0 0 16 16" width="32" height="32" shapeRendering="crispEdges" aria-hidden="true">
+  <svg viewBox="0 0 16 16" className="h-8 w-8" shapeRendering="crispEdges" aria-hidden="true">
     <path fill="var(--frame)" d="M1 0h14v1h1v14h-1v1H1v-1H0V1h1z" />
     <path fill="var(--bad)" d="M2 2h6v12H2z" />
     <path fill="var(--good)" d="M8 2h6v12H8z" />

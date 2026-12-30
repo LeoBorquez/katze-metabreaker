@@ -3,7 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { getDeck, getSavedList, getSite, savedListIds } from '@/lib/data';
 import { listText, verdict } from '@/lib/format';
-import { LABEL, layout, WIDTH } from '@/lib/layout';
+import { LABEL, layout, WIDE, WIDTH } from '@/lib/layout';
 import { spritesOf } from '@/lib/sprites';
 
 const site = getSite();
@@ -50,12 +50,12 @@ describe('sprites', () => {
 });
 
 describe('matchup map', () => {
-  it('never overlaps two decks or leaves the court', () => {
+  it.each([WIDTH, WIDE])('never overlaps two decks or leaves a court of %i', (width) => {
     for (const d of site.decks) {
-      const { nodes, top, bottom } = layout(d.id, d.vs);
+      const { nodes, top, bottom } = layout(d.id, d.name, d.vs, width);
       nodes.forEach((a, i) => {
         expect(a.x - a.w / 2).toBeGreaterThanOrEqual(0);
-        expect(a.x + a.w / 2).toBeLessThanOrEqual(WIDTH);
+        expect(a.x + a.w / 2).toBeLessThanOrEqual(width);
         expect(a.y - a.up).toBeGreaterThanOrEqual(top);
         expect(a.y + LABEL).toBeLessThanOrEqual(bottom);
         for (const b of nodes.slice(i + 1)) {
