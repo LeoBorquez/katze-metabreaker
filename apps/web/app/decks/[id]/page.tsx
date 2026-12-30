@@ -162,15 +162,19 @@ export default function DeckPage({ params }: Props) {
               <li key={w}>{w}</li>
             ))}
           </ul>
-          <h3 className="mt-6">
-            Changes from the <a href={saved.changedFrom}>starting list</a>
-          </h3>
-          <p className="mt-1 max-w-prose">
-            Out: {saved.out.map(([n, c]) => `${n} ${c}`).join(', ')}.
-          </p>
-          <p className="mt-1 max-w-prose">
-            In: {saved.in.map(([n, c]) => `${n} ${c}`).join(', ')}.
-          </p>
+          {saved.changes && (
+            <>
+              <h3 className="mt-6">
+                Changes from the <a href={saved.changes.from}>starting list</a>
+              </h3>
+              <p className="mt-1 max-w-prose">
+                Out: {saved.changes.out.map(([n, c]) => `${n} ${c}`).join(', ')}.
+              </p>
+              <p className="mt-1 max-w-prose">
+                In: {saved.changes.in.map(([n, c]) => `${n} ${c}`).join(', ')}.
+              </p>
+            </>
+          )}
         </section>
       )}
 

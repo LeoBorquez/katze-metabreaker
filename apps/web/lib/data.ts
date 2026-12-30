@@ -20,8 +20,10 @@ export function getSavedList(id: string): SavedList | null {
   return fs.existsSync(file) ? read<SavedList>(file) : null;
 }
 
+// A deck with too few recent matches loses its page, so its list is skipped until it returns.
 export const savedListIds = () =>
   fs
     .readdirSync(LISTS)
     .filter((f) => f.endsWith('.json'))
-    .map((f) => f.replace('.json', ''));
+    .map((f) => f.replace('.json', ''))
+    .filter((id) => fs.existsSync(path.join(DATA, 'decks', `${id}.json`)));

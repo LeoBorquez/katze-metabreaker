@@ -25,8 +25,9 @@ describe('saved lists', () => {
     const sum = (x: [number, string][]) => x.reduce((n, [c]) => n + c, 0);
     expect(list.deck).toBe(id);
     expect(list.cards.reduce((n, c) => n + c.count, 0)).toBe(60);
-    expect(sum(list.in)).toBe(sum(list.out));
-    expect(listText(list.cards)).toContain('Pokémon: 17');
+    if (list.changes) expect(sum(list.changes.in)).toBe(sum(list.changes.out));
+    const pokemon = list.cards.filter((c) => c.kind === 'pokemon');
+    expect(listText(list.cards)).toContain(`Pokémon: ${pokemon.reduce((n, c) => n + c.count, 0)}`);
   });
 });
 

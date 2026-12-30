@@ -1,0 +1,41 @@
+{
+  "deck": "metagross-cri",
+  "updated": "2026-12-29",
+  "summary": "Few people play this deck. This list and others within four cards of it won 66% of 185 matches between December 11 and 28, 2026. One player played 156 of those matches. Four other players won 62% of the other 29, so treat it as promising, not proven.",
+  "why": [
+    "Metagross hits for 300 by discarding three Metal Energy, and it gives up only one Prize card.",
+    "Genesect ex finds two Metal Evolution Pokémon each turn, and each Metang can attach Metal Energy from the top four cards of the deck.",
+    "Team Rocket's Transceiver finds Team Rocket's Petrel, and Petrel finds any Trainer card, so single copies are enough.",
+    "Gravity Mountain puts Dragapult ex and Hydrapple ex within reach of the 300 damage.",
+    "Rocket's Honchkrow, Mega Venusaur and Dhelmise won more than half of their matches against these lists, but each played fewer than 15.",
+    "Next test: Brave Bangle instead of Brock's Scouting. Metagross would hit a Pokémon ex for 330, enough for Mega Starmie ex and Mega Lopunny ex."
+  ],
+  "cards": [
+    { "count": 4, "name": "Beldum", "ref": "TEF/113", "kind": "pokemon" },
+    { "count": 4, "name": "Metang", "ref": "TEF/114", "kind": "pokemon" },
+    { "count": 2, "name": "Metagross", "ref": "CRI/61", "kind": "pokemon" },
+    { "count": 2, "name": "Genesect ex", "ref": "BLK/67", "kind": "pokemon" },
+    { "count": 2, "name": "Meowth ex", "ref": "POR/62", "kind": "pokemon" },
+    { "count": 1, "name": "Duraludon", "ref": "SCR/106", "kind": "pokemon" },
+    { "count": 1, "name": "Archaludon ex", "ref": "SSP/130", "kind": "pokemon" },
+    { "count": 1, "name": "Heatran", "ref": "TWM/123", "kind": "pokemon" },
+    { "count": 1, "name": "Fezandipiti ex", "ref": "ASC/142", "kind": "pokemon" },
+    { "count": 1, "name": "Shaymin", "ref": "DRI/10", "kind": "pokemon" },
+    { "count": 4, "name": "Team Rocket's Petrel", "ref": "DRI/176", "kind": "trainer" },
+    { "count": 4, "name": "Team Rocket's Transceiver", "ref": "DRI/178", "kind": "trainer" },
+    { "count": 2, "name": "Boss's Orders", "ref": "MEG/114", "kind": "trainer" },
+    { "count": 2, "name": "Energy Recycler", "ref": "DRI/164", "kind": "trainer" },
+    { "count": 2, "name": "Night Stretcher", "ref": "ASC/196", "kind": "trainer" },
+    { "count": 2, "name": "Ultra Ball", "ref": "MEG/131", "kind": "trainer" },
+    { "count": 1, "name": "Brock's Scouting", "ref": "JTG/146", "kind": "trainer" },
+    { "count": 1, "name": "Judge", "ref": "POR/76", "kind": "trainer" },
+    { "count": 1, "name": "Philippe", "ref": "CRI/79", "kind": "trainer" },
+    { "count": 1, "name": "Xerosic's Machinations", "ref": "SFA/64", "kind": "trainer" },
+    { "count": 1, "name": "Buddy-Buddy Poffin", "ref": "TEF/144", "kind": "trainer" },
+    { "count": 1, "name": "Precious Trolley", "ref": "SSP/185", "kind": "trainer" },
+    { "count": 1, "name": "Special Red Card", "ref": "CRI/82", "kind": "trainer" },
+    { "count": 1, "name": "Gravity Mountain", "ref": "SSP/177", "kind": "trainer" },
+    { "count": 1, "name": "Team Rocket's Factory", "ref": "DRI/173", "kind": "trainer" },
+    { "count": 16, "name": "Metal Energy", "ref": "MEE/16", "kind": "energy" }
+  ]
+}

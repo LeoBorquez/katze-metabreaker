@@ -81,8 +81,7 @@ export type SavedList = {
   updated: string;
   summary: string;
   why: string[];
-  out: [number, string][];
-  in: [number, string][];
-  changedFrom: string;
+  /** Left out when the list is shown as it was played. */
+  changes?: { from: string; out: [number, string][]; in: [number, string][] };
   cards: ListCard[];
 };

@@ -8,28 +8,30 @@
     "Dragapult already looks slightly favorable at 55% over 171 matches, so the list spends its slots elsewhere.",
     "Lucario Hariyama and Crustle are still bad matchups. Moltres only does 40 to Crustle."
   ],
-  "out": [
-    [2, "Cyrano"],
-    [2, "Poké Pad"],
-    [2, "Darkness Energy"],
-    [1, "Black Belt's Training"],
-    [1, "N's Reshiram"],
-    [1, "Tatsugiri"],
-    [1, "Yveltal"],
-    [1, "Tool Scrapper"]
-  ],
-  "in": [
-    [2, "Ultra Ball"],
-    [2, "Fire Energy"],
-    [1, "Moltres"],
-    [1, "Budew"],
-    [1, "Meowth ex"],
-    [1, "N's PP Up"],
-    [1, "Night Stretcher"],
-    [1, "Energy Search"],
-    [1, "Gravity Mountain"]
-  ],
-  "changedFrom": "https://limitlesstcg.com/decks/list/jp/82860",
+  "changes": {
+    "from": "https://limitlesstcg.com/decks/list/jp/82860",
+    "out": [
+      [2, "Cyrano"],
+      [2, "Poké Pad"],
+      [2, "Darkness Energy"],
+      [1, "Black Belt's Training"],
+      [1, "N's Reshiram"],
+      [1, "Tatsugiri"],
+      [1, "Yveltal"],
+      [1, "Tool Scrapper"]
+    ],
+    "in": [
+      [2, "Ultra Ball"],
+      [2, "Fire Energy"],
+      [1, "Moltres"],
+      [1, "Budew"],
+      [1, "Meowth ex"],
+      [1, "N's PP Up"],
+      [1, "Night Stretcher"],
+      [1, "Energy Search"],
+      [1, "Gravity Mountain"]
+    ]
+  },
   "cards": [
     { "count": 4, "name": "N's Zorua", "ref": "JTG/97", "kind": "pokemon" },
     { "count": 4, "name": "N's Zoroark ex", "ref": "JTG/98", "kind": "pokemon" },
