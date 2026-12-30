@@ -27,6 +27,10 @@ export function verdict(win: number, n: number): { side: Verdict; sure: boolean 
 
 export const cardUrl = (ref: string) => `https://limitlesstcg.com/cards/${ref}`;
 
+/** The card's picture, 274 pixels wide. `meta.py pictures` puts it there. */
+export const cardImage = (ref: string) =>
+  `${process.env.BASE_PATH ?? ''}/pictures/${ref.replace('/', '-')}.png`;
+
 /** The page on how one deck beats another. */
 export const vsUrl = (id: string, opp: string) => `/decks/${id}/vs/${opp}/`;
 

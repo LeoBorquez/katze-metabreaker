@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { differences } from '@/lib/compare';
+import { compare } from '@/lib/compare';
 import { getDeck, getHowToWin, getSavedList, getSite, savedListIds } from '@/lib/data';
 import { listText, verdict } from '@/lib/format';
 import { LABEL, layout, WIDE, WIDTH } from '@/lib/layout';
@@ -59,20 +59,20 @@ describe('routes', () => {
 });
 
 describe('list comparison', () => {
-  it('shows every card that differs and nothing else', () => {
-    for (const { id } of site.decks) {
+  it('shares only cards every list plays, and adds up to 60 for each', () => {
+    const size = (cards: { count: number }[]) => cards.reduce((n, c) => n + c.count, 0);
+    for (const { id, name } of site.decks) {
       const lists = getDeck(id).lists.map((l) => l.cards);
       if (lists.length < 2) continue;
-      const { groups, same } = differences(lists);
-      const rows = groups.flatMap((g) => g.cards);
-      for (const r of rows) expect(new Set(r.copies).size, r.name).toBeGreaterThan(1);
-      // What is shared plus what differs must add up to each list's 60 cards.
-      lists.forEach((cards, i) => {
-        const shown = new Set(rows.map((r) => r.name));
-        const equal = cards.filter((c) => !shown.has(c.name)).reduce((n, c) => n + c.count, 0);
-        expect(equal + rows.reduce((n, r) => n + r.copies[i]!, 0)).toBe(60);
-        expect(same).toBeGreaterThanOrEqual(equal);
-      });
+      const { base, extras } = compare(lists);
+      for (const e of extras) expect(size(base) + size(e), name).toBe(60);
+      // A card added by every list would belong to the shared ones.
+      for (const c of extras[0]!) {
+        expect(
+          extras.every((e) => e.some((x) => x.name === c.name)),
+          c.name,
+        ).toBe(false);
+      }
     }
   });
 });

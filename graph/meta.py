@@ -7,12 +7,14 @@ Decks and cards are the nodes. Tournament results are the edges.
     python3 graph/meta.py cards                              look up details for newly popular cards
     python3 graph/meta.py export                             write the website's data files
     python3 graph/meta.py sprites                            copy the deck sprites the website shows
+    python3 graph/meta.py pictures                           save new card pictures and copy those the website shows
     python3 graph/meta.py improve "N's Zoroark"              deck advice in the terminal
 
-Standard library only. graph/events/, graph/cards.json and graph/icons.json are the permanent record and belong in git.
+Standard library only. graph/events/, graph/cards.json, graph/icons.json and graph/pictures/ are the permanent record
+and belong in git.
 Everything else can be rebuilt from them.
 """
-import argparse, gzip, hashlib, html, json, math, re, sqlite3, ssl, sys, time, urllib.error, urllib.request
+import argparse, gzip, hashlib, html, json, math, re, shutil, sqlite3, ssl, sys, time, urllib.error, urllib.request
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -21,13 +23,17 @@ HERE = Path(__file__).resolve().parent
 EVENTS = HERE / "events"
 CARDS = HERE / "cards.json"
 ICONS = HERE / "icons.json"
+PICTURES = HERE / "pictures"
+LISTS = HERE.parent / "content" / "lists"
 DB = HERE / "meta.db"
 SITE_DATA = HERE.parent / "apps" / "web" / "data"
 SPRITES = HERE.parent / "apps" / "web" / "public" / "sprites"
+SITE_PICTURES = HERE.parent / "apps" / "web" / "public" / "pictures"
 CONFIG = json.loads((HERE / "config.json").read_text())
 
 API = "https://play.limitlesstcg.com/api/tournaments"
 SPRITE_URL = "https://r2.limitlesstcg.net/pokemon/gen9"
+PICTURE_URL = "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci"
 API_DELAY = 6.3  # Limitless allows 50 API requests per 5 minutes
 MIN_PLAYERS = CONFIG["min_players"]
 
@@ -828,6 +834,39 @@ def sprites():
     print(f"sprites for {len(out)} decks")
 
 
+def pictures():
+    """Save a small picture of every card in the lists the website shows, once, and copy them into the website.
+    A card without a picture is shown by name only, so a failed download never stops an update."""
+    refs = set()
+    for path in SITE_DATA.glob("decks/*.json"):
+        refs |= {c["ref"] for l in json.loads(path.read_text())["lists"] for c in l["cards"]}
+    for path in LISTS.glob("*.json"):
+        refs |= {c["ref"] for c in json.loads(path.read_text())["cards"]}
+    PICTURES.mkdir(exist_ok=True)
+    SITE_PICTURES.mkdir(parents=True, exist_ok=True)
+    new = shown = 0
+    for ref in sorted(refs):
+        if not re.fullmatch(r"\w+/\w+", ref):
+            continue
+        set_, number = ref.split("/")
+        saved = PICTURES / f"{set_}-{number}.png"
+        if not saved.exists():
+            try:
+                body = get(f"{PICTURE_URL}/{set_}/{set_}_{number.zfill(3)}_R_EN_SM.png", binary=True)
+                if body[:8] != b"\x89PNG\r\n\x1a\n":
+                    raise ValueError("not a PNG")
+            except (OSError, ValueError, RuntimeError) as e:
+                print(f"no picture for {ref}: {e}")
+                continue
+            saved.write_bytes(body)
+            new += 1
+            time.sleep(0.1)
+        if not (SITE_PICTURES / saved.name).exists():
+            shutil.copyfile(saved, SITE_PICTURES / saved.name)
+        shown += 1
+    print(f"{shown} of {len(refs)} card pictures, {new} new")
+
+
 def improve(name):
     db = sqlite3.connect(DB)
     row = db.execute("SELECT id, name FROM deck WHERE lower(name)=lower(?) OR id=?", (name, name)).fetchone()
@@ -860,7 +899,7 @@ if __name__ == "__main__":
     f = s.add_parser("fetch")
     f.add_argument("--days", type=int, default=14)
     f.add_argument("--max-new", type=int, default=40)
-    for c in ("build", "cards", "export", "sprites"):
+    for c in ("build", "cards", "export", "sprites", "pictures"):
         s.add_parser(c)
     s.add_parser("improve").add_argument("deck")
     a = p.parse_args()

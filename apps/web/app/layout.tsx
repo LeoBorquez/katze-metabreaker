@@ -51,7 +51,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <p>
             {site.matches.toLocaleString('en-US')} matches from {site.events} online tournaments,{' '}
             {longDate(site.first)} to {longDate(site.last)}. Data from{' '}
-            <a href="https://play.limitlesstcg.com">Limitless</a>, which also draws the deck icons.
+            <a href="https://play.limitlesstcg.com">Limitless</a>, which also provides the deck
+            icons and card pictures.
           </p>
           <p className="mt-1">
             Fan project. Not affiliated with Nintendo, The Pokémon Company or Limitless.

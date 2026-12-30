@@ -533,16 +533,28 @@
     border-color: var(--good);
   }
 
-  .compare .count {
-    @apply w-16 px-1 text-center;
+  .pictures {
+    @apply mt-3 grid gap-x-3 gap-y-5;
+    grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
   }
-  .compare tbody th {
-    @apply pt-6 text-base;
-    color: var(--ink);
+  .pictures li {
+    @apply max-w-[9rem] text-sm leading-snug;
   }
-  .changed {
-    @apply inline-block min-w-[1.75rem] rounded px-1.5 text-center text-sm font-bold leading-6;
+  .pictures a {
+    @apply no-underline hover:underline;
+  }
+  .picture {
+    @apply relative mb-2 block;
+  }
+  .picture img {
+    @apply w-full rounded-[5%/3.6%];
+    aspect-ratio: 274 / 381;
+    background: var(--panel);
+  }
+  .picture b {
+    @apply absolute -bottom-1.5 -right-1.5 flex h-9 min-w-[2.25rem] items-center justify-center rounded-full px-2 font-display text-2xl font-normal leading-none;
     background: var(--ink);
+    border: 3px solid var(--ground);
     color: var(--ground);
   }
 

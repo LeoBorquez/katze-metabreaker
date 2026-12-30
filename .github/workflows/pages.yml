@@ -49,6 +49,13 @@ jobs:
 
       - run: python3 graph/meta.py export
       - run: python3 graph/meta.py sprites
+      - run: python3 graph/meta.py pictures
+
+      - name: Commit new card pictures
+        if: github.event_name != 'push'
+        run: |
+          git add graph/pictures
+          git diff --cached --quiet || (git commit -m 'Add new card pictures' && git pull --rebase && git push)
 
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4

@@ -24,7 +24,7 @@ export function BestLists({ lists, usual, mine }: Props) {
   if (!lists.length) return null;
   const compared = [
     ...lists.map((l, i) => ({ label: `List ${i + 1}`, cards: l.cards })),
-    ...(mine ? [{ label: 'Mine', cards: mine }] : []),
+    ...(mine ? [{ label: 'The list I’m working on', cards: mine }] : []),
   ];
   return (
     <section id="best">
@@ -65,7 +65,7 @@ export function BestLists({ lists, usual, mine }: Props) {
                   , {longDate(l.best.date)}.
                 </p>
                 <div className="mt-5">
-                  <DeckList cards={l.cards} base={i > 0 ? lists[0]!.cards : undefined} />
+                  <DeckList cards={l.cards} />
                 </div>
               </div>
             </details>

@@ -47,6 +47,28 @@ class Icons(unittest.TestCase):
             self.assertEqual(json.loads(meta.ICONS.read_text()), dict(fire=["moltres"], water=["starmie", "froslass"]))
 
 
+class Pictures(unittest.TestCase):
+    def test_downloads_once_and_survives_a_missing_picture(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            (d / "data" / "decks").mkdir(parents=True)
+            (d / "lists").mkdir()
+            cards = [dict(ref=r) for r in ("AAA/1", "AAA/2", "../x")]
+            (d / "data" / "decks" / "fire.json").write_text(json.dumps(dict(lists=[dict(cards=cards)])))
+
+            def get(url, binary):
+                if "AAA_002" in url:
+                    raise OSError("not found")
+                return b"\x89PNG\r\n\x1a\n"
+
+            with (mock.patch.multiple(meta, SITE_DATA=d / "data", LISTS=d / "lists", PICTURES=d / "saved", SITE_PICTURES=d / "site"),
+                  mock.patch.object(meta, "get", side_effect=get) as calls, mock.patch("builtins.print")):
+                meta.pictures()
+                self.assertEqual([p.name for p in (d / "site").iterdir()], ["AAA-1.png"])
+                meta.pictures()
+            self.assertEqual([c.args[0][-19:] for c in calls.call_args_list], ["/AAA_001_R_EN_SM.png"[-19:]] + ["/AAA_002_R_EN_SM.png"[-19:]] * 2)
+
+
 class Tech(unittest.TestCase):
     def test_lift_is_with_minus_without(self):
         db = sqlite3.connect(":memory:")

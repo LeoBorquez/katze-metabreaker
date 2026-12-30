@@ -92,3 +92,6 @@ apps/web/data/
 
 # Copied from Limitless by "make data"
 apps/web/public/sprites/
+
+# Copied from graph/pictures by "make data"
+apps/web/public/pictures/

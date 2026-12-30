@@ -4,9 +4,7 @@ import { useState } from 'react';
 import { byKind, cardUrl, listText } from '@/lib/format';
 import type { ListCard } from '@/lib/types';
 
-/** With `base`, cards this list plays more or fewer of than that one are marked. */
-export function DeckList({ cards, base }: { cards: ListCard[]; base?: ListCard[] }) {
-  const change = (c: ListCard) => c.count - (base?.find((b) => b.name === c.name)?.count ?? 0);
+export function DeckList({ cards }: { cards: ListCard[] }) {
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
   const copy = () =>
     navigator.clipboard.writeText(listText(cards)).then(
@@ -28,16 +26,6 @@ export function DeckList({ cards, base }: { cards: ListCard[]; base?: ListCard[]
                   <a href={cardUrl(c.ref)} title={c.ref.replace('/', ' ')}>
                     {c.name}
                   </a>
-                  {base && change(c) !== 0 && (
-                    <span
-                      className="changed"
-                      title={`${change(c) > 0 ? 'More' : 'Fewer'} than list 1`}
-                    >
-                      {change(c) === c.count
-                        ? 'new'
-                        : `${change(c) > 0 ? '+' : '−'}${Math.abs(change(c))}`}
-                    </span>
-                  )}
                 </li>
               ))}
             </ul>
