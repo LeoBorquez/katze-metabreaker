@@ -803,6 +803,12 @@
   "weakness": "Metal",
   "text": "Froslass - Water - 90 HP Pokémon - Stage 1 - Evolves from Snorunt Ability: Freezing Shroud During Pokémon Checkup, put 1 damage counter on each Pokémon that has an Ability (both yours and your opponent's) , except any Froslass. WC Frost Smash 60 Weakness: Metal Resistance: none Retreat: 1"
  },
+ "Galvantula": {
+  "type": "Grass",
+  "hp": 100,
+  "weakness": "Fire",
+  "text": "Galvantula - Grass - 100 HP Pokémon - Stage 1 - Evolves from Joltik Ability: Compound Eyes Attacks used by this Pokémon do 50 more damage to your opponent's Active Pokémon that has an Ability (before applying Weakness and Resistance) . GC Shocking Web 50+ If this Pokémon has any [ L ] Energy attached, this attack does 80 more damage. Weakness: Fire Resistance: none Retreat: 1"
+ },
  "Genesect": {
   "type": "Metal",
   "hp": 110,

@@ -107,6 +107,10 @@
   "dragapult",
   "iron-thorns"
  ],
+ "dragapult-toucannon": [
+  "dragapult",
+  "toucannon"
+ ],
  "dragapult-zoroark": [
   "dragapult",
   "zoroark"
@@ -143,6 +147,9 @@
  "froslass-munkidori": [
   "froslass",
   "munkidori"
+ ],
+ "galvantula-ex": [
+  "galvantula"
  ],
  "gengar-ex": [
   "gengar"
