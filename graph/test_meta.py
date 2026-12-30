@@ -122,6 +122,21 @@ class HowToWin(unittest.TestCase):
         self.assertNotIn("Phantom Dive knocks out", out["risk"][0]["text"])
         self.assertEqual([i["card"] for i in out["ideas"]], ["Battle Cage"])
 
+    def test_some_attacks_ignore_weakness(self):
+        def pokemon(name, type_, weak, *attacks, text=""):
+            return dict(name=name, type=type_, weak=weak, resists=None, hp=190, text=text, attacks=list(attacks))
+        cosmic = ("F", "Cosmic Beam", 70, "", "If you don't have Lunatone on your Bench, this attack does nothing. This attack's damage isn't affected by Weakness or Resistance.")
+        nebula = ("CCC", "Nebula Beam", 210, "", "This attack's damage isn't affected by Weakness or Resistance, or by any effects on your opponent's Active Pokémon.")
+        jab = ("F", "Aura Jab", 130, "", "")
+        counters = ("P", None, 0, "", "Powerful Hand Place 2 damage counters on your opponent's Active Pokémon for each card in your hand.")
+        target = pokemon("Target", "Darkness", "Fighting")
+        self.assertEqual(meta.doubles(pokemon("Solrock", "Fighting", "Grass", cosmic, jab), target), [jab])
+        self.assertFalse(meta.uses_weakness(counters))
+        wall = pokemon("Wall", "Grass", "Fighting", text=meta.WALL)
+        attacker = pokemon("Big ex", "Fighting", "Grass", jab, nebula)
+        self.assertEqual(meta.doubles(attacker, wall), [])
+        self.assertEqual([meta.damage(attacker, a, wall) for a in (jab, nebula)], [0, 210])
+
     def test_weakness_doubles_damage(self):
         text = self.how("torch", "wall")["help"][0]["text"]
         self.assertIn("Wall is weak to Fire", text)

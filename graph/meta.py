@@ -298,10 +298,11 @@ def margin(win, n):
 
 def splashable(db, type_):
     """Basic Pokémon of a type that several different decks run as a one or two-of. The HP floor drops
-    Basics that are only there to evolve."""
-    return [dict(name=n, decks=d) for n, d in db.execute(
-        "SELECT c.name, count(*) d FROM card c JOIN uses u ON u.card=c.name WHERE c.type=? AND c.text LIKE '%Pokémon - Basic%' "
-        "AND c.hp>=100 AND u.avg_count<=2 AND u.share>=0.1 AND u.lists>=10 GROUP BY c.name HAVING d>=3 ORDER BY d DESC, c.name LIMIT 4", (type_,))]
+    Basics that are only there to evolve. Solrock and others whose attacks ignore Weakness don't count."""
+    rows = db.execute(
+        "SELECT c.name, count(*) d, c.text FROM card c JOIN uses u ON u.card=c.name WHERE c.type=? AND c.text LIKE '%Pokémon - Basic%' "
+        "AND c.hp>=100 AND u.avg_count<=2 AND u.share>=0.1 AND u.lists>=10 GROUP BY c.name HAVING d>=3 ORDER BY d DESC, c.name", (type_,))
+    return [dict(name=n, decks=d) for n, d, text in rows if any(map(uses_weakness, moves(text)[1]))][:4]
 
 
 def advice(db, deck, names, shares):
@@ -389,7 +390,7 @@ HEAD = re.compile(rf"({WORD}(?: {WORD}){{0,4}}?) (\d{{2,3}})([+×-]?)(?: |$)")
 WALL = "Prevent all damage done to this Pokémon by attacks from your opponent's Pokémon ex"
 SHIELD = "Prevent all effects of attacks used by your opponent's Pokémon done to the Pokémon this card is attached to"
 COUNTERS = re.compile(r"(?:[Pp]ut|[Pp]lace|[Mm]ove) (?:up to )?(\d+) damage counters (?:from 1 of your Pokémon to|on) (?:your opponent's Benched|(?:1|each) of your opponent's Pokémon)")
-IGNORES = "isn't affected by any effects on your opponent's Active"
+IGNORES = "any effects on your opponent's Active"
 
 
 def and_(names):
@@ -442,6 +443,18 @@ def profile(db, deck):
     return dict(all=usual, main=main, energy=energy, pokemon=pokemon)
 
 
+def uses_weakness(attack):
+    """Whether an attack does damage that Weakness doubles. Damage counters are not damage."""
+    _, _, base, _, effect = attack
+    return "affected by Weakness" not in effect and bool(base or re.search(r"\d+ (?:more )?damage(?! counter)", effect))
+
+
+def doubles(card, foe):
+    """The attacks of a Pokémon that `foe` takes double damage from."""
+    walled = WALL in foe["text"] and prizes(card["name"]) > 1
+    return [a for a in card["attacks"] if foe["weak"] == card["type"] and uses_weakness(a) and not (walled and IGNORES not in a[4])]
+
+
 def damage(card, attack, foe):
     """The least an attack does to a Pokémon, or 0 when that depends on something we can't know."""
     _, _, base, sign, effect = attack
@@ -449,9 +462,9 @@ def damage(card, attack, foe):
         return 0
     if WALL in foe["text"] and prizes(card["name"]) > 1 and IGNORES not in effect:
         return 0
-    if "affected by Weakness" in effect:
+    if "affected by Weakness or Resistance" in effect:
         return base
-    return max(0, base * (2 if foe["weak"] == card["type"] else 1) - (30 if foe["resists"] == card["type"] else 0))
+    return max(0, base * (2 if attack in doubles(card, foe) else 1) - (30 if foe["resists"] == card["type"] else 0))
 
 
 def hits(me, hp_of, foe):
@@ -513,13 +526,20 @@ def links(me, foe):
             elif c in me["main"] and prizes(c["name"]) == 1 and any(a[2] >= 90 or a[3] for a in c["attacks"]):
                 out.append((c["name"], walls, f"Isn't a Pokémon ex, so it can damage {and_(walls)}."))
     for c in me["main"]:
-        weak = [f["name"] for f in foe["main"] if f["weak"] == c["type"]][:3]
+        double = {f["name"]: doubles(c, f) for f in foe["main"] if doubles(c, f)}
+        weak = list(double)[:3]
         best = {}
         for f in foe["main"]:
             a = next((a for a in sorted(c["attacks"], key=lambda a: len(a[0])) if damage(c, a, f) >= f["hp"]), None)
             if a:
                 best.setdefault(a[1], []).append(f["name"])
-        text = [f"{and_(weak)} {'is' if len(weak) == 1 else 'are'} weak to {c['type']} and {'takes' if len(weak) == 1 else 'take'} double damage from it."] if weak else []
+        text = []
+        if weak:
+            # Name the attacks when only some of them are doubled.
+            some = [a[1] for a in c["attacks"] if a[1] and any(a in double[w] for w in weak)]
+            every = all(a in double[w] for w in weak for a in c["attacks"] if a[2] or uses_weakness(a))
+            text.append(f"{and_(weak)} {'is' if len(weak) == 1 else 'are'} weak to {c['type']} and {'takes' if len(weak) == 1 else 'take'} "
+                        f"double damage from {'it' if every or not some else and_(some)}.")
         text += [f"{attack} knocks out {and_(names[:3])} in one hit." for attack, names in best.items()]
         # The opponent's most played fighter, when it takes two hits.
         first = foe["main"][0] if c is me["main"][0] and foe["main"] else None
@@ -558,10 +578,11 @@ def how_to_win(db, deck, opp, profiles, refs):
         weak[c["weak"]] += c["avg"]
     type_, copies = weak.most_common(1)[0] if weak else (None, 0)
     if type_ in LETTERS and copies >= weak.total() / 2 and not any(c["type"] == type_ for c in me["main"]):
-        to = [c["name"] for c in foe["main"] if c["weak"] == type_][:3]
         for a in splashable(db, type_):
             text = db.execute("SELECT text FROM card WHERE name=?", (a["name"],)).fetchone()[0]
-            if a["name"] not in me["all"] and any(set(m[0]) - {"C", "0"} <= me["energy"] for m in moves(text)[1]):
+            card = dict(name=a["name"], type=type_, attacks=[m for m in moves(text)[1] if set(m[0]) - {"C", "0"} <= me["energy"]])
+            to = [c["name"] for c in foe["main"] if doubles(card, c)][:3]
+            if to and a["name"] not in me["all"]:
                 ideas.append((a["name"], to, f"A {type_} attacker your Energy can pay for. {and_(to)} {'takes' if len(to) == 1 else 'take'} double damage from it."))
     out = dict(help=links(me, foe), risk=links(foe, me),
                ideas=[dict(card=c, to=to, text=t, share=played.get(c, 0)) for c, to, t in ideas[:4]])
