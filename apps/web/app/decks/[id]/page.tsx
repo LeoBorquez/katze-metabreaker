@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { BestLists } from '@/components/BestLists';
 import { DeckList } from '@/components/DeckList';
 import { MatchupMap, MatchupRows } from '@/components/MatchupMap';
 import { DeckLink, Sprite } from '@/components/Sprite';
@@ -74,6 +75,8 @@ export default function DeckPage({ params }: Props) {
         <div className="card-frame">
           <MatchupMap id={deck.id} name={deck.name} vs={deck.vs} />
         </div>
+
+        <BestLists lists={deck.lists} usual={deck.win} />
 
         <section>
           <h2>Matchups to fix first</h2>
@@ -176,32 +179,6 @@ export default function DeckPage({ params }: Props) {
                 </p>
               </>
             )}
-          </section>
-        )}
-
-        {deck.lists.length > 0 && (
-          <section>
-            <h2>Best recent results</h2>
-            {deck.lists.map((l, i) => (
-              <details key={`${l.eventId}-${i}`}>
-                <summary>
-                  {l.wins} wins, {l.losses} losses{l.ties > 0 && `, ${l.ties} ties`} at {l.event}
-                  <span className="text-quiet">
-                    {' '}
-                    {l.placing && `Place ${l.placing} of ${l.players}, `}
-                    {longDate(l.date)}
-                  </span>
-                </summary>
-                <div className="pb-6 pt-3">
-                  <DeckList cards={l.cards} />
-                  <p className="mt-3 text-sm">
-                    <a href={`https://play.limitlesstcg.com/tournament/${l.eventId}/standings`}>
-                      Tournament on Limitless
-                    </a>
-                  </p>
-                </div>
-              </details>
-            ))}
           </section>
         )}
       </div>

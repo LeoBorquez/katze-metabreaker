@@ -44,22 +44,27 @@ export type Advice = {
   helped: { card: string; n: number; players: number; lift: number; se: number }[];
 };
 
-export type ResultList = {
+/** One exact list, with its results from every tournament it was played in. */
+export type BestList = {
   wins: number;
   losses: number;
   ties: number;
-  placing: number | null;
-  event: string;
-  eventId: string;
-  date: string;
+  win: number;
   players: number;
+  runs: number;
+  first: string;
+  last: string;
+  best: { placing: number | null; players: number; event: string; eventId: string; date: string };
+  /** Cards to swap to get here from the deck's first list. Empty for the first list. */
+  out: [number, string][];
+  in: [number, string][];
   cards: ListCard[];
 };
 
 export type Deck = DeckSummary & {
   advice: Advice[];
   tech: { staples: Tech[]; tryout: Tech[]; doubt: Tech[] };
-  lists: ResultList[];
+  lists: BestList[];
   weeks: { start: string; players: number; n: number; win: number; share: number }[];
   cards: { name: string; avg: number; share: number; kind: Kind; ref: string }[];
 };

@@ -63,6 +63,26 @@ class Tech(unittest.TestCase):
         self.assertAlmostEqual(lift["Bad"], -0.2)
 
 
+class BestLists(unittest.TestCase):
+    def test_adds_up_events_and_skips_near_copies_and_losing_lists(self):
+        db = sqlite3.connect(":memory:")
+        db.executescript(meta.SCHEMA)
+        db.execute("INSERT INTO tournament VALUES('t','Cup','2026-01-05',64)")
+        for c in "ABC":
+            db.execute("INSERT INTO card(name, kind, ref) VALUES(?,'pokemon','AAA/1')", (c,))
+        # Each run: cards, wins, losses. The first two are the same list. The third is one card away from it.
+        runs = [(dict(A=50, B=10), 15, 5), (dict(A=50, B=10), 15, 5), (dict(A=51, B=9), 12, 4),
+                (dict(A=10, B=50), 5, 0), (dict(C=60), 10, 30), (dict(B=60), 4, 0)]
+        for e, (cards, wins, losses) in enumerate(runs, 1):
+            db.execute("INSERT INTO entry VALUES(?,'t',?,'fire',?,0,0,0,1,'2026-01-05')", (e, f"p{e}", e))
+            db.executemany("INSERT INTO entry_card VALUES(?,?,?)", [(e, c, n) for c, n in cards.items()])
+            db.executemany("INSERT INTO match VALUES('t',?,'fire','water',?,'2026-01-05')", [(e, 1.0)] * wins + [(e, 0.0)] * losses)
+        top = meta.best_lists(db, "fire", dict.fromkeys("ABC", "AAA/1"))
+        self.assertEqual([(t["wins"], t["losses"], t["players"]) for t in top], [(30, 10, 2), (5, 0, 1)])
+        self.assertEqual((top[1]["out"], top[1]["in"]), ([[40, "A"]], [[40, "B"]]))
+        self.assertEqual(top[0]["best"]["placing"], 1)
+
+
 class Margin(unittest.TestCase):
     def test_shrinks_with_more_matches(self):
         self.assertAlmostEqual(meta.margin(0.5, 100), 0.098, places=3)

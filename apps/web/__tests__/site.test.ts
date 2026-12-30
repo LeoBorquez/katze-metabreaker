@@ -14,7 +14,12 @@ describe('data', () => {
     for (const { id } of site.decks) {
       const deck = getDeck(id);
       for (const m of deck.vs) expect(ids.has(m.id)).toBe(true);
-      for (const l of deck.lists) expect(l.cards.reduce((n, c) => n + c.count, 0)).toBe(60);
+      const total = (x: [number, string][]) => x.reduce((n, [c]) => n + c, 0);
+      for (const l of deck.lists) {
+        expect(l.cards.reduce((n, c) => n + c.count, 0)).toBe(60);
+        expect(total(l.in)).toBe(total(l.out));
+        expect(l.win).toBeGreaterThan(deck.win);
+      }
     }
   });
 });

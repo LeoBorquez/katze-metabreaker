@@ -332,14 +332,50 @@ def tech_groups(db, deck):
     return {k: v[:8] for k, v in groups.items()}
 
 
-def best_lists(db, deck, refs, limit=3):
-    out = []
-    for eid, w, l, t, placing, name, day, players, tid in db.execute(
-            "SELECT e.id, e.wins, e.losses, e.ties, e.placing, t.name, t.date, t.players, t.id FROM entry e JOIN tournament t ON t.id=e.tournament "
-            "WHERE e.deck=? AND e.has_list AND e.wins+e.losses+e.ties>=5 ORDER BY e.wins-e.losses DESC, t.players DESC, t.date DESC, e.id LIMIT ?", (deck, limit)):
-        list_ = [dict(name=c, count=n, kind=k, ref=refs[c]) for c, n, k in db.execute(
-            "SELECT c.card, c.count, k.kind FROM entry_card c JOIN card k ON k.name=c.card WHERE c.entry=? ORDER BY c.count DESC, c.card", (eid,))]
-        out.append(dict(wins=w, losses=l, ties=t, placing=placing, event=name, eventId=tid, date=day, players=players, cards=list_))
+def best_lists(db, deck, refs, limit=3, min_matches=5, prior=50, apart=4):
+    """The lists that won most, over every tournament they were played in.
+
+    A short winning streak is mostly luck, so each list starts from `prior` matches at the deck's usual
+    win rate. Lists fewer than `apart` cards from a better one are skipped: they are the same list.
+    A deck gets fewer than `limit` when no other list beats its usual win rate."""
+    usual = db.execute("SELECT avg(result) FROM match WHERE deck=?", (deck,)).fetchone()[0]
+    entries = defaultdict(dict)
+    for e, card, n in db.execute("SELECT c.entry, c.card, c.count FROM entry_card c JOIN entry e ON e.id=c.entry WHERE e.deck=? ORDER BY c.entry, c.card", (deck,)):
+        entries[e][card] = n
+    results = defaultdict(Counter)
+    for e, result, n in db.execute("SELECT entry, result, count(*) FROM match WHERE deck=? GROUP BY 1, 2", (deck,)):
+        results[e][result] = n
+    same = defaultdict(list)
+    for e, cards_ in entries.items():
+        same[tuple(cards_.items())].append(e)
+    scored = []
+    for key, ids in same.items():
+        r = sum((results[e] for e in ids), Counter())
+        n = r.total()
+        won = r[1] + r[0.5] / 2
+        if n >= min_matches and won > usual * n:
+            scored.append(((won + prior * usual) / (n + prior), n, key, ids, r))
+    scored.sort(key=lambda s: (-s[0], -s[1], s[2]))
+    minus = lambda a, b: [[n - b.get(c, 0), c] for c, n in a.items() if n > b.get(c, 0)]
+    out, kept = [], []
+    for _, n, key, ids, r in scored:
+        cards_ = dict(key)
+        if any(sum(k for k, _ in minus(cards_, other)) < apart for other in kept):
+            continue
+        marks = ",".join("?" * len(ids))
+        players, first, last = db.execute(f"SELECT count(DISTINCT player), min(day), max(day) FROM entry WHERE id IN ({marks})", ids).fetchone()
+        best = db.execute(f"SELECT e.placing, t.players, t.name, t.id, t.date FROM entry e JOIN tournament t ON t.id=e.tournament "
+                          f"WHERE e.id IN ({marks}) ORDER BY e.placing IS NULL, e.placing, t.players DESC, t.id LIMIT 1", ids).fetchone()
+        kinds = dict(db.execute(f"SELECT name, kind FROM card WHERE name IN ({','.join('?' * len(cards_))})", list(cards_)))
+        out.append(dict(
+            wins=r[1], losses=r[0], ties=r[0.5], win=(r[1] + r[0.5] / 2) / n, players=players, runs=len(ids), first=first, last=last,
+            best=dict(zip(("placing", "players", "event", "eventId", "date"), best)),
+            # What to swap to get here from the first list.
+            out=minus(kept[0], cards_) if kept else [], **{"in": minus(cards_, kept[0]) if kept else []},
+            cards=[dict(name=c, count=k, kind=kinds[c], ref=refs[c]) for c, k in sorted(cards_.items(), key=lambda x: (-x[1], x[0]))]))
+        kept.append(cards_)
+        if len(out) == limit:
+            break
     return out
 
 

@@ -469,6 +469,26 @@
   summary {
     @apply cursor-pointer py-3;
   }
+  .best summary {
+    @apply flex items-center gap-4 py-4;
+  }
+  .best summary::-webkit-details-marker {
+    display: none;
+  }
+  .best .rank {
+    @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-display text-2xl leading-none;
+    background: var(--court);
+  }
+  .best[open] .rank {
+    background: var(--ink);
+    color: var(--ground);
+  }
+  .best .figure {
+    @apply text-4xl;
+  }
+  .best summary:hover strong {
+    text-decoration: underline;
+  }
 
   .matrix {
     font-variant-numeric: tabular-nums;
