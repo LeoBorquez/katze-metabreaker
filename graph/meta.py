@@ -357,11 +357,11 @@ def best_lists(db, deck, refs, limit=3, min_matches=5, prior=50, apart=4):
         if n >= min_matches and won > usual * n:
             scored.append(((won + prior * usual) / (n + prior), n, key, ids, r))
     scored.sort(key=lambda s: (-s[0], -s[1], s[2]))
-    minus = lambda a, b: [[n - b.get(c, 0), c] for c, n in a.items() if n > b.get(c, 0)]
+    differ = lambda a, b: sum(max(0, n - b.get(c, 0)) for c, n in a.items())
     out, kept = [], []
     for _, n, key, ids, r in scored:
         cards_ = dict(key)
-        if any(sum(k for k, _ in minus(cards_, other)) < apart for other in kept):
+        if any(differ(cards_, other) < apart for other in kept):
             continue
         marks = ",".join("?" * len(ids))
         players, first, last = db.execute(f"SELECT count(DISTINCT player), min(day), max(day) FROM entry WHERE id IN ({marks})", ids).fetchone()
@@ -371,8 +371,6 @@ def best_lists(db, deck, refs, limit=3, min_matches=5, prior=50, apart=4):
         out.append(dict(
             wins=r[1], losses=r[0], ties=r[0.5], win=(r[1] + r[0.5] / 2) / n, players=players, runs=len(ids), first=first, last=last,
             best=dict(zip(("placing", "players", "event", "eventId", "date"), best)),
-            # What to swap to get here from the first list.
-            out=minus(kept[0], cards_) if kept else [], **{"in": minus(cards_, kept[0]) if kept else []},
             cards=[dict(name=c, count=k, kind=kinds[c], ref=refs[c]) for c, k in sorted(cards_.items(), key=lambda x: (-x[1], x[0]))]))
         kept.append(cards_)
         if len(out) == limit:
@@ -390,6 +388,7 @@ HEAD = re.compile(rf"({WORD}(?: {WORD}){{0,4}}?) (\d{{2,3}})([+×-]?)(?: |$)")
 WALL = "Prevent all damage done to this Pokémon by attacks from your opponent's Pokémon ex"
 SHIELD = "Prevent all effects of attacks used by your opponent's Pokémon done to the Pokémon this card is attached to"
 COUNTERS = re.compile(r"(?:[Pp]ut|[Pp]lace|[Mm]ove) (?:up to )?(\d+) damage counters (?:from 1 of your Pokémon to|on) (?:your opponent's Benched|(?:1|each) of your opponent's Pokémon)")
+STEADY = "Prevent all effects of your opponent's Pokémon's attacks and Abilities done to this Pokémon"
 IGNORES = "any effects on your opponent's Active"
 
 
@@ -433,11 +432,15 @@ def profile(db, deck):
         c["ability"] = before.partition("Ability:")[2]
         c["attacks"] = [a for a in attacks if set(a[0]) - {"C", "0"} <= energy]
         c["stage2"] = " - Stage 2 " in before
+        c["costs"], c["borrows"] = {a[1]: a[0] for a in c["attacks"]}, {}
         c["resists"] = (re.search(r"Resistance: (\w+)", c["text"]) or [0, None])[1]
         # N's Zoroark ex attacks with whatever the other N's Pokémon know, without paying for it.
         if c["attacks"] and "Choose 1 of your Benched N's Pokémon's attacks" in c["text"]:
+            cost = c["attacks"][0][0]
+            c["borrows"] = {a[1]: o["name"] for o in pokemon if o is not c and o["name"].startswith("N's ") for a in moves(o["text"])[1]}
             c["attacks"] = [a for o in pokemon if o is not c and o["name"].startswith("N's ") for a in moves(o["text"])[1]]
-    main = [c for c in pokemon if c["avg"] >= 1.5 and c["hp"] >= 100 and c["attacks"]
+            c["costs"] = {a[1]: cost for a in c["attacks"]}
+    main = [c for c in pokemon if c["avg"] >= 1.5 and (c["hp"] >= 100 or c["hp"] >= 70 and c["avg"] >= 2.5 and " - Stage " in c["text"]) and c["attacks"]
             and any(not a[1] or a[2] >= 70 or a[3] for a in c["attacks"])  # Munkidori is there for its Ability
             and not any(f"Evolves from {c['name']} " in o["text"] for o in pokemon)]
     return dict(all=usual, main=main, energy=energy, pokemon=pokemon)
@@ -551,7 +554,7 @@ def links(me, foe):
             out.append((c["name"], list(dict.fromkeys(weak + [n for names in best.values() for n in names[:3]])), " ".join(text)))
     for c in me["pokemon"]:
         most = max((n for n, _ in counters(c)), default=0)
-        small = [f["name"] for f in foe["pokemon"] if f["hp"] <= 10 * most]
+        small = [f["name"] for f in foe["pokemon"] if f["hp"] <= 10 * most and STEADY not in f["text"]]
         if small:
             out.append((c["name"], small[:3], f"Its {most} damage counters are enough to knock out {and_(small[:3])} on the Bench."
                                                + (" Using them knocks it out too." if "this Pokémon is Knocked Out" in c["ability"] else "")))
@@ -565,6 +568,132 @@ def links(me, foe):
         c["to"] += [t for t in to if t not in c["to"]]
         c["text"].append(text)
     return [dict(c, text=" ".join(c["text"])) for c in list(cards.values())[:6]]
+
+
+TYPES = dict({v: k for k, v in LETTERS.items()}, C="Colorless", N="Dragon")
+
+
+def spell(text, card):
+    """Card text as a sentence about one card: Energy symbols become words."""
+    return re.sub(r"\[ (\w) \]", lambda m: TYPES.get(m[1], m[1]), text).replace("this Pokémon", card)
+
+
+def most(unit):
+    """How many of something an attack can be expected to count."""
+    if "heads" in unit:
+        return 0
+    return 3 if "Prize card" in unit else 10 if "card in your hand" in unit else 6
+
+
+def knockout(card, attack, foe):
+    """How an attack knocks out `foe`: (hits, what it needs or None). None when it can't within three hits."""
+    _, name, base, sign, effect = attack
+    if WALL in foe["text"] and prizes(card["name"]) > 1 and IGNORES not in effect:
+        return None
+    if "attack does nothing" in effect:
+        return None
+    fixed = damage(card, attack, foe)
+    times = 2 if attack in doubles(card, foe) else 1
+    if not name:  # Powerful Hand of Alakazam is the one attack without a damage number that wins games this way.
+        hand = re.match(r"(.+?) Place (\d+) damage counters on your opponent's Active Pokémon for each (card in your hand)", effect)
+        for n in (1, 2, 3) if hand and STEADY not in foe["text"] else ():
+            count = -(-foe["hp"] // (n * 10 * int(hand[2])))
+            if count <= most(hand[3]):
+                return n, f"{hand[1]} places {hand[2]} damage counters for each {hand[3]}. This takes {count}{' each time' if n > 1 else ''}."
+        return None
+    options = [(-(-foe["hp"] // fixed), None)] if fixed else []
+    each = re.search(r"does (\d+) (?:more )?damage for each (.+?)(?: \(|\.|$)", effect)
+    if each:
+        unit = spell(each[2], card["name"]).replace("you discarded in this way", "you discard for it")
+        limit = re.search(r"[Dd]iscard up to (\d+)", effect)
+        top = min(most(unit), int(limit[1])) if limit else most(unit)
+        for n in (1, 2, 3):
+            missing = -(-foe["hp"] // n) - fixed
+            count = -(-missing // (int(each[1]) * times))
+            if 0 < count <= top:
+                options.append((n, f"{name} does {each[1]} {'more ' if sign == '+' else ''}for each {unit}. This takes {count}{' each time' if n > 1 else ''}."))
+                break
+    more = re.search(r"(If [^.]+?|You may [^.]+?),? (?:this attack does|and have this attack do) (\d+) more damage(?! for each)", effect)
+    if more:
+        why = spell(more[1], card["name"])
+        why = f"if {why[3:]}" if why.startswith("If ") else f"when you {why.removeprefix('You may ')}"
+        options.append((-(-foe["hp"] // (fixed + int(more[2]) * times)), f"That counts the {more[2]} extra damage it does {why}."))
+    # A sure knockout beats one that needs something, when both take as many hits.
+    best = min(options, key=lambda o: (o[0], o[1] is not None), default=None)
+    return best if best and best[0] <= 3 else None
+
+
+def route(me, foe):
+    """The fewest attacks that take 6 Prize cards, going by the usual cards of both decks.
+
+    The opponent's fighters come to the Active Spot by themselves. Anything else has to be brought there with
+    Boss's Orders, so a deck can only do that as often as it plays the card."""
+    fighters = [c["name"] for c in foe["main"]]
+    # A Pokémon the opponent's fighters can't damage should do the work, however slow it is.
+    safe = {c["name"] for c in me["main"] if WALL in c["text"] and foe["main"] and all(
+        prizes(f["name"]) > 1 and not any(IGNORES in a[4] for a in f["attacks"]) for f in foe["main"])}
+    ways = {}
+    for f in foe["pokemon"]:
+        # An attack that needs something counts as one Energy more expensive.
+        found = [(c["name"] not in safe, k[0], len(c["costs"][a[1]]) + (k[1] is not None), i, c, a, k[1])
+                 for i, c in enumerate(me["main"]) for a in c["attacks"] if (k := knockout(c, a, f))]
+        if found:
+            ways[f["name"]] = min(found, key=lambda w: w[:4])
+    boss = me["all"].get("Boss's Orders")
+    gusts = round(boss["avg"]) if boss else 0
+    # Cheapest way to each number of Prize cards: (attacks, conditions, Boss's Orders, targets).
+    plans = {0: (0, 0, 0, ())}
+    for f in foe["pokemon"]:
+        if f["name"] not in ways:
+            continue
+        _, hits_, *_, needs = ways[f["name"]]
+        bench = f["name"] not in fighters
+        for _ in range(max(1, round(f["avg"]))):
+            for got, (attacks, conditions, pulled, names) in sorted(plans.items(), reverse=True):
+                if got >= 6 or pulled + bench > gusts:
+                    continue
+                now = min(6, got + prizes(f["name"]))
+                plan = (attacks + hits_, conditions + (needs is not None), pulled + bench, (*names, f["name"]))
+                if now not in plans or plan[:3] < plans[now][:3]:
+                    plans[now] = plan
+    if 6 not in plans:
+        return None
+    attacks, _, _, names = plans[6]
+    count = Counter(names)
+    order = sorted(count, key=lambda n: (n not in fighters, prizes(n)))
+    steps, users, told = [], {}, set()
+    for name in order:
+        _, hits_, _, _, card, attack, needs = ways[name]
+        n = count[name]
+        users.setdefault(card["name"], (card, []))[1].append(attack)
+        move = attack[1] or attack[4].split(" Place ")[0]
+        text = [f"{move} from {card['name']} does it in {'one hit' if hits_ == 1 else f'{hits_} hits'}{' each' if n > 1 else ''}."]
+        if name not in fighters:
+            text.append("Bring it up with Boss's Orders if it stays on the Bench.")
+        if needs:
+            text.append(needs)
+        if (card["name"], attack[1]) not in told:
+            if m := re.search(r"During your next turn, this Pokémon can't (attack|use attacks|use [A-Z][^.]+)\.", attack[4]):
+                what = "attack" if m[1] == "use attacks" else m[1]
+                text.append(f"{card['name']} can't {what} on your next turn, so have another attacker ready.")
+            elif m := re.search(r"(?<!may )[Dd]iscard (all|\d+) (?:\[ \w \] )?Energy from this Pokémon", attack[4]):
+                text.append(f"It discards {m[1]} of its Energy, so keep more coming.")
+            told.add((card["name"], attack[1]))
+        steps.append(dict(target=name, count=n, prizes=n * prizes(name), card=card["name"], hits=hits_, text=" ".join(text)))
+    setup = []
+    for card, used in users.values():
+        cost = Counter(card["costs"][used[0][1]])
+        energy = and_(f"{n} {'other' if t == 'C' else TYPES[t]}" if len(cost) > 1 or t != "C" else str(n) for t, n in cost.items() if t != "0") if set(cost) - {"0"} else "no"
+        base = re.search(r"Evolves from (.+?) (?:Tera|Ability:|[GRWLPFDMC0]+ [A-Z])", card["text"])
+        text = f"{f'Evolve {base[1]} into {card['name']} and attach' if base else 'Attach'} {energy} Energy{'' if base else ' to ' + card['name']}."
+        if card["name"] in safe:
+            text += " Their fighters are Pokémon ex and can't damage it, so attack with it as long as you can."
+        lent = list(dict.fromkeys(card["borrows"][a[1]] for a in used if a[1] in card["borrows"]))
+        if lent:
+            text += f" Keep {and_(lent)} on your Bench: {card['name']} copies {'its' if len(lent) == 1 else 'their'} attacks."
+        setup.append(text)
+    fewer = [c["name"] for c in foe["all"].values() if "takes 1 fewer Prize card" in c["text"]]
+    return dict(attacks=attacks, setup=setup, steps=steps, fewer=fewer[:1], extra=fighters[0] if fighters and fighters[0] in ways else None)
 
 
 def how_to_win(db, deck, opp, profiles, refs):
@@ -587,7 +716,9 @@ def how_to_win(db, deck, opp, profiles, refs):
     out = dict(help=links(me, foe), risk=links(foe, me),
                ideas=[dict(card=c, to=to, text=t, share=played.get(c, 0)) for c, to, t in ideas[:4]])
     named = {n for group in out.values() for link in group for n in (link["card"], *link["to"])}
-    return dict(out, refs={n: refs[n] for n in sorted(named) if n in refs})
+    plan = route(me, foe)
+    named |= {s["target"] for s in plan["steps"]} if plan else set()
+    return dict(out, route=plan, refs={n: refs[n] for n in sorted(named) if n in refs})
 
 
 def write_json(path, data, indent=None):

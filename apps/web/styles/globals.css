@@ -478,6 +478,74 @@
     background: color-mix(in oklab, var(--c) 45%, var(--court));
   }
 
+  /* One step per column when there is room, joined by a line. */
+  .route {
+    @apply mt-6 grid gap-x-8 gap-y-8;
+    counter-reset: step;
+  }
+  .route li {
+    @apply relative pl-14;
+    counter-increment: step;
+  }
+  .route li::before {
+    @apply absolute left-0 top-0 z-10 flex h-9 w-9 items-center justify-center rounded-full font-display text-2xl leading-none;
+    background: var(--ink);
+    color: var(--ground);
+    content: counter(step);
+  }
+  .route li:not(:last-child)::after {
+    @apply absolute left-[1.0625rem] top-9 w-0.5;
+    bottom: -2rem;
+    background: var(--line);
+    content: '';
+  }
+  .route p {
+    @apply mt-1 max-w-prose;
+  }
+  @media (min-width: 1200px) {
+    .route {
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+    }
+    .route li {
+      @apply pl-0 pt-12;
+    }
+    .route li:not(:last-child)::after {
+      @apply bottom-auto left-9 top-[1.0625rem] h-0.5 w-auto;
+      right: -2rem;
+    }
+  }
+  .route .prizes {
+    @apply flex items-center gap-3 text-sm font-semibold;
+  }
+  .prizes span {
+    @apply flex gap-1;
+  }
+  .prizes i {
+    @apply h-5 w-3.5 rounded-sm;
+    border: 2px solid var(--line);
+  }
+  .prizes .had {
+    background: var(--line);
+  }
+  .prizes .now {
+    background: var(--good);
+    border-color: var(--good);
+  }
+
+  .compare .count {
+    @apply w-16 px-1 text-center;
+  }
+  .compare tbody th {
+    @apply pt-6 text-base;
+    color: var(--ink);
+  }
+  .changed {
+    @apply inline-block min-w-[1.75rem] rounded px-1.5 text-center text-sm font-bold leading-6;
+    background: var(--ink);
+    color: var(--ground);
+  }
+
   .versus {
     @apply mt-12 grid gap-x-16 gap-y-16;
   }

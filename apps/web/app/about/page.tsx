@@ -47,7 +47,9 @@ export default function AboutPage() {
           <p>
             A set of rules reads the card texts of both decks and looks for links: weaknesses,
             one-hit knockouts, Abilities that stop attacks, and cards that get around them. It
-            can&apos;t see combinations, hand size or timing, so treat it as a starting point.
+            can&apos;t see combinations, hand size or timing, so treat it as a starting point. The
+            route is the smallest number of attacks that takes 6 Prize cards from the Pokémon most
+            lists play. Decks with a shorter route don&apos;t win more often, so it is no forecast.
           </p>
         </div>
         <div>

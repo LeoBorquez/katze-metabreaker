@@ -79,7 +79,6 @@ class BestLists(unittest.TestCase):
             db.executemany("INSERT INTO match VALUES('t',?,'fire','water',?,'2026-01-05')", [(e, 1.0)] * wins + [(e, 0.0)] * losses)
         top = meta.best_lists(db, "fire", dict.fromkeys("ABC", "AAA/1"))
         self.assertEqual([(t["wins"], t["losses"], t["players"]) for t in top], [(30, 10, 2), (5, 0, 1)])
-        self.assertEqual((top[1]["out"], top[1]["in"]), ([[40, "A"]], [[40, "B"]]))
         self.assertEqual(top[0]["best"]["placing"], 1)
 
 
@@ -110,6 +109,26 @@ class HowToWin(unittest.TestCase):
 
     def how(self, me, foe):
         return meta.how_to_win(self.db, me, foe, self.profiles, {})
+
+    def test_route_takes_six_prizes(self):
+        self.profiles["ghost"]["all"]["Boss's Orders"] = self.profiles["torch"]["all"]["Boss's Orders"] = dict(avg=3, text="")
+        out = self.how("wall", "ghost")["route"]
+        self.assertEqual([(s["target"], s["count"], s["prizes"], s["hits"]) for s in out["steps"]], [("Ghost ex", 3, 6, 3)])
+        self.assertIn("can't damage it", out["setup"][0])
+        self.assertIsNone(self.how("torch", "wall")["route"])  # three copies give up only 3 Prize cards
+
+    def test_attacks_that_count_something(self):
+        def pokemon(name, *attacks):
+            return dict(name=name, type="Fire", weak="none", resists=None, hp=200, text="", attacks=list(attacks))
+        foe = pokemon("Foe")
+        blast = ("R", "Blast", 40, "+", "This attack does 60 more damage for each Adventure card in your discard pile.")
+        self.assertEqual(meta.knockout(pokemon("A"), blast, foe), (1, "Blast does 60 more for each Adventure card in your discard pile. This takes 3."))
+        prize = ("D", "Outburst", 60, "×", "This attack does 60 damage for each Prize card your opponent has taken.")
+        self.assertEqual(meta.knockout(pokemon("B"), prize, foe)[0], 2)  # by the fourth Prize card it is too late
+        flips = ("C", "Combo", 100, "+", "Flip a coin until you get tails. This attack does 50 more damage for each heads.")
+        self.assertEqual(meta.knockout(pokemon("C"), flips, foe), (2, None))
+        anchor = ("P", "Anchor", 30, "+", "If you have 4 or more Pokémon in your discard pile, this attack does 170 more damage.")
+        self.assertEqual(meta.knockout(pokemon("D"), anchor, foe)[0], 1)
 
     def test_reads_attacks(self):
         _, attacks = meta.moves(self.CARDS[1][4])

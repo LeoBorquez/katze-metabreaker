@@ -2,12 +2,12 @@
 
 import type { MouseEvent } from 'react';
 import { longDate, pct } from '@/lib/format';
-import type { BestList } from '@/lib/types';
+import type { BestList, ListCard } from '@/lib/types';
 import { DeckList } from './DeckList';
+import { ListComparison } from './ListComparison';
 
 const COUNT = ['', 'The best list', 'The 2 best lists', 'The 3 best lists'];
 const many = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
-const cards = (list: [number, string][]) => list.map(([n, c]) => `${n} ${c}`).join(', ');
 
 /** Closing a list above would pull the clicked one off the screen, so scroll by as much as it moved. */
 function toggle(e: MouseEvent<HTMLElement>) {
@@ -18,8 +18,14 @@ function toggle(e: MouseEvent<HTMLElement>) {
   window.scrollBy({ top: list.getBoundingClientRect().top - before, behavior: 'instant' });
 }
 
-export function BestLists({ lists, usual }: { lists: BestList[]; usual: number }) {
+type Props = { lists: BestList[]; usual: number; mine?: ListCard[] };
+
+export function BestLists({ lists, usual, mine }: Props) {
   if (!lists.length) return null;
+  const compared = [
+    ...lists.map((l, i) => ({ label: `List ${i + 1}`, cards: l.cards })),
+    ...(mine ? [{ label: 'Mine', cards: mine }] : []),
+  ];
   return (
     <section id="best">
       <h2>{COUNT[lists.length]}</h2>
@@ -58,20 +64,15 @@ export function BestLists({ lists, usual }: { lists: BestList[]; usual: number }
                   </a>
                   , {longDate(l.best.date)}.
                 </p>
-                {l.out.length > 0 && (
-                  <p className="mt-2 max-w-prose">
-                    <strong>From list 1, take out</strong> {cards(l.out)}. <strong>Put in</strong>{' '}
-                    {cards(l.in)}.
-                  </p>
-                )}
                 <div className="mt-5">
-                  <DeckList cards={l.cards} />
+                  <DeckList cards={l.cards} base={i > 0 ? lists[0]!.cards : undefined} />
                 </div>
               </div>
             </details>
           );
         })}
       </div>
+      {compared.length > 1 && <ListComparison lists={compared} />}
     </section>
   );
 }

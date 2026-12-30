@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { differences } from '@/lib/compare';
 import { getDeck, getHowToWin, getSavedList, getSite, savedListIds } from '@/lib/data';
 import { listText, verdict } from '@/lib/format';
 import { LABEL, layout, WIDE, WIDTH } from '@/lib/layout';
@@ -15,10 +16,8 @@ describe('data', () => {
     for (const { id } of site.decks) {
       const deck = getDeck(id);
       for (const m of deck.vs) expect(ids.has(m.id)).toBe(true);
-      const total = (x: [number, string][]) => x.reduce((n, [c]) => n + c, 0);
       for (const l of deck.lists) {
         expect(l.cards.reduce((n, c) => n + c.count, 0)).toBe(60);
-        expect(total(l.in)).toBe(total(l.out));
         expect(l.win).toBeGreaterThan(deck.win);
       }
     }
@@ -40,6 +39,40 @@ describe('how to win', () => {
           expect(l.to.length, `${d.name}, ${m.name}: ${l.card}`).toBeGreaterThan(0);
         }
       }
+    }
+  });
+});
+
+describe('routes', () => {
+  it('take at least 6 Prize cards and only name cards with a page', () => {
+    for (const d of site.decks) {
+      for (const m of d.vs) {
+        const { route, refs } = getHowToWin(d.id, m.id);
+        if (!route) continue;
+        const prizes = route.steps.reduce((n, s) => n + s.prizes, 0);
+        expect(prizes, `${d.name}, ${m.name}`).toBeGreaterThanOrEqual(6);
+        expect(route.attacks).toBe(route.steps.reduce((n, s) => n + s.count * s.hits, 0));
+        for (const s of route.steps) expect(refs[s.target], s.target).toBeTruthy();
+      }
+    }
+  });
+});
+
+describe('list comparison', () => {
+  it('shows every card that differs and nothing else', () => {
+    for (const { id } of site.decks) {
+      const lists = getDeck(id).lists.map((l) => l.cards);
+      if (lists.length < 2) continue;
+      const { groups, same } = differences(lists);
+      const rows = groups.flatMap((g) => g.cards);
+      for (const r of rows) expect(new Set(r.copies).size, r.name).toBeGreaterThan(1);
+      // What is shared plus what differs must add up to each list's 60 cards.
+      lists.forEach((cards, i) => {
+        const shown = new Set(rows.map((r) => r.name));
+        const equal = cards.filter((c) => !shown.has(c.name)).reduce((n, c) => n + c.count, 0);
+        expect(equal + rows.reduce((n, r) => n + r.copies[i]!, 0)).toBe(60);
+        expect(same).toBeGreaterThanOrEqual(equal);
+      });
     }
   });
 });

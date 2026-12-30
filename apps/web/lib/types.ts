@@ -55,9 +55,6 @@ export type BestList = {
   first: string;
   last: string;
   best: { placing: number | null; players: number; event: string; eventId: string; date: string };
-  /** Cards to swap to get here from the deck's first list. Empty for the first list. */
-  out: [number, string][];
-  in: [number, string][];
   cards: ListCard[];
 };
 
@@ -73,11 +70,30 @@ export type Deck = DeckSummary & {
 export type CardLink = { card: string; to: string[]; text: string };
 export type Idea = CardLink & { share: number };
 
+/** The fewest attacks that take 6 Prize cards. */
+export type Route = {
+  attacks: number;
+  setup: string[];
+  steps: {
+    target: string;
+    count: number;
+    prizes: number;
+    card: string;
+    hits: number;
+    text: string;
+  }[];
+  /** A card of the opponent that makes a knockout worth 1 Prize card less. */
+  fewer: string[];
+  /** The fighter to knock out instead when a target isn't in play. */
+  extra: string | null;
+};
+
 /** Worked out by graph/meta.py from what the cards say. */
 export type HowToWin = {
   help: CardLink[];
   risk: CardLink[];
   ideas: Idea[];
+  route: Route | null;
   refs: Record<string, string>;
 };
 

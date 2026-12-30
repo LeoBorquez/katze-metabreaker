@@ -77,7 +77,7 @@ export default function DeckPage({ params }: Props) {
           <MatchupMap id={deck.id} name={deck.name} vs={deck.vs} />
         </div>
 
-        <BestLists lists={deck.lists} usual={deck.win} />
+        <BestLists lists={deck.lists} usual={deck.win} mine={saved?.cards} />
 
         <section>
           <h2>Matchups to fix first</h2>

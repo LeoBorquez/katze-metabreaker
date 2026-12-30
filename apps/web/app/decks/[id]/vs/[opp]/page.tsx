@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CardNetwork } from '@/components/CardNetwork';
+import { PrizeRoute } from '@/components/PrizeRoute';
 import { Sprite } from '@/components/Sprite';
 import { getHowToWin, getSite } from '@/lib/data';
 import { pct, verdict, vsUrl } from '@/lib/format';
@@ -45,8 +46,9 @@ export default function HowToWinPage({ params }: Props) {
           {!v.sure && ' That could still be luck.'}
         </span>
       </p>
+      <PrizeRoute me={deck.name} foe={m.name} data={data} />
       {empty ? (
-        <p className="note text-lg">
+        <p className="note mt-16 text-lg">
           The usual cards of these decks have no special answer to each other. This matchup comes
           down to how it is played.
         </p>
@@ -69,9 +71,10 @@ export default function HowToWinPage({ params }: Props) {
           </li>
         </ul>
         <p className="note mt-8">
-          These links are worked out from what the cards say, using the cards that at least half of
-          each deck&apos;s lists play. Damage is what is printed, without Tools or other extras. The
-          win rate comes from tournaments and doesn&apos;t prove that one card is the reason.
+          The route and the links are worked out from what the cards say, using the cards that at
+          least half of each deck&apos;s lists play. Damage is what is printed, without Tools,
+          Supporters or damage to the Bench. The win rate comes from tournaments and doesn&apos;t
+          prove that one card is the reason.
         </p>
       </section>
     </>
