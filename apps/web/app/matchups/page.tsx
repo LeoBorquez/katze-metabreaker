@@ -5,7 +5,7 @@ import { pct } from '@/lib/format';
 
 export const metadata: Metadata = { title: 'Matchups' };
 
-const SIZE = 16;
+const SIZE = 20;
 const MIN_MATCHES = 20;
 
 export default function MatchupsPage() {

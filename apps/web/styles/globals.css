@@ -360,6 +360,10 @@
   .matrix thead th {
     @apply h-16 p-0 pb-2 align-bottom font-normal;
   }
+  /* Columns are narrower than a two-Pokémon sprite, so every other one stands a step higher. */
+  .matrix thead th:nth-child(odd) {
+    @apply pb-14;
+  }
   .matrix .deck-link > :last-child {
     @apply max-sm:sr-only;
   }
@@ -372,7 +376,7 @@
     background: var(--ground);
   }
   .matrix tbody td {
-    @apply h-11 min-w-[3.4rem] rounded text-center font-display text-2xl leading-none;
+    @apply h-11 min-w-[2.6rem] rounded p-0 text-center font-display text-2xl leading-none;
   }
 }
 
