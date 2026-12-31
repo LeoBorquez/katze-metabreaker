@@ -887,6 +887,12 @@
   "weakness": null,
   "text": "Gwynn Trainer - Supporter Discard up to 2 Pokémon that don't have a Rule Box from your hand, and draw 3 cards for each card you discarded in this way. (Pokémon ex, Pokémon V, etc. have Rule Boxes.)"
  },
+ "Hand Trimmer": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Hand Trimmer Trainer - Item Each player discards cards from their hand until they have 5 cards in their hand. Your opponent discards first. (If a player has 5 or fewer cards in their hand, they do not discard.)"
+ },
  "Handheld Fan": {
   "type": null,
   "hp": null,
@@ -1013,11 +1019,29 @@
   "weakness": "Grass",
   "text": "Inkay - Darkness - 60 HP Pokémon - Basic D Knock Off 10 Discard a random card from your opponent's hand. Weakness: Grass Resistance: none Retreat: 1"
  },
+ "Iono's Bellibolt ex": {
+  "type": "Lightning",
+  "hp": 280,
+  "weakness": "Fighting",
+  "text": "Iono's Bellibolt ex - Lightning - 280 HP Pokémon - Stage 1 - Evolves from Iono's Tadbulb Ability: Electric Streamer As often as you like during your turn, you may attach a Basic [ L ] Energy card from your hand to 1 of your Iono's Pokémon. LLLC Thunderous Bolt 230 During your next turn, this Pokémon can't attack. Weakness: Fighting Resistance: none Retreat: 2"
+ },
  "Iono's Kilowattrel": {
   "type": "Lightning",
   "hp": 120,
   "weakness": "Lightning",
   "text": "Iono's Kilowattrel - Lightning - 120 HP Pokémon - Stage 1 - Evolves from Iono's Wattrel Ability: Flashing Draw You must discard a Basic [ L ] Energy from this Pokémon in order to use this Ability. Once during your turn, you may draw cards until you have 6 cards in your hand. LCC Mach Bolt 70 Weakness: Lightning Resistance: Fighting Retreat: 1"
+ },
+ "Iono's Tadbulb": {
+  "type": "Lightning",
+  "hp": 60,
+  "weakness": "Fighting",
+  "text": "Iono's Tadbulb - Lightning - 60 HP Pokémon - Basic LC Tiny Charge 30 Weakness: Fighting Resistance: none Retreat: 2"
+ },
+ "Iono's Voltorb": {
+  "type": "Lightning",
+  "hp": 70,
+  "weakness": "Fighting",
+  "text": "Iono's Voltorb - Lightning - 70 HP Pokémon - Basic CC Voltaic Chain 20+ This attack does 20 more damage for each [ L ] Energy attached to all of your Iono's Pokémon. Weakness: Fighting Resistance: none Retreat: 1"
  },
  "Iono's Wattrel": {
   "type": "Lightning",
@@ -1138,6 +1162,12 @@
   "hp": null,
   "weakness": null,
   "text": "Legendary Pyroduct Trainer - Stadium Evolution Pokémon in play (both yours and your opponent's) have no Abilities."
+ },
+ "Levincia": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Levincia Trainer - Stadium Once during each player's turn, that player may put up to 2 Basic [ L ] Energy cards from their discard pile into their hand."
  },
  "Light Ball": {
   "type": null,
@@ -1276,6 +1306,12 @@
   "hp": 360,
   "weakness": "Water",
   "text": "Mega Charizard Y ex - Fire - 360 HP Pokémon - Stage 2 - Evolves from Charmeleon RRC Explosion Y Discard 3 Energy from this Pokémon, and this attack does 280 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) Weakness: Water Resistance: none Retreat: 1"
+ },
+ "Mega Eelektross ex": {
+  "type": "Lightning",
+  "hp": 350,
+  "weakness": "Fighting",
+  "text": "Mega Eelektross ex - Lightning - 350 HP Pokémon - Stage 2 - Evolves from Eelektrik LL Split Bomb This attack does 60 damage to each of 2 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) LLL Disaster Shock 190 You may discard 2 [ L ] Energy from this Pokémon and make your opponent's Active Pokémon Paralyzed. Weakness: Fighting Resistance: none Retreat: 2"
  },
  "Mega Excadrill ex": {
   "type": "Metal",
@@ -1691,6 +1727,12 @@
   "weakness": "Fighting",
   "text": "Regigigas - Colorless - 160 HP Pokémon - Basic CCCC Jewel Breaker 100+ If your opponent's Active Pokémon is a Tera Pokémon, this attack does 230 more damage. Weakness: Fighting Resistance: none Retreat: 4"
  },
+ "Relicanth": {
+  "type": "Fighting",
+  "hp": 100,
+  "weakness": "Grass",
+  "text": "Relicanth - Fighting - 100 HP Pokémon - Basic Ability: Memory Dive Each of your evolved Pokémon can use any attack from its previous Evolutions. (You still need the necessary Energy to use each attack.) FC Razor Fin 30 Weakness: Grass Resistance: none Retreat: 1"
+ },
  "Rellor": {
   "type": "Grass",
   "hp": 50,
@@ -1858,6 +1900,24 @@
   "hp": 70,
   "weakness": "Lightning",
   "text": "Staryu - Water - 70 HP Pokémon - Basic W Water Gun 20 Weakness: Lightning Resistance: none Retreat: 1"
+ },
+ "Steven's Beldum": {
+  "type": "Metal",
+  "hp": 70,
+  "weakness": "Fire",
+  "text": "Steven's Beldum - Metal - 70 HP Pokémon - Basic MC Ram 30 Weakness: Fire Resistance: Grass Retreat: 1"
+ },
+ "Steven's Metagross ex": {
+  "type": "Metal",
+  "hp": 340,
+  "weakness": "Fire",
+  "text": "Steven's Metagross ex - Metal - 340 HP Pokémon - Stage 2 - Evolves from Steven's Metang Ability: X-Boot Once during your turn, you may search your deck for a Basic [ P ] Energy card, a Basic [ M ] Energy card, or 1 of each and attach them to your [ P ] Pokémon and [ M ] Pokémon in any way you like. Then, shuffle your deck. MCC Metal Stomp 200 Weakness: Fire Resistance: Grass Retreat: 3"
+ },
+ "Steven's Metang": {
+  "type": "Metal",
+  "hp": 100,
+  "weakness": "Fire",
+  "text": "Steven's Metang - Metal - 100 HP Pokémon - Stage 1 - Evolves from Steven's Beldum MC Metal Slash 70 During your next turn, this Pokémon can't attack. Weakness: Fire Resistance: Grass Retreat: 2"
  },
  "Strange Timepiece": {
   "type": null,
@@ -2044,6 +2104,12 @@
   "hp": null,
   "weakness": null,
   "text": "Team Rocket's Watchtower Trainer - Stadium [ C ] Pokémon in play (both yours and your opponent's) have no Abilities."
+ },
+ "Team Rocket's Wobbuffet": {
+  "type": "Psychic",
+  "hp": 110,
+  "weakness": "Darkness",
+  "text": "Team Rocket's Wobbuffet - Psychic - 110 HP Pokémon - Basic PC Rocket Mirror Move all damage counters from 1 of your Benched Team Rocket's Pokémon to your opponent's Active Pokémon. PCC Headbutt Bounce 70 Weakness: Darkness Resistance: Fighting Retreat: 2"
  },
  "Telepathic Psychic Energy": {
   "type": null,
