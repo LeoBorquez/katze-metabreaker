@@ -1,6 +1,6 @@
 # N's Zoroark ex against Dhelmise
 
-**Good.** Zoroark won 68% (±11) of 65 tournament matches from December 10 to 28, 2026.
+**Good.** Zoroark won 67% (±11) of 73 tournament matches from December 10 to 30, 2026.
 
 **Goal:** Shred does the work. Keep your Pokémon free of damage.
 
@@ -35,7 +35,7 @@ Small Ghost Pokémon fill the discard pile. With four of them there, Dhelmise do
 ## Cards to change
 
 - This is a good matchup, so don't give it extra cards.
-- Lists with N's Reshiram did 27 points (±22) worse here. (**Tournament**)
+- Lists with N's Reshiram did 26 points (±20) worse here. (**Tournament**)
 
 The list and the helpers are explained in the [deck guide](README.md), and the marks in the [introduction](../README.md).
 

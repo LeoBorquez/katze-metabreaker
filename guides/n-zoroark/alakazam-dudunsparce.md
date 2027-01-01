@@ -1,6 +1,6 @@
 # N's Zoroark ex against Alakazam Dudunsparce
 
-**Even.** Zoroark won 49% (±10) of 101 tournament matches from December 10 to 28, 2026.
+**Even.** Zoroark won 48% (±9) of 113 tournament matches from December 10 to 30, 2026.
 
 **Goal:** Shred every turn, and keep their hand small.
 
@@ -36,7 +36,7 @@ Alakazam puts 2 damage counters on your Active Pokémon for each card in their h
 
 ## Cards to change
 
-- Gravity Mountain: lists with it did 16 points (±18) better here. (**Tournament**)
+- Gravity Mountain: lists with it did 14 points (±18) better here. (**Tournament**)
 - Team Rocket's Watchtower stops Dudunsparce from drawing. (**Card**)
 - N's Castle does little here: lists with two did 12 points (±18) worse. (**Tournament**)
 

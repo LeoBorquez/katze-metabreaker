@@ -1,6 +1,6 @@
 # N's Zoroark ex against Talonflame Dusknoir
 
-**Even.** Zoroark won 52% (±13) of 58 tournament matches from December 10 to 28, 2026.
+**Even.** Zoroark won 51% (±13) of 61 tournament matches from December 10 to 30, 2026.
 
 **Goal:** Take the Prize cards that Dusknoir gives you, and finish with one Mega Kangaskhan ex.
 
@@ -10,7 +10,7 @@ Mega Kangaskhan ex and Talonflame ex attack. Dusknoir Knocks itself Out to put 1
 
 ## Your plan
 
-1. **Budew on the first turns** stops Rare Candy, which brings Dusknoir into play. Lists with Budew did 32 points (±24) better here. (**Tournament**)
+1. **Budew on the first turns** stops Rare Candy, which brings Dusknoir into play. Lists with Budew did 36 points (±23) better here. (**Tournament**)
 2. **Hunt Duskull.** It has 60 HP and is weak to Darkness. Each one less is 130 damage less later.
 3. **Use the Prize cards from Dusknoir.** Mega Kangaskhan ex gives 3, Talonflame ex gives 2, and one Dusknoir gives the last one.
 4. **Play Gravity Mountain before you attack Talonflame ex.** It then has 250 HP and Rampaging Thunder is enough. (**Card**)

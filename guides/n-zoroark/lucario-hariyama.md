@@ -1,6 +1,6 @@
 # N's Zoroark ex against Lucario Hariyama
 
-**Very hard.** Zoroark won 29% (±10) of 86 tournament matches from December 10 to 28, 2026.
+**Very hard.** Zoroark won 29% (±9) of 101 tournament matches from December 10 to 30, 2026.
 
 **Goal:** Stop Riolu early and never leave Pecharunt ex, Fezandipiti ex or Meowth ex on the Bench for free.
 
@@ -36,7 +36,7 @@ This is the worst matchup in the top 20. You win when they start slowly, so make
 
 ## Cards to change
 
-- No card in our lists is clearly better here. Two Pecharunt ex did 14 points (±17) better, although it is weak to Fighting. (**Tournament**)
+- No card in our lists is clearly better here. Two Pecharunt ex did 15 points (±16) better, although it is weak to Fighting. (**Tournament**)
 - A Psychic attacker would do double damage, for example Mew ex. It needs Psychic Energy, so it costs at least three cards. (**Idea**)
 - If this deck is very common where you play, choose another deck for that day.
 

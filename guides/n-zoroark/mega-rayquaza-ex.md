@@ -1,6 +1,6 @@
 # N's Zoroark ex against Mega Rayquaza
 
-**Good.** Zoroark won 65% (±9) of 97 tournament matches from December 10 to 28, 2026.
+**Good.** Zoroark won 62% (±9) of 109 tournament matches from December 10 to 30, 2026.
 
 **Goal:** Knock Out two Mega Evolution Pokémon ex. That is the whole game in two attacks.
 
@@ -33,7 +33,7 @@ Mega Rayquaza ex does 50 damage for each Fire and Lightning Energy on all of the
 ## Cards to change
 
 - This is your best common matchup together with Dhelmise, so don't give it extra cards.
-- Lists with two Pecharunt ex, Gravity Mountain or Team Rocket's Watchtower did better here, each with an uncertainty of more than 20 points. (**Tournament**)
+- Lists with two Pecharunt ex, Gravity Mountain or Team Rocket's Watchtower did better here, each by 20 to 25 points, with an uncertainty nearly as big. (**Tournament**)
 
 The list and the helpers are explained in the [deck guide](README.md), and the marks in the [introduction](../README.md).
 

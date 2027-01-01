@@ -1,6 +1,6 @@
 # N's Zoroark ex against Ethan's Typhlosion
 
-**Hard.** Zoroark won 40% (±13) of 52 tournament matches from December 10 to 28, 2026.
+**Hard.** Zoroark won 40% (±13) of 55 tournament matches from December 10 to 30, 2026.
 
 **Goal:** Win before the fourth Ethan's Adventure is in their discard pile.
 
@@ -34,7 +34,7 @@ Ethan's Typhlosion does 40 damage and 60 more for each Ethan's Adventure in the 
 ## Cards to change
 
 - Keep Gravity Mountain: it makes Shred strong enough, so your attacker doesn't have to rest. (**Card**)
-- Lists with N's Reshiram did 19 points (±21) worse, and with Janine's Secret Art 12 points (±22) worse. (**Tournament**)
+- Lists with N's Reshiram did 15 points (±21) worse, and with Janine's Secret Art 8 points (±22) worse. (**Tournament**)
 
 The list and the helpers are explained in the [deck guide](README.md), and the marks in the [introduction](../README.md).
 

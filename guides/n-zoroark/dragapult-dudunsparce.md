@@ -1,6 +1,6 @@
 # N's Zoroark ex against Dragapult Dudunsparce
 
-**Even.** Zoroark won 58% (±14) of 49 tournament matches from December 10 to 28, 2026.
+**Even.** Zoroark won 58% (±13) of 56 tournament matches from December 10 to 30, 2026.
 
 **Goal:** Play like against Dragapult, with fewer Pokémon ex in play.
 
@@ -34,8 +34,8 @@ Dragapult ex with Dudunsparce ex, which does 60 damage for each Pokémon ex you 
 
 ## Cards to change
 
-- Keep Gravity Mountain: lists with it did 29 points (±27) better here. (**Tournament**)
-- N's Castle: lists with two did 34 points (±27) worse. Against normal Dragapult the simulator says the opposite, so wait for more matches. (**Tournament**)
+- Keep Gravity Mountain: lists with it did 23 points (±28) better here. (**Tournament**)
+- N's Castle: lists with two did 24 points (±28) worse. Against normal Dragapult the simulator says the opposite, so wait for more matches. (**Tournament**)
 
 The list and the helpers are explained in the [deck guide](README.md), and the marks in the [introduction](../README.md).
 

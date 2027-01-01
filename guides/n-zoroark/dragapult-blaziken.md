@@ -1,6 +1,6 @@
 # N's Zoroark ex against Dragapult Blaziken
 
-**Even.** Zoroark won 45% (±12) of 64 tournament matches from December 10 to 28, 2026.
+**Even.** Zoroark won 47% (±11) of 79 tournament matches from December 10 to 30, 2026.
 
 **Goal:** Play like against Dragapult. Blaziken ex falls to the same two helpers.
 
@@ -36,7 +36,7 @@ Dragapult ex with Blaziken ex, which attaches an Energy from the discard pile ev
 ## Cards to change
 
 - The changes for Dragapult probably help here too, but nobody has tested them against this deck. (**Idea**)
-- N's PP Up: lists with four did 15 points (±22) better. (**Tournament**)
+- N's PP Up: lists with four did 12 points (±21) better. (**Tournament**)
 
 The list and the helpers are explained in the [deck guide](README.md), and the marks in the [introduction](../README.md).
 

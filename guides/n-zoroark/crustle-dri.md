@@ -1,6 +1,6 @@
 # N's Zoroark ex against Crustle
 
-**Very hard.** Zoroark won 34% (±12) of 61 tournament matches from December 10 to 28, 2026.
+**Very hard.** Zoroark won 32% (±11) of 71 tournament matches from December 10 to 30, 2026.
 
 **Goal:** Ignore Crustle. Knock Out Mega Kangaskhan ex twice.
 
@@ -35,9 +35,9 @@ Crustle takes no damage from attacks of Pokémon ex. It wins slowly, with a lot 
 
 ## Cards to change
 
-- A second Munkidori: lists with two did 10 points (±24) better here. It moves damage past the Ability. (**Tournament**)
-- Moltres does only 40 to Crustle. It is no answer to this deck. Lists with it won 2 of 7 matches. (**Tournament**)
-- A strong attacker that is not a Pokémon ex, such as Yveltal, sounds right but didn't show it: lists with it did 21 points (±24) worse. (**Tournament**)
+- A second Munkidori: lists with two did 17 points (±21) better here. It moves damage past the Ability. (**Tournament**)
+- Moltres does only 40 to Crustle. It is no answer to this deck. Lists with it won 2 of 8 matches. (**Tournament**)
+- A strong attacker that is not a Pokémon ex, such as Yveltal, sounds right but didn't show it: lists with it did 15 points (±22) worse. (**Tournament**)
 
 The list and the helpers are explained in the [deck guide](README.md), and the marks in the [introduction](../README.md).
 

@@ -1,6 +1,6 @@
 # N's Zoroark ex against Mega Greninja
 
-**Even.** Zoroark won 55% (±12) of 71 tournament matches from December 10 to 28, 2026.
+**Even.** Zoroark won 55% (±11) of 75 tournament matches from December 10 to 30, 2026.
 
 **Goal:** Knock Out Froakie early, and have Gravity Mountain for Mega Greninja ex.
 
@@ -33,8 +33,8 @@ Mega Greninja ex has 350 HP. In the Active Spot it puts 6 damage counters on any
 
 ## Cards to change
 
-- Keep Gravity Mountain: lists with it did 20 points (±22) better here. (**Tournament**)
-- A second Munkidori: 12 points (±22) better. (**Tournament**)
+- Keep Gravity Mountain: lists with it did 17 points (±22) better here. (**Tournament**)
+- A second Munkidori: 15 points (±22) better. (**Tournament**)
 
 The list and the helpers are explained in the [deck guide](README.md), and the marks in the [introduction](../README.md).
 

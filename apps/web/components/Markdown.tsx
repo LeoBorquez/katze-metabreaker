@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import { Fragment } from 'react';
-import { getPictures, getSavedList } from '@/lib/data';
+import { getCards, getPictures } from '@/lib/data';
 import { cardImage, cardUrl } from '@/lib/format';
 import { guideLink } from '@/lib/guides';
-import { inline, MARKS, type Block } from '@/lib/markdown';
+import { inline, MARKS, type Block, type Table } from '@/lib/markdown';
 import { DeckList } from './DeckList';
 
 /** `deck` is whose guide the text is from. Its links start there. */
@@ -58,6 +58,54 @@ function Thumbs({ names }: { names: string }) {
   );
 }
 
+function DataTable({ deck, table }: { deck: string; table: Table }) {
+  const targets = table.head[0] === 'Target';
+  return (
+    <div className="scroll">
+      <table className={targets ? 'data targets' : 'data'}>
+        <thead>
+          <tr>
+            {table.head.map((h) => (
+              <th key={h} scope="col">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row, r) => (
+            <tr key={r}>
+              {row.map((cell, c) => (
+                <td key={c}>
+                  {targets && c === 0 ? (
+                    <span className="target">
+                      <Thumbs names={cell} />
+                      <span>{cell}</span>
+                    </span>
+                  ) : (
+                    <Text deck={deck}>{cell}</Text>
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** The 60 cards as pictures. Stays a table when the site doesn't know one of the cards. */
+function Cards({ deck, block }: { deck: string; block: Extract<Block, { kind: 'cards' }> }) {
+  const known = new Map(getCards().map((c) => [c.name, c]));
+  const cards = block.cards.flatMap(({ count, name }) => {
+    const card = known.get(name);
+    return card ? [{ count, name, ref: card.ref, kind: card.kind }] : [];
+  });
+  if (cards.length < block.cards.length) return <DataTable deck={deck} table={block.table} />;
+  return <DeckList cards={cards} />;
+}
+
 export function Markdown({ deck, blocks }: { deck: string; blocks: Block[] }) {
   return (
     <div className="guide">
@@ -91,41 +139,8 @@ export function Markdown({ deck, blocks }: { deck: string; blocks: Block[] }) {
             <ul key={i}>{items}</ul>
           );
         }
-        if (b.kind === 'cards') return <DeckList key={i} cards={getSavedList(b.list)!.cards} />;
-        const targets = b.head[0] === 'Target';
-        return (
-          <div key={i} className="scroll">
-            <table className={targets ? 'data targets' : 'data'}>
-              <thead>
-                <tr>
-                  {b.head.map((h) => (
-                    <th key={h} scope="col">
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {b.rows.map((row, r) => (
-                  <tr key={r}>
-                    {row.map((cell, c) => (
-                      <td key={c}>
-                        {targets && c === 0 ? (
-                          <span className="target">
-                            <Thumbs names={cell} />
-                            <span>{cell}</span>
-                          </span>
-                        ) : (
-                          <Text deck={deck}>{cell}</Text>
-                        )}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        );
+        if (b.kind === 'cards') return <Cards key={i} deck={deck} block={b} />;
+        return <DataTable key={i} deck={deck} table={b} />;
       })}
     </div>
   );

@@ -1,6 +1,6 @@
 # N's Zoroark ex against Slowking
 
-**Even.** Zoroark won 50% (±9) of 128 tournament matches from December 10 to 28, 2026.
+**Even.** Zoroark won 51% (±8) of 143 tournament matches from December 10 to 30, 2026.
 
 **Goal:** Use Shred against Slowking, and keep Pokémon ex off your Bench.
 
@@ -36,7 +36,7 @@ What Slowking can copy, if the list has the card (**Card**):
 
 ## Cards to change
 
-- Judge shuffles their deck too, so it should ruin a prepared top card. But lists with Judge did 22 points (±21) worse here, so don't count on it. (**Tournament**)
+- Judge shuffles their deck too, so it should ruin a prepared top card. But lists with Judge did 20 points (±20) worse here, so don't count on it. (**Tournament**)
 - A second Team Rocket's Watchtower also replaces Academy at Night and stops Mega Kangaskhan ex from drawing. (**Idea**)
 
 The list and the helpers are explained in the [deck guide](README.md), and the marks in the [introduction](../README.md).

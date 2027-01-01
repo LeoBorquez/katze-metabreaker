@@ -2,7 +2,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { compare } from '@/lib/compare';
-import { getDeck, getHowToWin, getJapan, getSavedList, getSite, savedListIds } from '@/lib/data';
+import {
+  getCards,
+  getDeck,
+  getHowToWin,
+  getJapan,
+  getSavedList,
+  getSite,
+  savedListIds,
+} from '@/lib/data';
 import { listText, verdict } from '@/lib/format';
 import { deckGuide, guideDecks, GUIDES, guideLink, matchupGuide, writtenFor } from '@/lib/guides';
 import { LABEL, layout, WIDE, WIDTH } from '@/lib/layout';
@@ -146,16 +154,16 @@ describe('guides', () => {
     }
   });
 
-  it.each(guideDecks())('%s shows the same 60 cards as pictures and as text', (id) => {
-    const source = fs.readFileSync(path.join(GUIDES, id, 'README.md'), 'utf8');
-    const marker = /^<!-- cards: (\S+) -->$/m.exec(source);
-    if (!marker) return;
-    const table = parse(source.replace(marker[0], '')).find((b) => b.kind === 'table');
-    const written = (table as Extract<Block, { kind: 'table' }>).rows
-      .flat()
-      .flatMap((cell) => /^(\d+) (.+?)(?: \(ACE SPEC\))?$/.exec(cell)?.slice(1).join(' ') ?? []);
-    const saved = getSavedList(marker[1]!)!.cards.map((c) => `${c.count} ${c.name}`);
-    expect(written.sort()).toEqual(saved.sort());
+  it.each(guideDecks())('%s has 60 cards that the site knows', (id) => {
+    const block = deckGuide(id)!.blocks.find((b) => b.kind === 'cards');
+    const { cards } = block as Extract<Block, { kind: 'cards' }>;
+    const known = getCards().map((c) => c.name);
+    expect(cards.reduce((n, c) => n + c.count, 0)).toBe(60);
+    for (const c of cards) expect(known).toContain(c.name);
+    const names = (list: { count: number; name: string }[]) =>
+      list.map((c) => `${c.count} ${c.name}`).sort();
+    const saved = getSavedList(id);
+    if (saved) expect(names(cards)).toEqual(names(saved.cards));
   });
 
   it('turns links between files into links between pages', () => {

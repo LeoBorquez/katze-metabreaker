@@ -1,6 +1,6 @@
 # N's Zoroark ex against Festival Lead
 
-**Very hard.** Zoroark won 33% (±13) of 48 tournament matches from December 10 to 28, 2026.
+**Very hard.** Zoroark won 33% (±12) of 63 tournament matches from December 10 to 30, 2026.
 
 **Goal:** You can't win a fair race. Take away their Stadium, make them take seven Prize cards, and hope for a slow start.
 
@@ -40,8 +40,8 @@ Dipplin attacks twice each turn while Festival Grounds is in play. With a full B
 ## Cards to change
 
 - **A second N's Castle** instead of Black Belt's Training is the cheapest change: one more Stadium. (**Idea**)
-- A Pokémon that gives one Prize card and isn't weak to Grass is a good attacker here, such as Yveltal. Lists with it did 8 points (±27) better, which tells us nothing yet. (**Tournament**)
-- Moltres doesn't fix this matchup. It does only 40 to these Pokémon, because they are not Pokémon ex. Lists with it lost all 3 matches.
+- A Pokémon that gives one Prize card and isn't weak to Grass is a good attacker here, such as Yveltal. Lists with it did 12 points (±23) better, which tells us nothing yet. (**Tournament**)
+- Moltres doesn't fix this matchup. It does only 40 to these Pokémon, because they are not Pokémon ex. Lists with it lost all 4 matches.
 - In a best-of-one event, accept that you lose about two of three. Don't weaken your deck against everything else for it.
 
 The list and the helpers are explained in the [deck guide](README.md), and the marks in the [introduction](../README.md).

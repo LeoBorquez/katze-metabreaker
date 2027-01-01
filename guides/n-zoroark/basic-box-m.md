@@ -1,6 +1,6 @@
 # N's Zoroark ex against Basic Box
 
-**Even.** Zoroark won 54% (±8) of 163 tournament matches from December 10 to 28, 2026.
+**Even.** Zoroark won 53% (±7) of 185 tournament matches from December 10 to 30, 2026.
 
 **Goal:** Win with three Knock Outs of Pokémon ex that give 2 Prize cards each.
 
@@ -34,7 +34,7 @@ A box of Basic Pokémon ex. Mega Kangaskhan ex draws cards and attacks for 200 o
 
 ## Cards to change
 
-- A second Team Rocket's Watchtower instead of N's Castle. Lists with at least one did 12 points (±17) better here, so this is not proven. (**Tournament**)
+- A second Team Rocket's Watchtower instead of N's Castle. Lists with at least one did 15 points (±16) better here, so this is not proven. (**Tournament**)
 
 The list and the helpers are explained in the [deck guide](README.md), and the marks in the [introduction](../README.md).
 

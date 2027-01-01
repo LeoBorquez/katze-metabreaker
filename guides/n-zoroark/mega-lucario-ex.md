@@ -1,6 +1,6 @@
 # N's Zoroark ex against Mega Lucario
 
-**Hard.** Zoroark won 38% (±13) of 52 tournament matches from December 10 to 28, 2026.
+**Very hard.** Zoroark won 36% (±12) of 59 tournament matches from December 10 to 30, 2026.
 
 **Goal:** Two attacks for each Mega Lucario ex, and few Pokémon ex on your side.
 
@@ -35,9 +35,9 @@ The same Mega Lucario ex as in [Lucario Hariyama](lucario-hariyama.md), with Dud
 
 ## Cards to change
 
-- A second N's Castle: lists with two did 26 points (±26) better here. (**Tournament**)
-- Judge: lists with two did 29 points (±23) worse. Their Lunatone and Dudunsparce draw new cards quickly. (**Tournament**)
-- These numbers come from 52 matches, so each of them can be luck.
+- A second N's Castle: lists with two did 25 points (±25) better here. (**Tournament**)
+- Judge: lists with two did 27 points (±22) worse. Their Lunatone and Dudunsparce draw new cards quickly. (**Tournament**)
+- These numbers come from 59 matches, so each of them can be luck.
 
 The list and the helpers are explained in the [deck guide](README.md), and the marks in the [introduction](../README.md).
 

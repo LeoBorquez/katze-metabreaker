@@ -1,6 +1,6 @@
 # N's Zoroark ex against Rocket's Honchkrow
 
-**Even.** Zoroark won 58% (±11) of 71 tournament matches from December 10 to 28, 2026.
+**Even.** Zoroark won 55% (±11) of 82 tournament matches from December 10 to 30, 2026.
 
 **Goal:** They need five Supporters in hand for one big attack. Take the hand away and Knock Out the birds.
 
@@ -33,7 +33,7 @@ A deck of almost only Team Rocket's Supporters. Rocket Feathers does 60 for each
 
 ## Cards to change
 
-- Gravity Mountain and Team Rocket's Watchtower do almost nothing here. Lists with Gravity Mountain did 26 points (±21) worse. (**Tournament**)
+- Gravity Mountain and Team Rocket's Watchtower do almost nothing here. Lists with Gravity Mountain did 24 points (±20) worse. (**Tournament**)
 - Black Belt's Training has no target: there are no Pokémon ex. Discard it with Trade. (**Card**)
 
 The list and the helpers are explained in the [deck guide](README.md), and the marks in the [introduction](../README.md).

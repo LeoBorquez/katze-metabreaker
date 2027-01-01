@@ -1,6 +1,6 @@
 # N's Zoroark ex against Ogerpon Meganium Hydrapple
 
-**Very hard.** Zoroark won 34% (±8) of 128 tournament matches from December 10 to 28, 2026.
+**Very hard.** Zoroark won 37% (±8) of 145 tournament matches from December 10 to 30, 2026.
 
 **Goal:** Race for three Pokémon ex, and use Moltres so that each trade costs you only one Prize card.
 
@@ -34,8 +34,8 @@ Grass Pokémon that hit N's Zoroark ex for double damage. Hydrapple ex does 30 m
 
 ## Cards to change
 
-- Keep Moltres, both Fire Energy and Gravity Mountain. Lists with Moltres won 5 of 9 matches here. (**Tournament**)
-- Team Rocket's Watchtower does little: only Meowth ex is Colorless. Lists with two did 15 points (±17) worse. (**Tournament**)
+- Keep Moltres, both Fire Energy and Gravity Mountain. Lists with Moltres won 6 of 10 matches here. (**Tournament**)
+- Team Rocket's Watchtower does little: only Meowth ex is Colorless. Lists with two did 11 points (±17) worse. (**Tournament**)
 
 The list and the helpers are explained in the [deck guide](README.md), and the marks in the [introduction](../README.md).
 

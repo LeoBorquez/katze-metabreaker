@@ -1,6 +1,6 @@
 # N's Zoroark ex against Mega Excadrill
 
-**Very hard.** Zoroark won 41% (±8) of 145 tournament matches from December 10 to 28, 2026.
+**Very hard.** Zoroark won 41% (±8) of 154 tournament matches from December 10 to 30, 2026.
 
 **Goal:** Win before the second Mega Excadrill ex is ready. Use Moltres for double damage.
 
