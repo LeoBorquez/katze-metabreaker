@@ -21,13 +21,21 @@ export default function HomePage() {
   return (
     <div className="split home">
       <div className="stay">
-        <div className="intro">
+        <div className="hero">
           <h1>{top.name} is the deck to beat</h1>
           <p className="lead">
             {pct(top.share, 1)} of players bring it, more than any other deck, and it wins{' '}
             {pct(top.win, 1)} of its matches.
             {threats.length > 0 &&
               ` ${joinNames(threats.map((t) => t.name))} beat${threats.length === 1 ? 's' : ''} it.`}
+          </p>
+          <p className="actions">
+            <Link href="/playbook/" className="action main">
+              Open the playbook
+            </Link>
+            <Link href={`/playbook/${top.id}/`} className="action">
+              See the best {top.name} lists
+            </Link>
           </p>
         </div>
         <MetaExplorer decks={decks} />

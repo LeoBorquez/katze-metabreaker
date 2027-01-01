@@ -7,7 +7,17 @@ import { JapanLists } from '@/components/JapanLists';
 import { MatchupMap, MatchupRows } from '@/components/MatchupMap';
 import { DeckLink, Sprite } from '@/components/Sprite';
 import { getDeck, getSavedList, getSite } from '@/lib/data';
-import { byKind, cardUrl, joinNames, longDate, many, pct, signed, vsUrl } from '@/lib/format';
+import {
+  bookUrl,
+  byKind,
+  cardUrl,
+  joinNames,
+  longDate,
+  many,
+  pct,
+  signed,
+  vsUrl,
+} from '@/lib/format';
 import type { Tech } from '@/lib/types';
 
 type Props = { params: { id: string } };
@@ -73,6 +83,11 @@ export default function DeckPage({ params }: Props) {
             Wins {pct(deck.win, 1)} of {deck.n.toLocaleString('en-US')} matches.{' '}
             {pct(deck.share, 1)} of players bring it.
             {deck.weak && ` Most of its Pokémon are weak to ${deck.weak}.`}
+          </p>
+          <p className="actions">
+            <Link href={bookUrl(deck.id)} className="action main">
+              Open its playbook
+            </Link>
           </p>
         </div>
         <div className="card-frame">

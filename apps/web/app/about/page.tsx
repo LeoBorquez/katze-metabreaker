@@ -62,6 +62,16 @@ export default function AboutPage() {
           </p>
         </div>
         <div>
+          <h2>How the playbook guides are made</h2>
+          <p>
+            They are written for each deck and matchup from card texts, tournament results and, for
+            N&apos;s Zoroark against Dragapult, thousands of games between two bots. A small mark
+            after a sentence says which of these it is from. A guide stays a first draft until a
+            player has checked it. Decks without a written guide still get their best lists and a
+            route for each matchup.
+          </p>
+        </div>
+        <div>
           <h2>Known gaps</h2>
           <p>
             Different cards with the same name are counted as one card. Decks are named by

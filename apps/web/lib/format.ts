@@ -31,6 +31,11 @@ export const cardUrl = (ref: string) => `https://limitlesstcg.com/cards/${ref}`;
 export const cardImage = (ref: string) =>
   `${process.env.BASE_PATH ?? ''}/pictures/${ref.replace('/', '-')}.png`;
 
+/** A deck's part of the playbook. It opens with its best lists. */
+export const bookUrl = (id: string) => `/playbook/${id}/`;
+export const playUrl = (id: string) => `/playbook/${id}/how-to-play/`;
+export const allMatchupsUrl = (id: string) => `/playbook/${id}/matchups/`;
+
 /** The page on how one deck beats another. */
 export const vsUrl = (id: string, opp: string) => `/decks/${id}/vs/${opp}/`;
 

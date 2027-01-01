@@ -1,8 +1,12 @@
 # N's Zoroark ex: deck guide
 
-N's Zoroark ex copies the attacks of N's Zekrom on your Bench, so two Darkness Energy pay for 250 damage. It won 48.6% (±2) of 2,525 matches, so it is an average deck with some clearly good and some clearly bad matchups.
+N's Zoroark ex copies the attacks of N's Zekrom on your Bench, so two Darkness Energy pay for 250 damage.
+
+It won 48.6% (±2) of 2,525 matches from December 10 to 28, 2026, so it is an average deck with some clearly good and some clearly bad matchups.
 
 ## The best 60 cards against the whole field
+
+<!-- cards: n-zoroark -->
 
 | Pokémon          | Trainers                   | Energy            |
 | ---------------- | -------------------------- | ----------------- |

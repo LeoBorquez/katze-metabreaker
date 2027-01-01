@@ -1,11 +1,13 @@
 import '../styles/globals.css';
 import type { Metadata } from 'next';
-import { Cabin, Jersey_10 } from 'next/font/google';
+import { Jersey_10 } from 'next/font/google';
+import localFont from 'next/font/local';
 import Link from 'next/link';
+import { MainNav } from '@/components/MainNav';
 import { getSite } from '@/lib/data';
 import { longDate } from '@/lib/format';
 
-const cabin = Cabin({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], variable: '--font-cabin' });
+const geist = localFont({ src: '../fonts/Geist-Variable.woff2', variable: '--font-geist' });
 const jersey = Jersey_10({
   weight: '400',
   subsets: ['latin', 'latin-ext'],
@@ -14,12 +16,12 @@ const jersey = Jersey_10({
 
 export const metadata: Metadata = {
   title: { default: 'Katze Metabreaker', template: '%s | Katze Metabreaker' },
-  description: 'Pokémon TCG meta decks, their matchups, and which cards improve them.',
+  description: 'Pokémon TCG meta decks, guides to play them, and a plan for every matchup.',
 };
 
 /** The matchup court in miniature. Same drawing as app/icon.svg. */
 const Mark = () => (
-  <svg viewBox="0 0 16 16" className="h-8 w-8" shapeRendering="crispEdges" aria-hidden="true">
+  <svg viewBox="0 0 16 16" className="h-7 w-7" shapeRendering="crispEdges" aria-hidden="true">
     <path fill="var(--frame)" d="M1 0h14v1h1v14h-1v1H1v-1H0V1h1z" />
     <path fill="var(--bad)" d="M2 2h6v12H2z" />
     <path fill="var(--good)" d="M8 2h6v12H8z" />
@@ -31,33 +33,30 @@ const Mark = () => (
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const site = getSite();
   return (
-    <html lang="en" className={`${cabin.variable} ${jersey.variable}`}>
+    <html lang="en" className={`${geist.variable} ${jersey.variable}`}>
       <body>
-        <header className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 pt-5">
-          <Link href="/" className="site-name">
-            <Mark />
-            Katze Metabreaker
-          </Link>
-          <nav className="flex flex-wrap gap-x-6 gap-y-1">
-            <Link href="/">Decks</Link>
-            <Link href="/matchups/">Matchups</Link>
-            <Link href="/how-to-win/">How to win</Link>
-            <Link href="/japan/">Japan</Link>
-            <Link href="/cards/">Cards</Link>
-            <Link href="/about/">How it works</Link>
-          </nav>
+        <header className="bar">
+          <div className="wrap">
+            <Link href="/" className="site-name">
+              <Mark />
+              Katze Metabreaker
+            </Link>
+            <MainNav />
+          </div>
         </header>
         <main className="wrap pb-20 pt-8 sm:pt-12">{children}</main>
-        <footer className="wrap border-t border-line py-8 text-sm text-quiet">
-          <p>
-            {site.matches.toLocaleString('en-US')} matches from {site.events} online tournaments,{' '}
-            {longDate(site.first)} to {longDate(site.last)}. Data from{' '}
-            <a href="https://play.limitlesstcg.com">Limitless</a>, which also provides the deck
-            icons and card pictures.
-          </p>
-          <p className="mt-1">
-            Fan project. Not affiliated with Nintendo, The Pokémon Company or Limitless.
-          </p>
+        <footer className="border-t border-line py-10 text-sm text-quiet">
+          <div className="wrap">
+            <p>
+              {site.matches.toLocaleString('en-US')} matches from {site.events} online tournaments,{' '}
+              {longDate(site.first)} to {longDate(site.last)}. Data from{' '}
+              <a href="https://play.limitlesstcg.com">Limitless</a>, which also provides the deck
+              icons and card pictures.
+            </p>
+            <p className="mt-1">
+              Fan project. Not affiliated with Nintendo, The Pokémon Company or Limitless.
+            </p>
+          </div>
         </footer>
       </body>
     </html>

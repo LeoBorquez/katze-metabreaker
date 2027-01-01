@@ -25,7 +25,8 @@ Limitless API ──► graph/events/*.json.gz ──► graph/meta.db ──►
   the Japan page and the Japanese lists on deck pages, never a win rate.
 - `graph/config.json`: time window, smallest tournament, `format_start`, and the City League dates in `japan`.
 - `content/lists/`: decklists kept by hand. Name the file after the deck's id and it shows up on that deck's page.
-- `guides/`: player guides, one folder for each deck and one file for each matchup.
+- `guides/`: the text of the playbook pages, one folder for each deck and one file for each matchup. Edit the Markdown and
+  the site follows. Change `Status: first draft` when a player has checked a guide.
 - `apps/web/`: Next.js static site.
 
 ## Run it locally

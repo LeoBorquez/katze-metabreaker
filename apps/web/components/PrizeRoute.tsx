@@ -8,7 +8,7 @@ export function PrizeRoute({ me, foe, data }: { me: string; foe: string; data: H
   const { route, refs } = data;
   if (!route) {
     return (
-      <section>
+      <section id="route">
         <h2>The route to 6 Prizes</h2>
         <p className="note">
           The usual {me} attackers have no clear way to take 6 Prize cards from {foe} going by the
@@ -19,7 +19,7 @@ export function PrizeRoute({ me, foe, data }: { me: string; foe: string; data: H
   }
   let taken = 0;
   return (
-    <section>
+    <section id="route">
       <h2>The route to 6 Prizes</h2>
       <p className="note">
         The fewest attacks that win the game: {route.attacks}. It is a plan to aim for, not a

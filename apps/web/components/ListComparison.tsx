@@ -3,7 +3,7 @@ import { cardImage, cardUrl } from '@/lib/format';
 import type { ListCard } from '@/lib/types';
 import { Fold } from './Fold';
 
-type Props = { lists: { label: string; cards: ListCard[] }[] };
+export type Labeled = { label: string; cards: ListCard[] };
 
 const size = (cards: ListCard[]) => cards.reduce((n, c) => n + c.count, 0);
 
@@ -29,11 +29,11 @@ export function CardPictures({ cards, added }: { cards: ExtraCard[]; added?: boo
 }
 
 /** What the lists share once, then only the cards each one plays on top of that. */
-export function ListComparison({ lists }: Props) {
+export function Differences({ lists }: { lists: Labeled[] }) {
   const { base, extras } = compare(lists.map((l) => l.cards));
   const shared = size(base);
   return (
-    <Fold id="compare" title="What makes each different" hint={`${60 - shared} of 60 cards`}>
+    <>
       <p className="note">
         All {lists.length} lists share the same {shared} cards. Below are only the other{' '}
         {60 - shared} cards of each.
@@ -48,6 +48,15 @@ export function ListComparison({ lists }: Props) {
         <summary className="font-bold">Show the {shared} cards they share</summary>
         <CardPictures cards={base} />
       </details>
+    </>
+  );
+}
+
+export function ListComparison({ lists }: { lists: Labeled[] }) {
+  const shared = size(compare(lists.map((l) => l.cards)).base);
+  return (
+    <Fold id="compare" title="What makes each different" hint={`${60 - shared} of 60 cards`}>
+      <Differences lists={lists} />
     </Fold>
   );
 }

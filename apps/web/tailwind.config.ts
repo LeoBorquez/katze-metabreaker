@@ -6,8 +6,8 @@ const config: Config = {
     extend: {
       colors: { quiet: 'var(--quiet)', line: 'var(--line)' },
       fontFamily: {
-        sans: ['var(--font-cabin)', 'Gill Sans', 'sans-serif'],
-        display: ['var(--font-jersey)', 'var(--font-cabin)', 'sans-serif'],
+        sans: ['var(--font-geist)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-jersey)', 'var(--font-geist)', 'sans-serif'],
       },
     },
   },

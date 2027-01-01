@@ -66,7 +66,7 @@ export function CardNetwork({ me, foe, data }: Props) {
 
   return (
     <div className="versus">
-      <section>
+      <section id="connect">
         <h2>How the cards connect</h2>
         <p className="note">Pick a card to see only its links.</p>
         <div className="mt-6 flex justify-between gap-4 font-display text-3xl leading-none">
@@ -115,7 +115,7 @@ export function CardNetwork({ me, foe, data }: Props) {
       </section>
 
       <div className="grid gap-x-12 gap-y-14 min-[900px]:grid-cols-2 min-[1600px]:grid-cols-1 min-[2400px]:grid-cols-2">
-        <section>
+        <section id="helps">
           <h2>What helps you</h2>
           {data.help.length > 0 ? (
             list(data.help, 'left')
@@ -125,7 +125,7 @@ export function CardNetwork({ me, foe, data }: Props) {
             </p>
           )}
         </section>
-        <section>
+        <section id="watch">
           <h2>What to watch for</h2>
           {data.risk.length > 0 ? (
             list(data.risk, 'right')
@@ -136,7 +136,7 @@ export function CardNetwork({ me, foe, data }: Props) {
           )}
         </section>
         {data.ideas.length > 0 && (
-          <section>
+          <section id="add">
             <h2>Cards you could add</h2>
             {list(data.ideas, 'left')}
           </section>

@@ -52,7 +52,7 @@ export function layout(
       const scale = scaleOf(m.share);
       const size = arrange(m.id);
       const up = size.h * scale;
-      const w = Math.max(m.name.length * 7, size.w * scale, 48) + 6;
+      const w = Math.max(m.name.length * 7.4, size.w * scale, 48) + 6;
       const x = Math.max(w / 2, Math.min(width - w / 2, width * along(m.win)));
       let y = 0;
       for (let k = 0; k < 1600; k++) {

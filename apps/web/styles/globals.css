@@ -2,39 +2,30 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Yellow is the border of a classic Pokémon card. It frames the matchup map and nothing else.
+/* Near-black with hairlines, so that the sprites and the card pictures carry the color.
    Blue and red only ever mean winning and losing. Violet, halfway between them, means even. */
 :root {
-  color-scheme: light;
-  --ground: #ece8f7;
-  --panel: #fbfaff;
-  --cell: #fbfaff;
-  --court: #d9d1f0;
-  --chalk: #ffffff;
-  --ink: #211838;
-  --quiet: #5f5579;
-  --line: #d0c8e4;
-  --frame: #ffd23f;
-  --good: #1f74d8;
-  --bad: #da3448;
-  --even: #8069c4;
+  color-scheme: dark;
+  --ground: #08090a;
+  --panel: #101113;
+  --cell: #191a1d;
+  --court: #17171c;
+  --chalk: #62626e;
+  --ink: #f7f8f8;
+  --soft: #c9ccd2;
+  --quiet: #8f949e;
+  --line: #ffffff17;
+  --edge: #ffffff26;
+  --frame: #f5c73a;
+  --good: #4a9bff;
+  --bad: #ff6472;
+  --even: #a58fe6;
+  /* The height of the site's header. On a phone the menu is its second row. */
+  --bar: 4rem;
 }
-
-@media (prefers-color-scheme: dark) {
+@media (max-width: 767.98px) {
   :root {
-    color-scheme: dark;
-    --ground: #1a1429;
-    --panel: #241c38;
-    --cell: #2c2344;
-    --court: #372b57;
-    --chalk: #8f7fbd;
-    --ink: #f4f0fc;
-    --quiet: #b3a8cc;
-    --line: #40355e;
-    --frame: #f5c73a;
-    --good: #4a9bff;
-    --bad: #ff6472;
-    --even: #a58fe6;
+    --bar: 5.25rem;
   }
 }
 
@@ -46,54 +37,57 @@
     }
   }
   body {
-    @apply font-sans text-[1.0625rem] leading-relaxed;
+    @apply font-sans text-base leading-relaxed antialiased;
     background: var(--ground);
     color: var(--ink);
   }
   h1 {
-    @apply font-display font-normal;
-    font-size: clamp(3.25rem, 8vw, 6.5rem);
-    line-height: 0.82;
+    @apply font-semibold;
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+    letter-spacing: -0.04em;
+    line-height: 1.04;
     text-wrap: balance;
   }
   h2 {
-    @apply font-display text-4xl font-normal leading-none sm:text-5xl;
+    @apply text-2xl font-semibold leading-tight tracking-tight sm:text-[1.75rem];
   }
   h3 {
-    @apply text-lg font-bold;
+    @apply text-lg font-semibold;
   }
   h4 {
-    @apply font-bold;
+    @apply font-semibold;
   }
   a {
     text-decoration: underline;
-    text-decoration-color: var(--even);
+    text-decoration-color: var(--chalk);
     text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
+    text-underline-offset: 4px;
   }
   a:hover {
     text-decoration-color: currentColor;
-    text-decoration-thickness: 2px;
   }
   :focus-visible {
-    outline: 3px solid var(--good);
+    outline: 2px solid var(--good);
     outline-offset: 2px;
   }
   select,
   input,
   button {
-    @apply rounded-md px-3 py-2;
+    @apply rounded-lg px-3 py-2 text-sm;
     background: var(--panel);
     color: var(--ink);
-    border: 1px solid var(--even);
+    border: 1px solid var(--edge);
     max-width: 100%;
     min-width: 0;
   }
+  input::placeholder {
+    color: var(--quiet);
+  }
   button {
-    @apply font-semibold;
+    @apply font-medium;
   }
   button:hover {
-    border-color: var(--ink);
+    background: var(--cell);
   }
 }
 
@@ -136,20 +130,69 @@
     /* Stays in view while the longer column scrolls. */
     .split > .stay {
       position: sticky;
-      top: 1.5rem;
+      top: calc(var(--bar) + 1.5rem);
     }
   }
-  .site-name {
-    @apply flex items-center gap-3 font-display text-3xl leading-none no-underline;
+  /* Anchors stop below the bar. */
+  [id] {
+    scroll-margin-top: calc(var(--bar) + 1.5rem);
   }
-  nav a {
-    @apply no-underline hover:underline;
+  .bar {
+    @apply sticky top-0 z-40 border-b border-line;
+    background: color-mix(in srgb, var(--ground) 88%, transparent);
+    backdrop-filter: blur(12px);
+  }
+  .bar .wrap {
+    @apply flex flex-wrap items-center gap-x-9 gap-y-1 py-2;
+    min-height: var(--bar);
+  }
+  .site-name {
+    @apply flex items-center gap-2.5 font-display text-[1.75rem] leading-none no-underline;
+  }
+  .bar nav {
+    @apply flex gap-x-6 overflow-x-auto text-sm max-md:w-full;
+    scrollbar-width: none;
+  }
+  .bar nav a {
+    @apply whitespace-nowrap py-2 no-underline;
+    color: var(--quiet);
+  }
+  .bar nav :is(a:hover, a[aria-current]) {
+    color: var(--ink);
+  }
+  .hero {
+    @apply mx-auto mb-12 flex max-w-4xl flex-col items-center gap-5 pt-6 text-center sm:pt-10;
+  }
+  .hero .lead {
+    text-wrap: balance;
+  }
+  .actions {
+    @apply flex flex-wrap gap-3;
+  }
+  .hero .actions {
+    @apply justify-center;
+  }
+  .action {
+    @apply rounded-lg px-5 py-2.5 text-sm font-medium no-underline;
+    border: 1px solid var(--edge);
+  }
+  .action:hover {
+    background: var(--cell);
+  }
+  .action.main {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--ground);
+  }
+  .action.main:hover {
+    background: var(--soft);
   }
   main section {
     @apply mt-20;
   }
   .lead {
-    @apply max-w-[48ch] text-xl leading-normal;
+    @apply max-w-[56ch] text-lg leading-relaxed;
+    color: var(--quiet);
   }
   .intro {
     @apply mb-8 flex flex-col gap-5;
@@ -171,7 +214,7 @@
   main .card-frame {
     @apply mt-0 overflow-hidden rounded-2xl;
     background: var(--panel);
-    border: clamp(6px, 1vw, 0.625rem) solid var(--frame);
+    border: 1px solid var(--edge);
   }
   .scroll {
     @apply relative overflow-x-auto;
@@ -209,7 +252,7 @@
     font-variant-numeric: tabular-nums;
   }
   .data th {
-    @apply whitespace-nowrap py-2 pr-3 text-left sm:pr-5 align-bottom text-sm font-semibold;
+    @apply whitespace-nowrap py-2 pr-3 text-left sm:pr-5 align-bottom text-sm font-medium;
     color: var(--quiet);
   }
   .data td {
@@ -298,15 +341,15 @@
     @apply w-auto;
   }
   .saved {
-    @apply flex items-center gap-5 rounded-lg px-5 py-4 no-underline;
+    @apply flex items-center gap-5 rounded-xl px-5 py-4 no-underline;
     background: var(--panel);
     border: 1px solid var(--line);
   }
   .saved:hover {
-    border-color: var(--ink);
+    background: var(--cell);
   }
   .saved strong {
-    @apply block font-display text-3xl font-normal leading-none;
+    @apply block text-lg font-semibold;
   }
 
   .roster {
@@ -322,8 +365,8 @@
     background: var(--cell);
   }
   .roster button[aria-pressed='true'] {
-    background: var(--court);
-    border-color: var(--ink);
+    background: var(--cell);
+    border-color: var(--edge);
   }
 
   .court {
@@ -331,10 +374,10 @@
     height: var(--tall);
     background: linear-gradient(
       90deg,
-      color-mix(in oklab, var(--bad) 42%, var(--court)),
+      color-mix(in oklab, var(--bad) 30%, var(--court)),
       var(--court) 43%,
       var(--court) 57%,
-      color-mix(in oklab, var(--good) 42%, var(--court))
+      color-mix(in oklab, var(--good) 30%, var(--court))
     );
     transition: height 0.6s cubic-bezier(0.3, 0.8, 0.3, 1);
   }
@@ -407,7 +450,7 @@
     background: none;
   }
   .stand .name {
-    @apply mt-0.5 whitespace-nowrap text-sm font-semibold leading-none;
+    @apply mt-0.5 whitespace-nowrap text-[0.8125rem] font-medium leading-none;
   }
   .stand .rate {
     @apply font-display text-[1.375rem] leading-[0.85];
@@ -470,7 +513,7 @@
     @apply cursor-pointer py-3;
   }
   h1.long {
-    font-size: clamp(2.75rem, 5.5vw, 5rem);
+    font-size: clamp(2.25rem, 4.5vw, 3.75rem);
     max-width: 22ch;
   }
   .rate-chip {
@@ -602,7 +645,7 @@
   }
   .network button {
     @apply w-full px-3 py-1.5 text-left leading-tight max-sm:px-2 max-sm:text-sm;
-    border-color: var(--line);
+    border-color: var(--edge);
     transition: opacity 0.2s;
   }
   .network button.idea {
@@ -650,7 +693,7 @@
     display: none;
   }
   .fold > details > summary::before {
-    @apply absolute left-0 font-display text-4xl leading-none sm:text-5xl;
+    @apply absolute left-0 text-2xl leading-tight sm:text-[1.75rem];
     color: var(--quiet);
     content: '+';
   }
@@ -659,7 +702,7 @@
   }
   .fold > details > summary:hover h2 {
     text-decoration: underline;
-    text-decoration-thickness: 3px;
+    text-decoration-thickness: 1px;
     text-underline-offset: 6px;
   }
   .reference {
@@ -734,9 +777,307 @@
       min-width: 2.5rem;
     }
     .matrix thead {
-      @apply sticky top-0 z-10;
+      @apply sticky z-10;
+      top: var(--bar);
       background: var(--ground);
     }
+  }
+}
+
+@layer components {
+  /* The playbook: tree, page, headings. It uses the whole window. */
+  main:has(> .book) {
+    @apply max-w-none p-0;
+  }
+  .book > article {
+    @apply min-w-0 px-4 pb-24 pt-8 sm:px-8 lg:px-12;
+  }
+  @media (min-width: 1024px) {
+    .book {
+      display: grid;
+      grid-template-columns: 21rem minmax(0, 1fr);
+    }
+  }
+  @media (min-width: 1280px) {
+    .book {
+      grid-template-columns: 21rem minmax(0, 1fr) 15rem;
+    }
+  }
+  .page-title {
+    @apply mt-3;
+    font-size: clamp(1.875rem, 3vw, 2.5rem);
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+  }
+  .book .lead {
+    @apply mt-4 max-w-[62ch];
+  }
+  .book section {
+    @apply mt-12;
+  }
+
+  .tree {
+    @apply border-line max-lg:border-b max-lg:p-4 lg:border-r;
+  }
+  .tree-button {
+    @apply w-full text-left lg:hidden;
+  }
+  .tree-body {
+    @apply relative text-sm max-lg:mt-4;
+  }
+  .tree:not([data-open='true']) .tree-body {
+    @apply max-lg:hidden;
+  }
+  @media (min-width: 1024px) {
+    .tree-body {
+      @apply sticky overflow-y-auto py-6 pl-5 pr-3;
+      top: var(--bar);
+      height: calc(100vh - var(--bar));
+      scrollbar-width: thin;
+      scrollbar-color: var(--edge) transparent;
+    }
+  }
+  .tree .back {
+    @apply no-underline hover:underline;
+    color: var(--quiet);
+  }
+  .tree .root {
+    @apply mt-4 flex items-center gap-3 text-base font-semibold;
+  }
+  /* Every entry hangs on the line of the one it belongs to. */
+  .tree ul {
+    @apply ml-3;
+  }
+  .tree li {
+    @apply relative pl-5;
+  }
+  .tree li::before {
+    @apply absolute left-0 top-0 h-[1.125rem] w-3.5 rounded-bl-md;
+    border: solid var(--edge);
+    border-width: 0 0 1px 1px;
+    content: '';
+  }
+  .tree li:not(:last-child)::after {
+    @apply absolute bottom-0 left-0 top-0;
+    border-left: 1px solid var(--edge);
+    content: '';
+  }
+  .tree li > a,
+  .tree .missing {
+    @apply flex min-h-[2.25rem] items-center gap-2 rounded-lg px-2.5 py-1 leading-tight no-underline;
+    color: var(--soft);
+  }
+  .tree .missing {
+    color: var(--quiet);
+  }
+  .tree li > a:hover {
+    color: var(--ink);
+    background: var(--panel);
+  }
+  .tree li > a[aria-current] {
+    background: #ffffff1a;
+    color: var(--ink);
+  }
+  .tree li ul {
+    @apply ml-1;
+  }
+  .tree li li {
+    @apply pl-3;
+  }
+  .tree li li::before {
+    @apply h-5 w-2.5;
+  }
+  .tree li li > a {
+    @apply gap-1.5 pl-0.5 pr-2;
+  }
+  .tree .grow {
+    @apply min-w-0;
+  }
+  .tree .slot {
+    @apply h-8 w-[4.25rem];
+  }
+  .tree .win {
+    @apply font-display text-xl leading-none;
+    color: var(--c);
+  }
+  .tree .find {
+    @apply relative z-10 my-2;
+  }
+  .tree .find input {
+    @apply w-full;
+  }
+  .tree .group {
+    @apply px-2.5 pb-1 pt-3;
+    color: var(--quiet);
+  }
+
+  .on-this-page {
+    @apply sticky hidden self-start py-10 pr-6 text-sm xl:block;
+    top: var(--bar);
+  }
+  .on-this-page p {
+    @apply font-medium;
+  }
+  .on-this-page ul {
+    @apply mt-3;
+    border-left: 1px solid var(--line);
+  }
+  .on-this-page a {
+    @apply -ml-px block py-1.5 pl-4 leading-snug no-underline;
+    border-left: 1px solid transparent;
+    color: var(--quiet);
+  }
+  .on-this-page a:hover,
+  .on-this-page a[aria-current] {
+    color: var(--ink);
+  }
+  .on-this-page a[aria-current] {
+    border-color: var(--ink);
+  }
+
+  .guide {
+    color: var(--soft);
+  }
+  .guide :is(h2, h3, h4, strong) {
+    color: var(--ink);
+  }
+  .guide h2 {
+    @apply mb-4 mt-14;
+  }
+  .guide > :is(p, ul, ol) {
+    @apply my-4 max-w-[72ch];
+  }
+  .guide > :is(ul, ol) {
+    @apply space-y-2.5 pl-6;
+  }
+  .guide > ul {
+    @apply list-disc;
+  }
+  .guide > ol {
+    @apply list-decimal;
+  }
+  .guide li::marker {
+    color: var(--quiet);
+  }
+  .guide .data {
+    @apply my-5;
+  }
+  .guide .data:has(th:nth-child(4)) {
+    min-width: 40rem;
+  }
+  .guide .data td {
+    @apply align-top;
+  }
+  .mark {
+    @apply mx-0.5 inline-block whitespace-nowrap rounded-md px-1.5 text-xs font-medium leading-5;
+    background: var(--cell);
+    border: 1px solid var(--edge);
+    color: var(--soft);
+  }
+  .marks {
+    @apply mt-4 max-w-[72ch] space-y-2;
+    color: var(--soft);
+  }
+  .marks > div {
+    @apply grid gap-3;
+    grid-template-columns: 6rem 1fr;
+  }
+  .draft {
+    @apply mt-6 max-w-[72ch] rounded-xl px-4 py-3 text-sm;
+    background: var(--panel);
+    border: 1px solid var(--edge);
+    color: var(--soft);
+  }
+  .guide .targets td {
+    @apply align-middle;
+  }
+  .target {
+    @apply flex gap-x-4 gap-y-1.5 max-sm:flex-col sm:items-center;
+  }
+  .thumbs {
+    @apply flex shrink-0 gap-1.5;
+  }
+  .thumbs img {
+    @apply w-11 rounded;
+    aspect-ratio: 274 / 381;
+  }
+  .thumbs a:hover img {
+    @apply scale-[1.06];
+  }
+
+  /* The page is a column between two others, so steps and card links stand below each other. */
+  .book .versus {
+    @apply mt-0 block;
+  }
+  .book .route {
+    grid-auto-flow: row;
+  }
+  .book .route li {
+    @apply pl-14 pt-0;
+  }
+  .book .route li:not(:last-child)::after {
+    @apply left-[1.0625rem] right-auto top-9 h-auto w-0.5;
+    bottom: -2rem;
+  }
+
+  .tabs {
+    @apply mt-2 inline-flex max-w-full gap-1 overflow-x-auto rounded-xl p-1;
+    background: var(--panel);
+    border: 1px solid var(--line);
+  }
+  .tabs button {
+    @apply flex items-center gap-2 whitespace-nowrap border-transparent px-4;
+    background: none;
+    color: var(--quiet);
+  }
+  .tabs button:hover {
+    color: var(--ink);
+  }
+  .tabs button[aria-selected='true'] {
+    background: var(--cell);
+    border-color: var(--edge);
+    color: var(--ink);
+  }
+
+  .finder {
+    @apply relative mx-auto w-full max-w-xl;
+  }
+  .finder input {
+    @apply w-full rounded-xl px-5 py-3.5 text-base;
+  }
+  .finder kbd {
+    @apply pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 rounded-md px-2 font-sans text-xs leading-6;
+    border: 1px solid var(--edge);
+    color: var(--quiet);
+  }
+  .finder input:not(:placeholder-shown) + kbd {
+    display: none;
+  }
+  .tiles {
+    @apply mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4;
+  }
+  .tiles a {
+    @apply flex h-full flex-col rounded-2xl p-4 text-sm no-underline sm:p-5;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--quiet);
+  }
+  .tiles a:hover {
+    background: var(--cell);
+    border-color: var(--edge);
+  }
+  .tiles .stage {
+    @apply flex h-28 items-end justify-center pb-3;
+  }
+  .tiles strong {
+    @apply text-base font-semibold;
+    color: var(--ink);
+  }
+  .tiles .has-guide {
+    color: var(--ink);
+  }
+  .tiles a:hover .sprite {
+    animation: hop 0.3s steps(2) 2;
   }
 }
 

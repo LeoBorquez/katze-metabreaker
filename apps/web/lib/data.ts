@@ -14,6 +14,20 @@ function read<T>(file: string): T {
 export const getSite = () => read<Site>(path.join(DATA, 'site.json'));
 export const getJapan = () => read<Japan>(path.join(DATA, 'japan.json'));
 export const getCards = () => read<CardInfo[]>(path.join(DATA, 'cards.json'));
+
+let pictures: Map<string, string> | undefined;
+
+/** The cards that have a picture, by name. */
+export function getPictures(): Map<string, string> {
+  const has = (ref: string) =>
+    fs.existsSync(path.join(process.cwd(), 'public', 'pictures', `${ref.replace('/', '-')}.png`));
+  pictures ??= new Map(
+    getCards()
+      .filter((c) => has(c.ref))
+      .map((c) => [c.name, c.ref]),
+  );
+  return pictures;
+}
 export const getDeck = (id: string) => read<Deck>(path.join(DATA, 'decks', `${id}.json`));
 
 export const getHowToWin = (id: string, opp: string) =>
