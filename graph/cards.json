@@ -491,6 +491,12 @@
   "weakness": "Fire",
   "text": "Decidueye ex - Grass - 320 HP Pokémon - Stage 2 - Evolves from Dartrix Ability: Sniper's Eye If your opponent has exactly 4 cards in their hand, ignore all [ C ] Energy in the costs of attacks used by this Pokémon. GCCC Crushing Arrow 240 Discard an Energy from your opponent's Active Pokémon. Weakness: Fire Resistance: none Retreat: 2"
  },
+ "Deino": {
+  "type": "Darkness",
+  "hp": 70,
+  "weakness": "Grass",
+  "text": "Deino - Darkness - 70 HP Pokémon - Basic D Stomp Off Discard the top card of your opponent's deck. DC Bite 20 Weakness: Grass Resistance: none Retreat: 1"
+ },
  "Deluxe Bomb": {
   "type": null,
   "hp": null,
@@ -1001,6 +1007,12 @@
   "weakness": "Fire",
   "text": "Hydrapple ex - Grass - 330 HP Pokémon - Stage 2 - Evolves from Dipplin Ability: Ripening Charge Once during your turn, you may attach a Basic [ G ] Energy card from your hand to 1 of your Pokémon. If you attached Energy to a Pokémon in this way, heal 30 damage from that Pokémon. CC Syrup Storm 30+ This attack does 30 more damage for each [ G ] Energy attached to all of your Pokémon. Weakness: Fire Resistance: none Retreat: 3"
  },
+ "Hydreigon ex": {
+  "type": "Darkness",
+  "hp": 330,
+  "weakness": "Grass",
+  "text": "Hydreigon ex - Darkness - 330 HP Pokémon - Stage 2 - Evolves from Zweilous Tera As long as this Pokémon is on your Bench, prevent all damage done to this Pokémon by attacks (both yours and your opponent’s) . DC Crashing Headbutt 200 Discard the top 3 cards of your opponent's deck. PDMC Obsidian 130 This attack also does 130 damage to 2 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) Weakness: Grass Resistance: none Retreat: 3"
+ },
  "Igglybuff": {
   "type": "Colorless",
   "hp": 30,
@@ -1199,6 +1211,12 @@
   "weakness": null,
   "text": "Lillie's Pearl Trainer - Tool If the Lillie's Pokémon this card is attached to is Knocked Out by damage from an attack from your opponent's Pokémon, that player takes 1 fewer Prize card."
  },
+ "Lisia's Appeal": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Lisia's Appeal Trainer - Supporter Switch in 1 of your opponent's Benched Basic Pokémon to the Active Spot. If you do, the new Active Pokémon is now Confused."
+ },
  "Litwick": {
   "type": "Psychic",
   "hp": 70,
@@ -1234,6 +1252,12 @@
   "hp": 80,
   "weakness": "Psychic",
   "text": "Makuhita - Fighting - 80 HP Pokémon - Basic F Corkscrew Punch 10 FF Confront 30 Weakness: Psychic Resistance: none Retreat: 2"
+ },
+ "Mamoswine ex": {
+  "type": "Fighting",
+  "hp": 340,
+  "weakness": "Grass",
+  "text": "Mamoswine ex - Fighting - 340 HP Pokémon - Stage 2 - Evolves from Piloswine Ability: Mammoth Hauler Once during your turn, you may search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck. FF Rumbling March 180+ This attack does 40 more damage for each Stage 2 Pokémon on your Bench. Weakness: Grass Resistance: none Retreat: 4"
  },
  "Manectric": {
   "type": "Lightning",
@@ -1619,6 +1643,12 @@
   "weakness": "Lightning",
   "text": "Piplup - Water - 70 HP Pokémon - Basic C Call for Support Search your deck for a Supporter card, reveal it, and put it into your hand. Then, shuffle your deck. CC Tackle 20 Weakness: Lightning Resistance: none Retreat: 1"
  },
+ "Poké Ball": {
+  "type": null,
+  "hp": null,
+  "weakness": null,
+  "text": "Poké Ball Trainer - Item Flip a coin. If heads, search your deck for a Pokémon, reveal it, and put it into your hand. Shuffle your deck afterward."
+ },
  "Poké Pad": {
   "type": null,
   "hp": null,
@@ -1943,6 +1973,12 @@
   "weakness": null,
   "text": "Surfing Beach Trainer - Stadium Once during each player's turn, that player may switch their Active [ W ] Pokémon with 1 of their Benched [ W ] Pokémon."
  },
+ "Swinub": {
+  "type": "Fighting",
+  "hp": 70,
+  "weakness": "Grass",
+  "text": "Swinub - Fighting - 70 HP Pokémon - Basic C Call for Family Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Then, shuffle your deck. F Lunge Out 10 Weakness: Grass Resistance: none Retreat: 2"
+ },
  "Switch": {
   "type": null,
   "hp": null,
@@ -2176,6 +2212,12 @@
   "hp": 40,
   "weakness": "Fighting",
   "text": "Tynamo - Lightning - 40 HP Pokémon - Basic C Hold Still Heal 10 damage from this Pokémon. Weakness: Fighting Resistance: none Retreat: 0"
+ },
+ "Tyrogue": {
+  "type": "Fighting",
+  "hp": 30,
+  "weakness": "Psychic",
+  "text": "Tyrogue - Fighting - 30 HP Pokémon - Basic 0 Pow-Pow Punching 10+ Flip a coin until you get tails. This attack does 30 more damage for each heads. Weakness: Psychic Resistance: none Retreat: 0"
  },
  "Ultra Ball": {
   "type": null,
