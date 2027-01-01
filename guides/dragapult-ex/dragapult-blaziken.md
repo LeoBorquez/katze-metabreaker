@@ -1,7 +1,5 @@
 # Dragapult ex against Dragapult Blaziken
 
-**Even.** Dragapult won 50% (±8) of 146 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Win the race of Phantom Dives: Knock Out Dreepy, Torchic and Drakloak before they evolve.
 
 ## Their deck

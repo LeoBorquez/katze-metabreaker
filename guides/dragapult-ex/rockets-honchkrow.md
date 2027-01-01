@@ -1,7 +1,5 @@
 # Dragapult ex against Rocket's Honchkrow
 
-**Good.** Dragapult won 62% (±9) of 117 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Knock Out Team Rocket's Articuno, then let the counters take the small birds.
 
 ## Their deck
@@ -35,7 +33,7 @@ A deck of almost only Team Rocket's Supporters. Rocket Feathers does 60 for each
 
 ## Cards to change
 
-- This is a good matchup, and no card in our lists is clearly better or worse. Don't change anything for it.
+- No card in our lists is clearly better or worse here. Don't change anything for it. (**Tournament**)
 
 The list and the helpers are explained in the [deck guide](README.md), and the marks in the [introduction](../README.md).
 

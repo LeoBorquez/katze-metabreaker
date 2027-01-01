@@ -2,7 +2,7 @@
 
 N's Zoroark ex copies the attacks of N's Zekrom on your Bench, so two Darkness Energy pay for 250 damage.
 
-It won 47.9% (±2) of 2,844 matches from December 10 to 30, 2026, so it is an average deck with some clearly good and some clearly bad matchups.
+Numbers about cards and lists come from tournaments between December 10 and 30, 2026.
 
 ## The best 60 cards against the whole field
 
@@ -82,29 +82,29 @@ Moltres does 110 to a Pokémon ex, and 220 if it is weak to Fire. It needs one F
 
 ## Matchups
 
-These are the 19 other decks of the top 20, with the most popular one first.
+The site shows the win rate and the rating of each one, and updates them every day.
 
-| Opponent                                                    | Zoroark wins | Matches | Rating    | Goal                                                                                                             |
-| ----------------------------------------------------------- | ------------ | ------- | --------- | ---------------------------------------------------------------------------------------------------------------- |
-| [Dragapult](dragapult-ex.md)                                | 53% (±7)     | 202     | Even      | Knock Out Dragapult ex in one attack, and give no easy Prize cards on your Bench.                                |
-| [Basic Box](basic-box-m.md)                                 | 53% (±7)     | 185     | Even      | Win with three Knock Outs of Pokémon ex that give 2 Prize cards each.                                            |
-| [Mega Excadrill](mega-excadrill-ex.md)                      | 41% (±8)     | 154     | Very hard | Win before the second Mega Excadrill ex is ready. Use Moltres for double damage.                                 |
-| [Slowking](slowking-scr.md)                                 | 51% (±8)     | 143     | Even      | Use Shred against Slowking, and keep Pokémon ex off your Bench.                                                  |
-| [Mega Rayquaza](mega-rayquaza-ex.md)                        | 62% (±9)     | 109     | Good      | Knock Out two Mega Evolution Pokémon ex. That is the whole game in two attacks.                                  |
-| [Ogerpon Meganium Hydrapple](ogerpon-meganium-hydrapple.md) | 37% (±8)     | 145     | Very hard | Race for three Pokémon ex, and use Moltres so that each trade costs you only one Prize card.                     |
-| [Mega Venusaur](mega-venusaur-ex.md)                        | 31% (±9)     | 110     | Very hard | Don't attack Mega Venusaur ex. Take three Knock Outs of 2 Prize cards around it.                                 |
-| [Alakazam Dudunsparce](alakazam-dudunsparce.md)             | 48% (±9)     | 113     | Even      | Shred every turn, and keep their hand small.                                                                     |
-| [Lucario Hariyama](lucario-hariyama.md)                     | 29% (±9)     | 101     | Very hard | Stop Riolu early and never leave Pecharunt ex, Fezandipiti ex or Meowth ex on the Bench for free.                |
-| [Rocket's Honchkrow](rockets-honchkrow.md)                  | 55% (±11)    | 82      | Even      | They need five Supporters in hand for one big attack. Take the hand away and Knock Out the birds.                |
-| [Dragapult Blaziken](dragapult-blaziken.md)                 | 47% (±11)    | 79      | Even      | Play like against Dragapult. Blaziken ex falls to the same two helpers.                                          |
-| [Mega Greninja](mega-greninja-ex.md)                        | 55% (±11)    | 75      | Even      | Knock Out Froakie early, and have Gravity Mountain for Mega Greninja ex.                                         |
-| [Dhelmise](dhelmise-pbl.md)                                 | 67% (±11)    | 73      | Good      | Shred does the work. Keep your Pokémon free of damage.                                                           |
-| [Talonflame Dusknoir](talonflame-dusknoir.md)               | 51% (±13)    | 61      | Even      | Take the Prize cards that Dusknoir gives you, and finish with one Mega Kangaskhan ex.                            |
-| [Festival Lead](festival-lead.md)                           | 33% (±12)    | 63      | Very hard | You can't win a fair race. Take away their Stadium, make them take seven Prize cards, and hope for a slow start. |
-| [Crustle](crustle-dri.md)                                   | 32% (±11)    | 71      | Very hard | Ignore Crustle. Knock Out Mega Kangaskhan ex twice.                                                              |
-| [Dragapult Dudunsparce](dragapult-dudunsparce.md)           | 58% (±13)    | 56      | Even      | Play like against Dragapult, with fewer Pokémon ex in play.                                                      |
-| [Mega Lucario](mega-lucario-ex.md)                          | 36% (±12)    | 59      | Very hard | Two attacks for each Mega Lucario ex, and few Pokémon ex on your side.                                           |
-| [Ethan's Typhlosion](ethan-typhlosion.md)                   | 40% (±13)    | 55      | Hard      | Win before the fourth Ethan's Adventure is in their discard pile.                                                |
+| Opponent                                                    | Goal                                                                                                             |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| [Dragapult](dragapult-ex.md)                                | Knock Out Dragapult ex in one attack, and give no easy Prize cards on your Bench.                                |
+| [Basic Box](basic-box-m.md)                                 | Win with three Knock Outs of Pokémon ex that give 2 Prize cards each.                                            |
+| [Mega Excadrill](mega-excadrill-ex.md)                      | Win before the second Mega Excadrill ex is ready. Use Moltres for double damage.                                 |
+| [Slowking](slowking-scr.md)                                 | Use Shred against Slowking, and keep Pokémon ex off your Bench.                                                  |
+| [Mega Rayquaza](mega-rayquaza-ex.md)                        | Knock Out two Mega Evolution Pokémon ex. That is the whole game in two attacks.                                  |
+| [Ogerpon Meganium Hydrapple](ogerpon-meganium-hydrapple.md) | Race for three Pokémon ex, and use Moltres so that each trade costs you only one Prize card.                     |
+| [Mega Venusaur](mega-venusaur-ex.md)                        | Don't attack Mega Venusaur ex. Take three Knock Outs of 2 Prize cards around it.                                 |
+| [Alakazam Dudunsparce](alakazam-dudunsparce.md)             | Shred every turn, and keep their hand small.                                                                     |
+| [Lucario Hariyama](lucario-hariyama.md)                     | Stop Riolu early and never leave Pecharunt ex, Fezandipiti ex or Meowth ex on the Bench for free.                |
+| [Rocket's Honchkrow](rockets-honchkrow.md)                  | They need five Supporters in hand for one big attack. Take the hand away and Knock Out the birds.                |
+| [Dragapult Blaziken](dragapult-blaziken.md)                 | Play like against Dragapult. Blaziken ex falls to the same two helpers.                                          |
+| [Mega Greninja](mega-greninja-ex.md)                        | Knock Out Froakie early, and have Gravity Mountain for Mega Greninja ex.                                         |
+| [Dhelmise](dhelmise-pbl.md)                                 | Shred does the work. Keep your Pokémon free of damage.                                                           |
+| [Talonflame Dusknoir](talonflame-dusknoir.md)               | Take the Prize cards that Dusknoir gives you, and finish with one Mega Kangaskhan ex.                            |
+| [Festival Lead](festival-lead.md)                           | You can't win a fair race. Take away their Stadium, make them take seven Prize cards, and hope for a slow start. |
+| [Crustle](crustle-dri.md)                                   | Ignore Crustle. Knock Out Mega Kangaskhan ex twice.                                                              |
+| [Dragapult Dudunsparce](dragapult-dudunsparce.md)           | Play like against Dragapult, with fewer Pokémon ex in play.                                                      |
+| [Mega Lucario](mega-lucario-ex.md)                          | Two attacks for each Mega Lucario ex, and few Pokémon ex on your side.                                           |
+| [Ethan's Typhlosion](ethan-typhlosion.md)                   | Win before the fourth Ethan's Adventure is in their discard pile.                                                |
 
 ## Review
 

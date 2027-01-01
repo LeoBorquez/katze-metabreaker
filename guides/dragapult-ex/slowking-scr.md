@@ -1,7 +1,5 @@
 # Dragapult ex against Slowking
 
-**Very hard.** Dragapult won 43% (±7) of 207 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Knock Out Slowpoke with the 6 counters, and take Pokémon ex from the Bench.
 
 ## Their deck
@@ -35,7 +33,7 @@ Slowking discards the top card of the deck and copies an attack of it. The playe
 
 ## Cards to change
 
-- No other card in our lists is clearly better here. Only Crustle is clearly as bad in the top 20, so don't weaken your deck for one matchup.
+- No other card in our lists is clearly better here. Don't weaken your deck for one matchup.
 
 The list and the helpers are explained in the [deck guide](README.md), and the marks in the [introduction](../README.md).
 

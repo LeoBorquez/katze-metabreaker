@@ -1,7 +1,5 @@
 # N's Zoroark ex against Mega Lucario
 
-**Very hard.** Zoroark won 36% (±12) of 59 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Two attacks for each Mega Lucario ex, and few Pokémon ex on your side.
 
 ## Their deck

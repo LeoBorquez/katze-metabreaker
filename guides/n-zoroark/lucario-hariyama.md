@@ -1,7 +1,5 @@
 # N's Zoroark ex against Lucario Hariyama
 
-**Very hard.** Zoroark won 29% (±9) of 101 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Stop Riolu early and never leave Pecharunt ex, Fezandipiti ex or Meowth ex on the Bench for free.
 
 ## Their deck
@@ -10,7 +8,7 @@ Fast Fighting attackers. Mega Lucario ex has 340 HP, does 130 for one Energy or 
 
 ## Your plan
 
-This is the worst matchup in the top 20. You win when they start slowly, so make every early turn count.
+You win when they start slowly, so make every early turn count.
 
 1. **Go first if you can, and hunt Riolu.** It has 80 HP: Shred with Binding Mochi or Munkidori. Most lists have three. (**Card**)
 2. **Bench only what you use.** Pecharunt ex, Fezandipiti ex and Meowth ex are weak to Fighting: Aura Jab Knocks Out each of them for a single Energy.

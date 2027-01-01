@@ -1,7 +1,5 @@
 # Dragapult ex against Mega Greninja
 
-**Good.** Dragapult won 62% (±9) of 103 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Knock Out Froakie early, then take two Mega Greninja ex with two Phantom Dives each.
 
 ## Their deck

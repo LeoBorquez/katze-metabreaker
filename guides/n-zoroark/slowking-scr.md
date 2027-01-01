@@ -1,7 +1,5 @@
 # N's Zoroark ex against Slowking
 
-**Even.** Zoroark won 51% (±8) of 143 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Use Shred against Slowking, and keep Pokémon ex off your Bench.
 
 ## Their deck

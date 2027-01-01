@@ -1,7 +1,5 @@
 # Dragapult ex against Alakazam Dudunsparce
 
-**Good.** Dragapult won 58% (±7) of 200 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Replace Battle Cage, then Knock Out two small Pokémon with one Phantom Dive.
 
 ## Their deck

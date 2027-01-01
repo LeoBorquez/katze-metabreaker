@@ -1,7 +1,5 @@
 # Dragapult ex against Basic Box
 
-**Even.** Dragapult won 45% (±6) of 273 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Knock Out Lillie's Clefairy ex first, then take Pokémon ex with one Phantom Dive each.
 
 ## Their deck

@@ -1,7 +1,5 @@
 # Dragapult ex against Dhelmise
 
-**Even.** Dragapult won 43% (±9) of 109 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Knock Out Lillie's Clefairy ex at once. Without it, Dhelmise needs two attacks for Dragapult ex.
 
 ## Their deck

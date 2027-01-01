@@ -1,7 +1,5 @@
 # Dragapult ex against Crustle
 
-**Very hard.** Dragapult won 32% (±9) of 95 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Ignore Crustle. Put the counters on the Bench, and Knock Out Mega Kangaskhan ex twice.
 
 ## Their deck

@@ -1,7 +1,5 @@
 # N's Zoroark ex against Mega Greninja
 
-**Even.** Zoroark won 55% (±11) of 75 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Knock Out Froakie early, and have Gravity Mountain for Mega Greninja ex.
 
 ## Their deck

@@ -1,7 +1,5 @@
 # N's Zoroark ex against Dragapult Blaziken
 
-**Even.** Zoroark won 47% (±11) of 79 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Play like against Dragapult. Blaziken ex falls to the same two helpers.
 
 ## Their deck

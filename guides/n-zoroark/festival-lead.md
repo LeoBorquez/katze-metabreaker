@@ -1,7 +1,5 @@
 # N's Zoroark ex against Festival Lead
 
-**Very hard.** Zoroark won 33% (±12) of 63 tournament matches from December 10 to 30, 2026.
-
 **Goal:** You can't win a fair race. Take away their Stadium, make them take seven Prize cards, and hope for a slow start.
 
 ## Their deck

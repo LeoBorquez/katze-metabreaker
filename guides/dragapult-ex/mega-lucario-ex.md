@@ -1,7 +1,5 @@
 # Dragapult ex against Mega Lucario
 
-**Even.** Dragapult won 58% (±10) of 99 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Replace Gravity Mountain, hunt Riolu, and give each Mega Lucario ex two attacks.
 
 ## Their deck

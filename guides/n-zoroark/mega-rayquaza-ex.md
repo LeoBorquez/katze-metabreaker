@@ -1,7 +1,5 @@
 # N's Zoroark ex against Mega Rayquaza
 
-**Good.** Zoroark won 62% (±9) of 109 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Knock Out two Mega Evolution Pokémon ex. That is the whole game in two attacks.
 
 ## Their deck

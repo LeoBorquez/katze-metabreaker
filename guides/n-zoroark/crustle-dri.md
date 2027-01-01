@@ -1,7 +1,5 @@
 # N's Zoroark ex against Crustle
 
-**Very hard.** Zoroark won 32% (±11) of 71 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Ignore Crustle. Knock Out Mega Kangaskhan ex twice.
 
 ## Their deck

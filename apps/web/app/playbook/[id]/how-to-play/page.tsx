@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Book } from '@/components/Book';
 import { Draft } from '@/components/Draft';
 import { Markdown, MarkLegend } from '@/components/Markdown';
+import { GuideMatchups } from '@/components/GuideMatchups';
 import { Sprite } from '@/components/Sprite';
 import { getDeck, getSite } from '@/lib/data';
 import { deckGuide, guideDecks, headings } from '@/lib/guides';
@@ -27,14 +28,19 @@ export default function HowToPlayPage({ params }: Props) {
     <Book
       deck={id}
       current="play"
-      headings={[...headings(guide), { id: 'marks', text: 'How sure is a statement?' }]}
+      headings={[
+        ...headings(guide),
+        { id: 'matchups', text: 'Matchups' },
+        { id: 'marks', text: 'How sure is a statement?' },
+      ]}
     >
       <Sprite id={id} scale={2} />
       <h1 className="page-title">How to play {name}</h1>
       <p className="lead">{guide.intro}</p>
       {guide.draft && <Draft />}
       <Markdown deck={id} blocks={guide.blocks} />
-      <MarkLegend />
+      <GuideMatchups id={id} />
+      <MarkLegend deck={id} />
     </Book>
   );
 }

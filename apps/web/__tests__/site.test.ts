@@ -11,7 +11,7 @@ import {
   getSite,
   savedListIds,
 } from '@/lib/data';
-import { listText, verdict } from '@/lib/format';
+import { listText, rating, verdict } from '@/lib/format';
 import { deckGuide, guideDecks, GUIDES, guideLink, matchupGuide, writtenFor } from '@/lib/guides';
 import { LABEL, layout, WIDE, WIDTH } from '@/lib/layout';
 import { network } from '@/lib/links';
@@ -136,7 +136,13 @@ describe('guides', () => {
         if (b.kind === 'table') for (const r of b.rows) expect(r.length).toBe(b.head.length);
       }
     }
-    for (const opp of writtenFor(id)) expect(matchupGuide(id, opp)!.goal, opp).toBeTruthy();
+    expect(deckGuide(id)!.dated).toBeTruthy();
+    for (const opp of writtenFor(id)) {
+      // The goal comes first. Win rates and ratings are not in the files, because they change daily.
+      const guide = matchupGuide(id, opp)!;
+      expect(guide.goal, opp).toBeTruthy();
+      expect(guide.intro, opp).toContain(guide.goal);
+    }
   });
 
   it.each(guideDecks())('%s links to files and headings that exist', (id) => {
@@ -199,6 +205,15 @@ describe('verdict', () => {
     expect(verdict(0.3, 100)).toEqual({ side: 'bad', sure: true });
     expect(verdict(0.4, 20)).toEqual({ side: 'bad', sure: false });
     expect(verdict(0.5, 10)).toEqual({ side: 'even', sure: true });
+  });
+});
+
+describe('rating', () => {
+  it('follows the range around the win rate', () => {
+    expect(rating(0.6, 200).name).toBe('Good');
+    expect(rating(0.45, 150).name).toBe('Even');
+    expect(rating(0.4, 50).name).toBe('Hard');
+    expect(rating(0.43, 300).name).toBe('Very hard');
   });
 });
 

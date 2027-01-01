@@ -1,7 +1,5 @@
 # N's Zoroark ex against Ethan's Typhlosion
 
-**Hard.** Zoroark won 40% (±13) of 55 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Win before the fourth Ethan's Adventure is in their discard pile.
 
 ## Their deck

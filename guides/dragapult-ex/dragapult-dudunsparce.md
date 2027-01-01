@@ -1,7 +1,5 @@
 # Dragapult ex against Dragapult Dudunsparce
 
-**Even.** Dragapult won 56% (±10) of 94 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Attack first, and keep few Pokémon ex in play.
 
 ## Their deck

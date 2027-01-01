@@ -1,7 +1,5 @@
 # Dragapult ex against Lucario Hariyama
 
-**Even.** Dragapult won 53% (±7) of 176 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Replace Gravity Mountain, and Knock Out Riolu on the Bench.
 
 ## Their deck

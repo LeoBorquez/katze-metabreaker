@@ -1,7 +1,5 @@
 # N's Zoroark ex against Basic Box
 
-**Even.** Zoroark won 53% (±7) of 185 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Win with three Knock Outs of Pokémon ex that give 2 Prize cards each.
 
 ## Their deck

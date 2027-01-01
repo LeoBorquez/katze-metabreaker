@@ -1,7 +1,5 @@
 # N's Zoroark ex against Dragapult
 
-**Even.** Zoroark won 53% (±7) of 202 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Knock Out Dragapult ex in one attack, and give no easy Prize cards on your Bench.
 
 ## Their deck

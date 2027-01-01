@@ -1,7 +1,5 @@
 # Dragapult ex against Mega Venusaur
 
-**Even.** Dragapult won 53% (±7) of 182 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Hunt Bulbasaur, take Pokémon ex of 2 Prize cards, and never forget Regigigas.
 
 ## Their deck

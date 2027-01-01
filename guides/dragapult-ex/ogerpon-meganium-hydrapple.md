@@ -1,7 +1,5 @@
 # Dragapult ex against Ogerpon Meganium Hydrapple
 
-**Even.** Dragapult won 55% (±7) of 190 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Knock Out Applin and Chikorita with the 6 counters before the big Pokémon are ready.
 
 ## Their deck

@@ -1,7 +1,5 @@
 # Dragapult ex against Ethan's Typhlosion
 
-**Good.** Dragapult won 61% (±10) of 84 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Take a Knock Out every turn, before the fourth Ethan's Adventure is in their discard pile.
 
 ## Their deck
@@ -35,7 +33,7 @@ Ethan's Typhlosion does 40 damage and 60 more for each Ethan's Adventure in the 
 
 ## Cards to change
 
-- This is a good matchup, and no card in our lists is clearly better or worse. Don't change anything for it.
+- No card in our lists is clearly better or worse here. Don't change anything for it. (**Tournament**)
 
 The list and the helpers are explained in the [deck guide](README.md), and the marks in the [introduction](../README.md).
 

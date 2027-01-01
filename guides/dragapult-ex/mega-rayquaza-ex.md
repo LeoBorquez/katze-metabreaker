@@ -1,7 +1,5 @@
 # Dragapult ex against Mega Rayquaza
 
-**Good.** Dragapult won 63% (±7) of 188 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Knock Out two Mega Evolution Pokémon ex. Prepare the second one with the 6 counters.
 
 ## Their deck
@@ -34,7 +32,7 @@ Mega Rayquaza ex does 50 damage for each Fire and Lightning Energy on all of the
 
 ## Cards to change
 
-- This is one of your best matchups in the top 20, so don't give it extra cards.
+- Your list already has the cards for this matchup, so don't give it more.
 - Lists with a third Darkness Energy did 16 points (±15) worse here. (**Tournament**)
 
 The list and the helpers are explained in the [deck guide](README.md), and the marks in the [introduction](../README.md).

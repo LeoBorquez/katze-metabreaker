@@ -1,7 +1,5 @@
 # Dragapult ex against Festival Lead
 
-**Even.** Dragapult won 57% (±10) of 102 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Knock Out Rabsca, then use the 6 counters for two or three Knock Outs in one turn.
 
 ## Their deck

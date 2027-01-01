@@ -1,7 +1,5 @@
 # N's Zoroark ex against Talonflame Dusknoir
 
-**Even.** Zoroark won 51% (±13) of 61 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Take the Prize cards that Dusknoir gives you, and finish with one Mega Kangaskhan ex.
 
 ## Their deck

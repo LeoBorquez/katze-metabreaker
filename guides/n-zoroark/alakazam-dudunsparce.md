@@ -1,7 +1,5 @@
 # N's Zoroark ex against Alakazam Dudunsparce
 
-**Even.** Zoroark won 48% (±9) of 113 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Shred every turn, and keep their hand small.
 
 ## Their deck

@@ -1,7 +1,5 @@
 # Dragapult ex against Mega Excadrill
 
-**Even.** Dragapult won 50% (±6) of 260 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Knock Out Drilbur and Beldum on the Bench, and use Moltres for double damage.
 
 ## Their deck

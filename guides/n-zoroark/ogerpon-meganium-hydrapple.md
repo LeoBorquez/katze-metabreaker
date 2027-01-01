@@ -1,7 +1,5 @@
 # N's Zoroark ex against Ogerpon Meganium Hydrapple
 
-**Very hard.** Zoroark won 37% (±8) of 145 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Race for three Pokémon ex, and use Moltres so that each trade costs you only one Prize card.
 
 ## Their deck

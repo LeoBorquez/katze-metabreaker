@@ -12,6 +12,8 @@ export type Guide = {
   goal: string | null;
   /** The first paragraph under the title. */
   intro: string;
+  /** The days that its numbers about cards are from. Only deck guides have this line. */
+  dated: string | null;
   /** No player has checked it yet. */
   draft: boolean;
   blocks: Block[];
@@ -40,6 +42,7 @@ function read(file: string): Guide | null {
   return {
     goal: goal ?? null,
     intro: opening[0] ?? '',
+    dated: opening.find((t) => t.startsWith('Numbers about cards')) ?? null,
     draft: /^Status: first draft$/m.test(source),
     blocks,
   };

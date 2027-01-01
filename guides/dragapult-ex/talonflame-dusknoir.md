@@ -1,7 +1,5 @@
 # Dragapult ex against Talonflame Dusknoir
 
-**Even.** Dragapult won 48% (±10) of 105 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Hunt Duskull, and count the Prize cards that Dusknoir gives you.
 
 ## Their deck

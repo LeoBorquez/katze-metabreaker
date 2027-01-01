@@ -1,7 +1,5 @@
 # N's Zoroark ex against Mega Venusaur
 
-**Very hard.** Zoroark won 31% (±9) of 110 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Don't attack Mega Venusaur ex. Take three Knock Outs of 2 Prize cards around it.
 
 ## Their deck

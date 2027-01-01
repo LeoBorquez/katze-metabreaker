@@ -2,7 +2,7 @@
 
 Dragapult ex does 200 damage for two Energy and puts 6 more damage counters on the Bench, so one attack can take a Knock Out and prepare the next one.
 
-It won 53.1% (±1.5) of 4,540 matches from December 10 to 30, 2026. It is the most popular deck, with two bad matchups in the top 20: Crustle and Slowking.
+Numbers about cards and lists come from tournaments between December 10 and 30, 2026.
 
 ## The best 60 cards against the whole field
 
@@ -106,29 +106,29 @@ The Dragapult bot played against N's Zoroark ex and wasn't allowed to play one c
 
 ## Matchups
 
-These are the 19 other decks of the top 20, with the most popular one first.
+The site shows the win rate and the rating of each one, and updates them every day.
 
-| Opponent                                                    | Dragapult wins | Matches | Rating    | Goal                                                                                             |
-| ----------------------------------------------------------- | -------------- | ------- | --------- | ------------------------------------------------------------------------------------------------ |
-| [Basic Box](basic-box-m.md)                                 | 45% (±6)       | 273     | Even      | Knock Out Lillie's Clefairy ex first, then take Pokémon ex with one Phantom Dive each.           |
-| [Mega Excadrill](mega-excadrill-ex.md)                      | 50% (±6)       | 260     | Even      | Knock Out Drilbur and Beldum on the Bench, and use Moltres for double damage.                    |
-| [N's Zoroark](n-zoroark.md)                                 | 47% (±7)       | 202     | Even      | Have Phantom Dive ready by your turn 3, and pull Pokémon ex up from their Bench.                 |
-| [Slowking](slowking-scr.md)                                 | 43% (±7)       | 207     | Very hard | Knock Out Slowpoke with the 6 counters, and take Pokémon ex from the Bench.                      |
-| [Mega Rayquaza](mega-rayquaza-ex.md)                        | 63% (±7)       | 188     | Good      | Knock Out two Mega Evolution Pokémon ex. Prepare the second one with the 6 counters.             |
-| [Ogerpon Meganium Hydrapple](ogerpon-meganium-hydrapple.md) | 55% (±7)       | 190     | Even      | Knock Out Applin and Chikorita with the 6 counters before the big Pokémon are ready.             |
-| [Mega Venusaur](mega-venusaur-ex.md)                        | 53% (±7)       | 182     | Even      | Hunt Bulbasaur, take Pokémon ex of 2 Prize cards, and never forget Regigigas.                    |
-| [Alakazam Dudunsparce](alakazam-dudunsparce.md)             | 58% (±7)       | 200     | Good      | Replace Battle Cage, then Knock Out two small Pokémon with one Phantom Dive.                     |
-| [Lucario Hariyama](lucario-hariyama.md)                     | 53% (±7)       | 176     | Even      | Replace Gravity Mountain, and Knock Out Riolu on the Bench.                                      |
-| [Rocket's Honchkrow](rockets-honchkrow.md)                  | 62% (±9)       | 117     | Good      | Knock Out Team Rocket's Articuno, then let the counters take the small birds.                    |
-| [Dragapult Blaziken](dragapult-blaziken.md)                 | 50% (±8)       | 146     | Even      | Win the race of Phantom Dives: Knock Out Dreepy, Torchic and Drakloak before they evolve.        |
-| [Mega Greninja](mega-greninja-ex.md)                        | 62% (±9)       | 103     | Good      | Knock Out Froakie early, then take two Mega Greninja ex with two Phantom Dives each.             |
-| [Dhelmise](dhelmise-pbl.md)                                 | 43% (±9)       | 109     | Even      | Knock Out Lillie's Clefairy ex at once. Without it, Dhelmise needs two attacks for Dragapult ex. |
-| [Talonflame Dusknoir](talonflame-dusknoir.md)               | 48% (±10)      | 105     | Even      | Hunt Duskull, and count the Prize cards that Dusknoir gives you.                                 |
-| [Festival Lead](festival-lead.md)                           | 57% (±10)      | 102     | Even      | Knock Out Rabsca, then use the 6 counters for two or three Knock Outs in one turn.               |
-| [Crustle](crustle-dri.md)                                   | 32% (±9)       | 95      | Very hard | Ignore Crustle. Put the counters on the Bench, and Knock Out Mega Kangaskhan ex twice.           |
-| [Dragapult Dudunsparce](dragapult-dudunsparce.md)           | 56% (±10)      | 94      | Even      | Attack first, and keep few Pokémon ex in play.                                                   |
-| [Mega Lucario](mega-lucario-ex.md)                          | 58% (±10)      | 99      | Even      | Replace Gravity Mountain, hunt Riolu, and give each Mega Lucario ex two attacks.                 |
-| [Ethan's Typhlosion](ethan-typhlosion.md)                   | 61% (±10)      | 84      | Good      | Take a Knock Out every turn, before the fourth Ethan's Adventure is in their discard pile.       |
+| Opponent                                                    | Goal                                                                                             |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| [Basic Box](basic-box-m.md)                                 | Knock Out Lillie's Clefairy ex first, then take Pokémon ex with one Phantom Dive each.           |
+| [Mega Excadrill](mega-excadrill-ex.md)                      | Knock Out Drilbur and Beldum on the Bench, and use Moltres for double damage.                    |
+| [N's Zoroark](n-zoroark.md)                                 | Have Phantom Dive ready by your turn 3, and pull Pokémon ex up from their Bench.                 |
+| [Slowking](slowking-scr.md)                                 | Knock Out Slowpoke with the 6 counters, and take Pokémon ex from the Bench.                      |
+| [Mega Rayquaza](mega-rayquaza-ex.md)                        | Knock Out two Mega Evolution Pokémon ex. Prepare the second one with the 6 counters.             |
+| [Ogerpon Meganium Hydrapple](ogerpon-meganium-hydrapple.md) | Knock Out Applin and Chikorita with the 6 counters before the big Pokémon are ready.             |
+| [Mega Venusaur](mega-venusaur-ex.md)                        | Hunt Bulbasaur, take Pokémon ex of 2 Prize cards, and never forget Regigigas.                    |
+| [Alakazam Dudunsparce](alakazam-dudunsparce.md)             | Replace Battle Cage, then Knock Out two small Pokémon with one Phantom Dive.                     |
+| [Lucario Hariyama](lucario-hariyama.md)                     | Replace Gravity Mountain, and Knock Out Riolu on the Bench.                                      |
+| [Rocket's Honchkrow](rockets-honchkrow.md)                  | Knock Out Team Rocket's Articuno, then let the counters take the small birds.                    |
+| [Dragapult Blaziken](dragapult-blaziken.md)                 | Win the race of Phantom Dives: Knock Out Dreepy, Torchic and Drakloak before they evolve.        |
+| [Mega Greninja](mega-greninja-ex.md)                        | Knock Out Froakie early, then take two Mega Greninja ex with two Phantom Dives each.             |
+| [Dhelmise](dhelmise-pbl.md)                                 | Knock Out Lillie's Clefairy ex at once. Without it, Dhelmise needs two attacks for Dragapult ex. |
+| [Talonflame Dusknoir](talonflame-dusknoir.md)               | Hunt Duskull, and count the Prize cards that Dusknoir gives you.                                 |
+| [Festival Lead](festival-lead.md)                           | Knock Out Rabsca, then use the 6 counters for two or three Knock Outs in one turn.               |
+| [Crustle](crustle-dri.md)                                   | Ignore Crustle. Put the counters on the Bench, and Knock Out Mega Kangaskhan ex twice.           |
+| [Dragapult Dudunsparce](dragapult-dudunsparce.md)           | Attack first, and keep few Pokémon ex in play.                                                   |
+| [Mega Lucario](mega-lucario-ex.md)                          | Replace Gravity Mountain, hunt Riolu, and give each Mega Lucario ex two attacks.                 |
+| [Ethan's Typhlosion](ethan-typhlosion.md)                   | Take a Knock Out every turn, before the fourth Ethan's Adventure is in their discard pile.       |
 
 ## Review
 

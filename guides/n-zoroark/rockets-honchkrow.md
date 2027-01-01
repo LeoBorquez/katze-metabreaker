@@ -1,7 +1,5 @@
 # N's Zoroark ex against Rocket's Honchkrow
 
-**Even.** Zoroark won 55% (±11) of 82 tournament matches from December 10 to 30, 2026.
-
 **Goal:** They need five Supporters in hand for one big attack. Take the hand away and Knock Out the birds.
 
 ## Their deck

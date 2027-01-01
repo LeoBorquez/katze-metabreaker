@@ -12,13 +12,15 @@ One folder for each deck. In it, `README.md` has the best 60 cards and the gener
 | Mark           | Meaning                                                                                                                                       |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Card**       | Follows from the printed card text and simple arithmetic                                                                                      |
-| **Tournament** | Results of online tournaments from December 10 to 30, 2026. It shows what goes together with winning, not why                                 |
+| **Tournament** | Results of online tournaments. The deck guide says from which days. It shows what goes together with winning, not why                         |
 | **Simulator**  | Games between two bots. Where a number only goes together with winning, the text says so. Only N's Zoroark against Dragapult is tested so far |
 | **Idea**       | A suggestion that nobody has tested. Try it and write down what happens                                                                       |
 
 A win rate has an uncertainty, such as 54% (±8). The real value is probably between 46% and 62%.
 
 ## Ratings
+
+The files don't have win rates or ratings against a deck. The site works them out from the newest tournaments every day.
 
 | Rating        | Meaning                                                                |
 | ------------- | ---------------------------------------------------------------------- |

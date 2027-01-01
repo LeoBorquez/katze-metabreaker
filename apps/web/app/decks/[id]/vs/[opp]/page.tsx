@@ -7,7 +7,7 @@ import { Markdown, MarkLegend } from '@/components/Markdown';
 import { PrizeRoute } from '@/components/PrizeRoute';
 import { Sprite } from '@/components/Sprite';
 import { getHowToWin, getSite } from '@/lib/data';
-import { pct, verdict, vsUrl } from '@/lib/format';
+import { margin, pct, rating, verdict, vsUrl } from '@/lib/format';
 import { headings, matchupGuide } from '@/lib/guides';
 
 type Props = { params: { id: string; opp: string } };
@@ -33,6 +33,7 @@ export default function HowToWinPage({ params }: Props) {
   const data = getHowToWin(deck.id, m.id);
   const guide = matchupGuide(deck.id, m.id);
   const v = verdict(m.win, m.n);
+  const rated = rating(m.win, m.n);
   const linked = data.help.length + data.risk.length + data.ideas.length > 0;
   const parts = [
     ...headings(guide),
@@ -57,8 +58,10 @@ export default function HowToWinPage({ params }: Props) {
       <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
         <span className={`rate-chip ${v.side}`}>{pct(m.win)}</span>
         <span>
-          {deck.name} wins {pct(m.win)} of {m.n} matches against {m.name}.
-          {!v.sure && ' That could still be luck.'}
+          {deck.name} wins {pct(m.win)} (±{Math.round(100 * margin(m.win, m.n))}) of {m.n} matches
+          against {m.name}.
+          <br />
+          <strong>{rated.name}:</strong> {rated.why}
         </span>
       </p>
       {guide && (
@@ -83,7 +86,7 @@ export default function HowToWinPage({ params }: Props) {
         Supporters or damage to the Bench. The win rate comes from tournaments and doesn&apos;t
         prove that one card is the reason.
       </p>
-      {guide && <MarkLegend />}
+      {guide && <MarkLegend deck={deck.id} />}
       <p className="mt-14">
         <Link href={vsUrl(m.id, deck.id)}>
           The other side: how to beat {deck.name} with {m.name}

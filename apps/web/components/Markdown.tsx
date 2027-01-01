@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Fragment } from 'react';
 import { getCards, getPictures } from '@/lib/data';
 import { cardImage, cardUrl } from '@/lib/format';
-import { guideLink } from '@/lib/guides';
+import { deckGuide, guideLink } from '@/lib/guides';
 import { inline, MARKS, type Block, type Table } from '@/lib/markdown';
 import { DeckList } from './DeckList';
 
@@ -146,8 +146,8 @@ export function Markdown({ deck, blocks }: { deck: string; blocks: Block[] }) {
   );
 }
 
-/** Explains the marks after the sentences of a guide. */
-export function MarkLegend() {
+/** Explains the marks after the sentences of a deck's guides. */
+export function MarkLegend({ deck }: { deck: string }) {
   return (
     <section id="marks">
       <h2>How sure is a statement?</h2>
@@ -157,7 +157,9 @@ export function MarkLegend() {
             <dt>
               <span className="mark">{name}</span>
             </dt>
-            <dd>{meaning}</dd>
+            <dd>
+              {meaning} {name === 'Tournament' && deckGuide(deck)?.dated}
+            </dd>
           </div>
         ))}
       </dl>

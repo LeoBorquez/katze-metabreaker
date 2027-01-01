@@ -1,7 +1,5 @@
 # Dragapult ex against N's Zoroark
 
-**Even.** Dragapult won 47% (±7) of 202 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Have Phantom Dive ready by your turn 3, and pull Pokémon ex up from their Bench.
 
 ## Their deck

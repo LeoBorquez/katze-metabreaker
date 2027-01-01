@@ -1,7 +1,5 @@
 # N's Zoroark ex against Dragapult Dudunsparce
 
-**Even.** Zoroark won 58% (±13) of 56 tournament matches from December 10 to 30, 2026.
-
 **Goal:** Play like against Dragapult, with fewer Pokémon ex in play.
 
 ## Their deck
